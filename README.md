@@ -19,6 +19,8 @@ The full setup the talk describes (hooks, git gates, the Windows audit and sandb
 
 ## Watch the deck
 
+Watch it online: https://dovholuknf.github.io/flower-ci-ai-2026/
+
 Open `slides/index.html` in a browser. The arrow keys move between slides. Press `v`, or add `?mode=v` to the URL, to
 show the speaker notes beside each slide. Press `s` to open a separate presenter window.
 
