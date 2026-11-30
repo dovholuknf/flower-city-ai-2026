@@ -9,6 +9,7 @@ talking over the slide.
 | --- | --- | --- | --- |
 | Hook | `pwsh -File demo-hook.ps1` | ~5 s | real blocks, then two bypasses (`./ship.sh`, base64) the hook cannot see |
 | Account | `whoami`, `Get-ChildItem C:\Users\clint`, `Get-Content C:\Users\clint\.mcp-gateway\config.yml` | ~10 s | the OS denies the agent my home, keys and tool tokens |
+| Clipboard | copy `DEMO-hunter2-flowercity` as me, then `pwsh -File demo-clipboard.ps1` | ~3 s | runas shares my desktop session, so the agent reads my clipboard. Prints only `DEMO-` text, else the length |
 | Audit | `audit-account-acls.ps1` (on PATH) | ~5 s | standard user, no dangerous privileges, ProgramData flagged |
 | MCP | `pwsh -File demo-mcp.ps1` | ~20 s, ~30 s with zrok | a Zendesk ticket and a Discourse topic through my gateway, then config.yml DENIED and no token in the agent's env |
 | Git | `pwsh -File demo-git.ps1` | ~3 s | git's own hooks refuse main, a claude author and a co-author trailer |

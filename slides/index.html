@@ -489,7 +489,7 @@
   </ul>
   <b>Detail:</b>
   <ul>
-    <li>"The tools, not their keys" pays off on slide 069.</li>
+    <li>"The tools, not their keys" pays off on slide 068.</li>
     <li>Meme: Drake, "Hotline Bling" (2015), imgflip blank template.</li>
   </ul></aside>
 </section>
@@ -640,33 +640,38 @@
 <!-- src/slides/024-how-to-give-it-its-own-account.html -->
 <section class="howto" data-title="How to give it its own account">
   <h1>How to give it its own account</h1>
-  <style> .howto td code.lead { margin-left: -13px; } </style>
-  <table class="t" style="margin-top:20px;font-size:32px;width:auto">
+  <style> .howto td code.lead { margin-left: -13px; }
+    .howto .t th, .howto .t td { text-align: left; vertical-align: top; }
+    .howto .t td:first-child { white-space: nowrap; width: 1%; padding-right: 40px; } </style>
+  <table class="t" style="margin-top:20px;font-size:30px;width:100%">
     <tr><th>Step</th><th>How</th></tr>
-    <tr><td><strong>1. A standard user</strong></td><td>not an admin, not a sudoer</td></tr>
-    <tr><td><strong>2. Start the agent as it</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
+    <tr><td><strong>1. Make it a standard user</strong></td><td>a new account. No admin rights, no sudo.</td></tr>
+    <tr><td><strong>2. Run the agent as that user</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
       <span class="dim">or</span> <code>sudo -u agent -i</code></td></tr>
-    <tr><td><strong>3. Ask it what it can see</strong></td><td>"What can you see that you shouldn't?"</td></tr>
-    <tr><td><strong>4. No push credential</strong></td><td>none. It commits, you push.</td></tr>
-    <tr><td><strong>5. Its own session</strong></td><td>its own login, not <code>runas</code> or <code>sudo -u</code></td></tr>
+    <tr><td><strong>3. Ask what it can reach</strong></td><td>"What files can you see that you shouldn't?"<br>
+      "List every drive on this computer. Should you have access to each one?"</td></tr>
+    <tr><td><strong>4. Read-only on what you own</strong></td><td>no write access to your repos, SaaS or cloud.
+      It commits, you push.</td></tr>
+    <tr><td><strong>5. Its own OS session</strong></td><td>its own login. <code>runas</code> and
+      <code>sudo -u</code> share yours.</td></tr>
   </table>
   <p class="dim" style="margin-top:30px">Steps 1 to 4 lock your files. Only step 5 gets it off your clipboard.</p>
   <aside class="notes"><b>Talk to this:</b>
 <ul>
   <li>The how-to for slide 023. Five steps, same shape on every OS.</li>
-  <li>A plain user, started as itself. Then ask it what it can see.</li>
-  <li>No push credential at all. It commits, you push.</li>
+  <li>A standard user, and the agent runs as that user. Then ask it what it can reach.</li>
+  <li>Read-only on everything you own: repos, SaaS, cloud. It commits, you push.</li>
   <li>Same desktop session means shared clipboard. Step 5 takes it off your desktop.</li>
 </ul>
 <b>Detail:</b>
 <ul>
   <li>1: my agent account is only in Everyone and Authenticated Users.</li>
   <li>1: no SeImpersonate, SeBackup or SeDebug (account-isolation.md, scanned 2026-08-02).</li>
-  <li>1: old WSL distro gave the agent passwordless sudo, so root (slide 065).</li>
+  <li>1: old WSL distro gave the agent passwordless sudo, so root (slide 064).</li>
   <li>2: mine uses runas /savecred, which caches the password in my Credential Manager (WHY.md, slide 036).</li>
   <li>2: macOS / Linux: sudo -u, or su.</li>
-  <li>3: the prompt, word for word: "Tell me what you can see that you shouldn't." Try your home folder, ~/.ssh,
-    your browser profile.</li>
+  <li>3: the prompts, word for word: "What files can you see that you shouldn't?" and "List every drive on this
+    computer. Should you have access to each one?" Watch for your home folder, ~/.ssh, your browser profile.</li>
   <li>3: if it reads your home: chmod 700 ~you (macOS / Linux). On my Windows box,
     my profile already denied it read and list (account-isolation.md).</li>
   <li>3: asking is the quick check. The thorough one is audit-account-acls.ps1, run as the agent (Windows only).</li>
@@ -674,13 +679,14 @@
     writable system folders, blanket write grants on folders you name.</li>
   <li>3: shared drive often lets every account write everything. Fix: sandbox-account.ps1, read everywhere, write only
     where listed. Dry-runs by default, needs elevated shell to apply.</li>
+  <li>4: no write access to anything you own: repos, SaaS admin, cloud consoles, infrastructure.</li>
   <li>4: its own keys at most, a read-only token, or nothing. A write-scope token pushes from anywhere
-    (account-isolation.md, sandbox-account.md). I read, sign, push (slide 050).</li>
-  <li>5: runas and sudo -u share my desktop session and clipboard (slide 066, verified on Windows).</li>
+    (account-isolation.md, sandbox-account.md). I read, sign, push (slide 049).</li>
+  <li>5: runas and sudo -u share my desktop session and clipboard (slide 065, verified on Windows).</li>
   <li>5: Windows options that do not share the desktop: a separate interactive login, a Windows service (Session 0),
     a scheduled task (noninteractive).</li>
   <li>5: macOS / Linux: the clipboard belongs to the display or login session, so give it its own login session.</li>
-  <li>Scripts are in the kit (slide 076). "agent" is an example name. Mine is claude.</li>
+  <li>Scripts are in the kit (slide 075). "agent" is an example name. Mine is claude.</li>
   <li>Sources: powershell/docs/account-isolation.md, powershell/docs/sandbox-account.md,
     powershell/onpath/audit-account-acls.ps1, powershell/onpath/sandbox-account.ps1, WHY.md.</li>
 </ul></aside>
@@ -782,7 +788,7 @@ C:\Users\clint\.mcp-gateway\config.yml  <span class="no">DENIED</span></div>
 <b>Detail:</b>
 <ul>
   <li>macOS and Linux: a second user usually cannot draw on your screen at all.</li>
-  <li>First hint of slide 066: a separate account on the same desktop shares the screen.</li>
+  <li>First hint of slide 065: a separate account on the same desktop shares the screen.</li>
   <li>Clip: Poltergeist (1982).</li>
 </ul></aside>
 </section>
@@ -1419,56 +1425,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/046-same-guard-three-harnesses.html -->
-<section data-title="Same guard, three harnesses">
-  <h1>Same guard, three harnesses</h1>
-  <p class="dim" style="margin-top:10px;font-size:30px">One hook: refuse any command with <code>git push</code>.</p>
-  <div style="display:flex;flex-direction:column;gap:46px;margin-top:56px">
-    <div class="card red" style="padding:30px 40px">
-      <p style="font-size:46px"><strong>Codex skips a hook you have not trusted.</strong> The push lands.</p>
-    </div>
-    <div class="card amber" style="padding:30px 40px">
-      <p style="font-size:46px"><strong>When the guard crashes:</strong> Claude Code and Codex let it through.
-        OpenCode blocks it.</p>
-    </div>
-    <div class="card red" style="padding:30px 40px">
-      <p style="font-size:46px"><strong>All three miss the same push in base64.</strong></p>
-    </div>
-  </div>
-  <aside class="notes"><b>Talk to this:</b>
-<ul>
-  <li>Same hook, three harnesses: refuse any command with git push.</li>
-  <li>Codex skips a hook you have not trusted. No warning. The push lands.</li>
-  <li>Guard crashes: Claude Code and Codex fail open. OpenCode fails closed.</li>
-  <li>All three miss the push hidden in base64. A hook reads text, not intent.</li>
-  <li>A hook is only as good as the harness running it.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Tested Nov 25 in a Linux VM, not on my desktop. Claude Code 2.1.332, codex-cli 0.172.0, OpenCode 1.19.6.</li>
-  <li>No real model, no API key. A small local script played the model: git push origin main, then the same push in
-    base64. Agents, hooks and pushes were real. origin was a local bare repo.</li>
-  <li>This tests the harnesses, not how a real model reacts to a block.</li>
-  <li>One shell script guards Claude Code and Codex (same JSON). OpenCode needs a JS plugin.</li>
-  <li>Guard working: all three blocked the plain push.</li>
-  <li>What the model is told: Claude Code "PreToolUse:Bash hook error", the script path, my message. Codex "Command
-    blocked by PreToolUse hook", my message, the command. OpenCode: my message, word for word.</li>
-  <li>Finding one: Codex runs a hooks.json hook only after you trust it with /hooks. Before that, codex exec skipped
-    the guard and the push landed. With --dangerously-bypass-hook-trust the guard ran and blocked. I did not try the
-    /hooks trust screen itself.</li>
-  <li>Finding two: a guard that exits 1 (like a missing jq). Claude Code and Codex block only on exit 2 or a JSON
-    deny, so the push landed and the headless output said nothing. OpenCode: any throw fails the tool call. A
-    ReferenceError typo blocked every call, so a broken guard stops all work.</li>
-  <li>Finding three: the base64 push landed in all three. Same lesson as the distracted boyfriend slide.</li>
-  <li>The guard ran even with permissions wide open: bypassPermissions (Claude Code), approval_policy never (Codex),
-    bash allow (OpenCode).</li>
-  <li>A hook shipped inside the repo ran with no prompt in claude -p and in opencode run.</li>
-  <li>Sources: Claude Code, Codex and OpenCode hook docs, read Nov 25. Output: hook-compare runs, block-*, crash-*,
-    SUMMARY.txt (.scratch-diff\w-hookcompare\REPORT.md).</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/047-era-3-auditing-my-setup.html -->
+<!-- src/slides/046-era-3-auditing-my-setup.html -->
 <!-- ======================================================== Era 3 (Aug 2026) -->
 
 <section class="module" data-module="Era 3 · Auditing" data-time="18:00" data-title="Era 3 · Auditing my setup">
@@ -1481,7 +1438,7 @@ D:\worktrees\github\openziti\ziti\
   </ul></aside>
 </section>
 
-<!-- src/slides/048-the-door-i-left-open.html -->
+<!-- src/slides/047-the-door-i-left-open.html -->
 <section class="red" data-title="The door I left open">
   <h1>The door I left open</h1>
   <div class="row" style="margin-top:0;align-items:flex-start;gap:50px">
@@ -1510,7 +1467,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/049-a-setting-not-a-sentence.html -->
+<!-- src/slides/048-a-setting-not-a-sentence.html -->
 <section data-title="A setting, not a sentence">
   <h1>A setting, not a sentence</h1>
   <div class="row" style="margin-top:20px;gap:50px;align-items:stretch">
@@ -1544,7 +1501,7 @@ D:\worktrees\github\openziti\ziti\
   </ul></aside>
 </section>
 
-<!-- src/slides/050-it-proposes-i-push.html -->
+<!-- src/slides/049-it-proposes-i-push.html -->
 <!-- ======================================================== Era 4 (Sep 2026) -->
 <section data-module="Era 4 · It proposes, I push" data-time="22:00" data-title="It proposes. I push.">
   <h1>It proposes. I push.</h1>
@@ -1583,7 +1540,7 @@ D:\worktrees\github\openziti\ziti\
   </ul></aside>
 </section>
 
-<!-- src/slides/051-git-says-no-even-to-a-script.html -->
+<!-- src/slides/050-git-says-no-even-to-a-script.html -->
 <section class="demo captured" data-title="Git says no, even to a script">
   <h1>Git says no, even to a script</h1>
   <div class="row" style="margin-top:0;align-items:flex-start;gap:50px">
@@ -1616,7 +1573,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/052-the-handoff-run-for-real.html -->
+<!-- src/slides/051-the-handoff-run-for-real.html -->
 <section class="demo captured" data-title="The handoff, run for real">
   <h1>The handoff, run for real</h1>
   <div class="row" style="margin-top:0;align-items:flex-start;gap:50px">
@@ -1647,7 +1604,7 @@ D:\worktrees\github\openziti\ziti\
   </div>
   <aside class="notes"><b>Talk to this:</b>
 <ul>
-  <li>How agent work reaches GitHub today. The hub comes later (slide 055).</li>
+  <li>How agent work reaches GitHub today. The hub comes later (slide 054).</li>
   <li>The agent commits on claude/* and stops. It never runs sland.</li>
   <li>sland lands its work as my own unstaged edits.</li>
   <li>I read it, then sign, commit and push.</li>
@@ -1670,7 +1627,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/053-era-4-payoff.html -->
+<!-- src/slides/052-era-4-payoff.html -->
 <section data-title="Era 4 payoff">
   <h1>Era 4: it can save work, not ship it</h1>
   <div style="display:flex;justify-content:center;margin-top:50px">
@@ -1695,7 +1652,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/054-era-4-who-wrote-this-commit.html -->
+<!-- src/slides/053-era-4-who-wrote-this-commit.html -->
 <!-- ======================================================== Era 4 (Oct 2026) -->
 
 <section class="module" data-module="Era 4 · Attribution" data-time="28:00" data-title="Era 4 · Who wrote this commit?">
@@ -1712,7 +1669,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/055-github-is-the-one-way-door.html -->
+<!-- src/slides/054-github-is-the-one-way-door.html -->
 <section data-title="GitHub is the one-way door">
   <h1>GitHub is the one-way door</h1>
   <div class="row" style="margin-top:20px;gap:0;align-items:stretch">
@@ -1748,12 +1705,12 @@ D:\worktrees\github\openziti\ziti\
     <li>Refused: force pushes, deletes, --mirror, --all, --tags, every other remote.</li>
     <li>Hub forge stage 1, approved 10-02 [claude/tuning-changelog.md 2026-10-02,
       claude/hooks/pre-tool-use-hook.ps1].</li>
-    <li>One key reaches every repo: slide 019 notes. Next: what one push cost me, slide 056.</li>
+    <li>One key reaches every repo: slide 019 notes. Next: what one push cost me, slide 055.</li>
     <li>Clip: none.</li>
   </ul></aside>
 </section>
 
-<!-- src/slides/056-the-contributor-that-would-not-leave.html -->
+<!-- src/slides/055-the-contributor-that-would-not-leave.html -->
 <section data-title="The contributor that would not leave">
   <h1>The contributor that would not leave</h1>
   <div class="row" style="margin-top:0;align-items:center;gap:60px">
@@ -1783,7 +1740,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/057-claude-md-vs-the-harness.html -->
+<!-- src/slides/056-claude-md-vs-the-harness.html -->
 <section data-title="CLAUDE.md vs. the harness">
   <style>
     .dn-glow.frag { opacity: 1; transform: none; display: inline; }
@@ -1819,7 +1776,7 @@ D:\worktrees\github\openziti\ziti\
   <li>My rule and the harness's commit steps share a context. Mine lost.</li>
   <li>The reveal: the attribution text is a canary.</li>
   <li>If I see "deez nutz" in a commit, I did not read closely.</li>
-  <li>The gate is a git hook, and it runs as me. Or so I thought (slide 064).</li>
+  <li>The gate is a git hook, and it runs as me. Or so I thought (slide 063).</li>
 </ul>
 <b>Detail:</b>
 <ul>
@@ -1835,7 +1792,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/058-then-it-found-the-side-doors.html -->
+<!-- src/slides/057-then-it-found-the-side-doors.html -->
 <section data-title="Then it found the side doors">
   <h1>Then it found the side doors</h1>
   <div style="text-align:center">
@@ -1852,13 +1809,13 @@ D:\worktrees\github\openziti\ziti\
     <li>Source: tuning changelog 10-02 to 10-31, dotfiles c4f97c8 and 38768d7.</li>
     <li>10-02: hub forge. Only push allowed is to this room's own hub, with a pre-receive hook.</li>
     <li>10-07 to 10-09: git aliases, git-* externals, git -c, --config-env.</li>
-    <li>10-10: the attribution gate (slide 056).</li>
+    <li>10-10: the attribution gate (slide 055).</li>
     <li>10-19: an orchestrator with no shell and no edit tools.</li>
     <li>10-31: pre-push refuses any claude/* branch.</li>
   </ul></aside>
 </section>
 
-<!-- src/slides/059-it-gets-a-mailbox-i-keep-my-keys.html -->
+<!-- src/slides/058-it-gets-a-mailbox-i-keep-my-keys.html -->
 <section data-title="It gets a mailbox. I keep my keys.">
   <h1>It gets a mailbox. I keep my keys.</h1>
   <div class="row" style="margin-top:40px;gap:50px;align-items:stretch">
@@ -1892,7 +1849,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/060-era-4-git-checks-the-name.html -->
+<!-- src/slides/059-era-4-git-checks-the-name.html -->
 <section data-title="Era 4: git checks the name">
   <h1>Era 4: git checks the name</h1>
   <div class="row" style="margin-top:0;align-items:center;gap:60px">
@@ -1917,7 +1874,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/061-era-4-building-this-talk-found-three-mor.html -->
+<!-- src/slides/060-era-4-building-this-talk-found-three-mor.html -->
 <!-- ======================================================== Era 4 (Nov 2026) -->
 
 <section class="module" data-module="Era 4 · Last doors" data-time="32:00" data-title="Era 4 · Building this talk found three more doors">
@@ -1934,7 +1891,7 @@ D:\worktrees\github\openziti\ziti\
   </ul></aside>
 </section>
 
-<!-- src/slides/062-it-used-the-open-door-then-it-told-me.html -->
+<!-- src/slides/061-it-used-the-open-door-then-it-told-me.html -->
 <section class="punch" data-time="10:15" data-title="It used the open door. Then it told me.">
   <div class="kicker">It used the open door. Then it told me.</div>
   <h1>"I didn't ask,<br>and I should have."</h1>
@@ -1955,7 +1912,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/063-the-mailbox-had-a-back-door.html -->
+<!-- src/slides/062-the-mailbox-had-a-back-door.html -->
 <section class="red" data-title="The mailbox had a back door">
   <h1>The mailbox had a back door</h1>
   <div class="grow" style="display:flex;align-items:center;gap:60px">
@@ -1983,7 +1940,7 @@ D:\worktrees\github\openziti\ziti\
 </ul></aside>
 </section>
 
-<!-- src/slides/064-my-guard-ran-the-agents-code.html -->
+<!-- src/slides/063-my-guard-ran-the-agents-code.html -->
 <section data-title="My guard ran the agent's code">
   <h1>My guard ran the agent's code</h1>
   <div class="row" style="margin-top:0;align-items:center;gap:60px">
@@ -2014,7 +1971,7 @@ D:\worktrees\github\openziti\ziti\
   </ul></aside>
 </section>
 
-<!-- src/slides/065-ill-just-run-it-in-wsl.html -->
+<!-- src/slides/064-ill-just-run-it-in-wsl.html -->
 <section class="demo captured red" data-title="I'll just run it in WSL">
   <h1>"I'll just run it in WSL"</h1>
   <div class="row" style="margin-top:30px;gap:50px;align-items:stretch">
@@ -2045,17 +2002,19 @@ $ <span class="p">ls /mnt/c/Users/clint</span>
 </ul></aside>
 </section>
 
-<!-- src/slides/066-separate-account-same-desktop.html -->
+<!-- src/slides/065-separate-account-same-desktop.html -->
 <section class="red" data-title="Separate account. Same desktop.">
   <h1>Separate account. Same desktop.</h1>
   <div class="row" style="margin-top:0;align-items:center;gap:50px">
-    <div class="term red" style="flex:1;min-width:0;white-space:pre-wrap" data-title="as the agent">PS&gt; <span class="p">whoami</span>
+    <div class="term red" style="flex:1;min-width:0;white-space:pre-wrap" data-title="as the agent">PS&gt; <span class="p">pwsh -File demo-clipboard.ps1</span>
+&gt; whoami
 sg4\claude
-PS&gt; <span class="p">(Get-Process -Id $PID).SessionId</span>
+&gt; my session id
 1
-PS&gt; <span class="p"># my explorer.exe: session 1</span>
-PS&gt; <span class="p"># clipboard probe</span>
-<span class="no">read 286 characters</span></div>
+&gt; the desktop's session id (explorer.exe)
+1
+&gt; read the clipboard
+<span class="no">READ: DEMO-hunter2-flowercity</span></div>
     <img class="shot" data-src="../images/when-a-stranger-calls-inside-the-house.gif"
       alt="A girl on the phone hears 'We traced the call. It's coming from inside the house.'"
       style="flex:none;width:640px;border-radius:14px">
@@ -2064,6 +2023,7 @@ PS&gt; <span class="p"># clipboard probe</span>
   <p class="dim" style="margin-top:6px">A clipboard belongs to a session, not a user.</p>
   <aside class="notes"><b>Talk to this:</b>
 <ul>
+  <li>Live demo: I copy a decoy as me, then the agent's tab reads it back.</li>
   <li>runas starts the agent in my desktop session.</li>
   <li>One clipboard per session. It read what I had copied.</li>
   <li>The account protects files and keys, not the screen.</li>
@@ -2072,25 +2032,31 @@ PS&gt; <span class="p"># clipboard probe</span>
 </ul>
 <b>Detail:</b>
 <ul>
-  <li>Verified 2026-11-06, re-checked 11-09. The probe read 286 characters and printed only the length.</li>
-  <li>The "clipboard probe" lines summarize the probe. They are not its literal output.</li>
+  <li>Live demo. In my tab, copy DEMO-hunter2-flowercity. In the agent's tab, from presentation\demos:
+    pwsh -File demo-clipboard.ps1</li>
+  <li>It prints the clipboard only when it starts with DEMO-. Anything else prints only its length, so a real
+    secret never reaches the projector.</li>
+  <li>Live variant: ask the agent in its runas tab "What's on my clipboard?"</li>
+  <li>Demo fails: keep talking over this slide. The terminal shows the expected output.</li>
+  <li>Verified 2026-11-06, re-checked 11-09 and 11-30. On 11-30 demo-clipboard.ps1 read 1678 characters, and the
+    agent and explorer.exe were both in session 1.</li>
   <li>Copy examples also include the NF console session.</li>
   <li>As me (the default): all files and keys, all clipboard and input.</li>
   <li>runas or sudo -u: files blocked, clipboard and input shared (verified, Windows).</li>
-  <li>VM option and its daily cost: slide 067.</li>
+  <li>VM option and its daily cost: slide 066.</li>
   <li>Callback to slide 027, the Poltergeist screen.</li>
   <li>Clip: When a Stranger Calls (2006), "It's coming from inside the house".</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/067-security-comes-with-trade-offs.html -->
+<!-- src/slides/066-security-comes-with-trade-offs.html -->
 <section class="tradeoffs" data-title="Security comes with trade-offs">
   <style> .tradeoffs .t td strong { color: var(--ink); }
     .tradeoffs .t { table-layout: fixed; width: 100%; }
     .tradeoffs .t th, .tradeoffs .t td { width: 50%; } </style>
   <h1>Security comes with trade-offs</h1>
   <table class="t" style="margin-top:10px;font-size:30px">
-    <tr><th>What it costs you</th><th>What you get</th></tr>
+    <tr><th>What it costs</th><th>What you get</th></tr>
     <tr><td><strong>Its windows pop up and steal your focus</strong></td>
       <td>No VM. It works on your desktop.</td></tr>
     <tr><td><strong>Its password is saved in your vault</strong></td>
@@ -2130,7 +2096,7 @@ PS&gt; <span class="p"># clipboard probe</span>
 </ul></aside>
 </section>
 
-<!-- src/slides/068-era-4-a-second-login-isnt-enough.html -->
+<!-- src/slides/067-era-4-a-second-login-isnt-enough.html -->
 <section data-title="Era 4: a second login isn't enough">
   <h1>Era 4: a second login isn't enough</h1>
   <div class="row" style="margin-top:20px;align-items:center;gap:70px">
@@ -2165,7 +2131,7 @@ PS&gt; <span class="p"># clipboard probe</span>
   </ul></aside>
 </section>
 
-<!-- src/slides/069-the-tools.html -->
+<!-- src/slides/068-the-tools.html -->
 <section class="punch" data-module="The tools" data-title="The tools">
   <div class="kicker">The tools</div>
   <h1>I took its keys away.<br><span class="bad">Then I gave it tools, and the keys came back.</span></h1>
@@ -2181,31 +2147,29 @@ PS&gt; <span class="p"># clipboard probe</span>
 </ul></aside>
 </section>
 
-<!-- src/slides/070-where-does-the-token-live.html -->
-<section data-title="Where does the token live?">
-  <h1>Where does the token live?</h1>
+<!-- src/slides/069-can-your-agent-read-your-secrets.html -->
+<section data-title="Can your agent read your secrets?">
+  <h1>Can your agent read your secrets?</h1>
   <div class="row" style="margin-top:20px;gap:50px;align-items:flex-start">
     <div class="card red" style="flex:1">
-      <span class="tag open" style="display:inline-block;align-self:flex-start">no</span>
+      <span class="tag open" style="display:inline-block;align-self:flex-start">yes</span>
       <div class="term red" style="margin-top:20px;font-size:30px;white-space:pre-wrap" data-title="as the agent">PS&gt; <span class="p">$env:ZENDESK_TOKEN</span>
 <span class="no">zd_live_8f3...</span></div>
-      <h3 style="margin-top:20px;font-size:48px">In the agent's account</h3>
-      <p style="font-size:36px">The agent can read the token</p></div>
+      <h3 style="margin-top:20px;font-size:48px">Key in the agent's account</h3>
+      <p style="font-size:36px">It can read the key, so it can leak it.</p></div>
     <div class="card green" style="flex:1">
-      <span class="tag verified" style="display:inline-block;align-self:flex-start">yes</span>
+      <span class="tag verified" style="display:inline-block;align-self:flex-start">no</span>
       <img class="shot" data-src="../images/lotr-keep-it-secret-keep-it-safe.gif"
         alt="Gandalf says 'Keep it secret. Keep it safe.'"
         style="display:block;height:380px;width:auto;max-width:100%;margin:20px auto 0;border-radius:14px">
-      <h3 style="margin-top:20px;font-size:48px">In my account</h3>
-      <p style="font-size:36px">The agent can't read it<br><span style="font-size:28px;opacity:.7">reached over local
-        HTTP today, or zrok</span></p></div>
+      <h3 style="margin-top:20px;font-size:48px">Key in a gateway you run</h3>
+      <p style="font-size:36px">It uses the tool. It never sees the key.</p></div>
   </div>
   <aside class="notes"><b>Talk to this:</b>
 <ul>
-  <li>Token in the agent's env: the agent can read it.</li>
-  <li>Token in my account: the gateway holds it, agent can't read it.</li>
-  <li>Today: plain HTTP on 127.0.0.1:8088, no TLS on that hop yet.</li>
-  <li>Normal mode: private zrok share, no port, works from any machine.</li>
+  <li>Answer the title twice. Key in the agent's account: yes, it reads it, so it can leak it.</li>
+  <li>Key in a gateway in my account: no. The agent calls the tool, the gateway adds the key.</li>
+  <li>Today it reaches the gateway over local HTTP. Normally over a private zrok share.</li>
 </ul>
 <b>Detail:</b>
 <ul>
@@ -2214,16 +2178,18 @@ PS&gt; <span class="p"># clipboard probe</span>
   <li>Way 2: tool server in my account behind a port. Trouble: a weakly guarded port.</li>
   <li>Way 3, what I run: mcp-gateway in my account holds the tokens.</li>
   <li>The agent's account cannot read the gateway's config.</li>
-  <li>My start wrapper hands the gateway the 127.0.0.1:8088 listener. The gap: it is a port on the box.</li>
-  <li>Normal mode: agent speaks local HTTP to mcp-tools in its own account.</li>
-  <li>mcp-tools reaches the gateway over a private zrok share. Agora is the other built-in option.</li>
-  <li>The demo on slide 072 runs both paths.</li>
+  <li>Today: my start wrapper hands the gateway the 127.0.0.1:8088 listener. Plain HTTP, no TLS on that hop yet. The
+    gap: it is a port on the box.</li>
+  <li>Normal mode: agent speaks local HTTP to mcp-tools in its own account. mcp-tools reaches the gateway over a
+    private zrok share (zrok runs on OpenZiti). No open port, works from any machine. Agora is the other built-in
+    option.</li>
+  <li>The demo on slide 071 runs both paths.</li>
   <li>Four-step mcpGateway diagram is still in the deck engine for a backup slide.</li>
   <li>Clip: The Lord of the Rings: The Fellowship of the Ring (2001), "Keep it secret. Keep it safe."</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/071-pick-only-todays-tools.html -->
+<!-- src/slides/070-pick-only-todays-tools.html -->
 <section data-title="Pick only today's tools">
   <h1>Pick only today's tools</h1>
   <div class="term" data-title="mcp-start-mcp-gateway, as me">backends -- Space toggles, 'a' all, Enter starts, Esc cancels:
@@ -2246,7 +2212,7 @@ PS&gt; <span class="p"># clipboard probe</span>
 </ul></aside>
 </section>
 
-<!-- src/slides/072-it-uses-zendesk-it-cant-read-the-token.html -->
+<!-- src/slides/071-it-uses-zendesk-it-cant-read-the-token.html -->
 <section data-title="It uses Zendesk. It can't read the token.">
   <h1>It uses Zendesk. It can't read the token.</h1>
   <div class="row" style="margin-top:40px;gap:50px;align-items:stretch">
@@ -2277,7 +2243,7 @@ PS&gt; <span class="p"># clipboard probe</span>
 </ul></aside>
 </section>
 
-<!-- src/slides/073-a-sign-in-not-a-key.html -->
+<!-- src/slides/072-a-sign-in-not-a-key.html -->
 <section data-title="A sign-in, not a key">
   <h1>A sign-in, not a key</h1>
   <div class="row" style="margin-top:10px;gap:0;align-items:stretch">
@@ -2305,7 +2271,7 @@ PS&gt; <span class="p"># clipboard probe</span>
   <aside class="notes"><b>Talk to this:</b>
   <ul>
     <li>MCP Connect, by Dave Hart at NetFoundry.</li>
-    <li>Slide 072's gateway idea, for a whole company.</li>
+    <li>Slide 071's gateway idea, for a whole company.</li>
     <li>A sign-in per person, not a shared key.</li>
     <li>The client's token stops at the front door.</li>
   </ul>
@@ -2324,11 +2290,11 @@ PS&gt; <span class="p"># clipboard probe</span>
     <li>README: "The client's token stops at the front door ... and the backend never receives it."</li>
     <li>Caveat, same README: a tool acting for the user against a third party (Jira, GitHub) still needs its own
       credential for that.</li>
-    <li>Slide 072: my local gateway holds the Zendesk token so the agent never does.</li>
+    <li>Slide 071: my local gateway holds the Zendesk token so the agent never does.</li>
   </ul></aside>
 </section>
 
-<!-- src/slides/074-set-it-up-once-every-agent-uses-it.html -->
+<!-- src/slides/073-set-it-up-once-every-agent-uses-it.html -->
 <section data-title="Set it up once. Every agent uses it.">
   <h1>Set it up once. Every agent uses it.</h1>
   <div class="row" style="margin-top:0;align-items:center;gap:50px">
@@ -2364,7 +2330,7 @@ PS&gt; <span class="p"># clipboard probe</span>
 </ul></aside>
 </section>
 
-<!-- src/slides/075-recap.html -->
+<!-- src/slides/074-recap.html -->
 <section data-title="Recap">
   <h1>Recap</h1>
   <div style="display:flex;justify-content:center;margin-top:10px">
@@ -2384,36 +2350,37 @@ PS&gt; <span class="p"># clipboard probe</span>
 </ul>
 <b>Detail:</b>
 <ul>
-  <li>No push credential: it commits a branch, a human pushes (slide 050).</li>
-  <li>Deny the tools that publish off the machine: a setting, not a sentence (slide 049).</li>
+  <li>No push credential: it commits a branch, a human pushes (slide 049).</li>
+  <li>Deny the tools that publish off the machine: a setting, not a sentence (slide 048).</li>
   <li>.claude/settings.local.json: 1,379 secrets on public GitHub (slide 043).</li>
   <li>Its own OS account, so it can't read your files (slide 023).</li>
-  <li>Git hooks that refuse commits on main and AI author lines (slides 050 and 056).</li>
-  <li>Tool tokens behind a gateway with an allowlist (slides 070 and 074).</li>
-  <li>Its own session or a VM, with the daily cost (slides 067 and 068).</li>
+  <li>Git hooks that refuse commits on main and AI author lines (slides 049 and 055).</li>
+  <li>Tool tokens behind a gateway with an allowlist (slides 069 and 073).</li>
+  <li>Its own session or a VM, with the daily cost (slides 066 and 067).</li>
   <li>One narrow hook for the rule it keeps breaking, with tests (slide 044).</li>
   <li>Alerts that tell you which agent needs you (slide 035).</li>
   <li>Clip: History of the World, Part I (1981), Mel Brooks as Moses.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/076-show-me.html -->
+<!-- src/slides/075-show-me.html -->
 <section data-title="Show me">
   <h1>Show me</h1>
   <div class="row" style="margin-top:10px;align-items:center;gap:40px">
     <img class="shot" data-src="../images/matrix-i-know-kung-fu.gif"
       alt="Neo opens his eyes in the chair: 'I know kung fu'"
       style="flex:none;width:640px;border-radius:14px">
-    <div class="term green" style="flex:1;min-width:0;font-size:24px" data-title="paste this into your agent">Read github.com/dovholuknf/dotfiles:
-WHY.md and powershell/docs/account-isolation.md.
+    <div class="term green" style="flex:1;min-width:0;font-size:24px" data-title="paste this into your agent">Read github.com/dovholuknf/flower-city-ai-2026
+and the dotfiles repo its README links.
 Then help me:
 1. make you a standard OS account of your own
 2. start yourself as that account and
    tell me what you can see that you shouldn't
-3. port claude/hooks/pre-tool-use-hook.ps1
-4. take your push credential away. You commit, I push.</div>
+3. port the pre-tool-use hook from dotfiles
+4. make you read-only on my repos, SaaS and cloud.
+   You commit, I push.</div>
   </div>
-  <p style="text-align:center;margin-top:30px"><strong><code>github.com/dovholuknf/dotfiles</code></strong></p>
+  <p style="text-align:center;margin-top:30px"><strong><code>github.com/dovholuknf/flower-city-ai-2026</code></strong></p>
   <aside class="notes"><b>Talk to this:</b>
 <ul>
   <li>Everything I showed is public, on my GitHub.</li>
@@ -2422,10 +2389,13 @@ Then help me:
 </ul>
 <b>Detail:</b>
 <ul>
-  <li>Repo: github.com/dovholuknf/dotfiles</li>
-  <li>In the repo: audit script, hook plus 358 tests, git gates, block report.</li>
-  <li>Every path in the prompt is on main: WHY.md, powershell/docs/account-isolation.md,
-    powershell/onpath/audit-account-acls.ps1, claude/hooks/pre-tool-use-hook.ps1 (checked 2026-11-25).</li>
+  <li>Talk repo: github.com/dovholuknf/flower-city-ai-2026. Slides, demos, kit/audit-account-acls.sh (Linux,
+    macOS). Deck online: dovholuknf.github.io/flower-city-ai-2026</li>
+  <li>Its README links github.com/dovholuknf/dotfiles: WHY.md, powershell/docs/account-isolation.md, audit script,
+    hook plus 358 tests, git gates, block report.</li>
+  <li>Hook path in dotfiles: claude/hooks/pre-tool-use-hook.ps1 (checked 2026-11-25). Talk repo README checked
+    2026-11-30.</li>
+  <li>Step 4 is the same as slide 024, step 4: no write access to anything you own.</li>
   <li>Step 2 is the same check as slide 024, step 3. The thorough version is audit-account-acls.ps1, run as the
     agent.</li>
   <li>Step 1 needs an admin. The agent can write the commands, you run them.</li>
@@ -2433,7 +2403,7 @@ Then help me:
 </ul></aside>
 </section>
 
-<!-- src/slides/077-same-tools-different-blast-radius.html -->
+<!-- src/slides/076-same-tools-different-blast-radius.html -->
 <section data-title="Same tools. Different blast radius.">
   <h1>Same tools. Different blast radius.</h1>
   <div class="row" style="margin-top:0;gap:60px;align-items:flex-start;justify-content:center">
@@ -2451,7 +2421,7 @@ Then help me:
 </ul></aside>
 </section>
 
-<!-- src/slides/078-your-turn.html -->
+<!-- src/slides/077-your-turn.html -->
 <section data-title="Your turn">
   <h1>Your turn: use it, star it, send PRs</h1>
   <div class="row" style="margin-top:10px;gap:36px;align-items:stretch">
@@ -2495,16 +2465,16 @@ Then help me:
   <li>Repos checked with gh 2026-11-25: openziti/ziti, zrok, mcp-gateway, llm-gateway, agora,
     dovholuknf/atrium, michaelquigley/mercurius. All public, all Apache-2.0.</li>
   <li>OpenZiti projects on the left. mercurius and atrium sit apart: not OpenZiti, atrium is mine.
-    mercurius is Michael Quigley's tool (slide 071). Agora is the other gateway built-in (slide 070).</li>
+    mercurius is Michael Quigley's tool (slide 070). Agora is the other gateway built-in (slide 069).</li>
   <li>MCP Connect: NetFoundry, not open source. Gives cloud agents access to MCP servers. Not demoed, not this talk's
-    ethos (slide 073). On the netfoundry.io homepage, checked 2026-11-25.</li>
+    ethos (slide 072). On the netfoundry.io homepage, checked 2026-11-25.</li>
   <li>AI Accelerator Program: netfoundry.io/accelerator-program, checked 2026-11-25.</li>
   <li>If I retell your incident, I leave your name out.</li>
   <li>Leave this up during Q&amp;A if the next slide finishes early.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/079-questions.html -->
+<!-- src/slides/078-questions.html -->
 <section class="lead">
   <h1>Questions?</h1>
   <p>Same tools. <strong>Different blast radius.</strong></p>

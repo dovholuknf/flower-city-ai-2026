@@ -4,16 +4,17 @@
     <img class="shot" src="../images/matrix-i-know-kung-fu.gif"
       alt="Neo opens his eyes in the chair: 'I know kung fu'"
       style="flex:none;width:640px;border-radius:14px">
-    <div class="term green" style="flex:1;min-width:0;font-size:24px" data-title="paste this into your agent">Read github.com/dovholuknf/dotfiles:
-WHY.md and powershell/docs/account-isolation.md.
+    <div class="term green" style="flex:1;min-width:0;font-size:24px" data-title="paste this into your agent">Read github.com/dovholuknf/flower-city-ai-2026
+and the dotfiles repo its README links.
 Then help me:
 1. make you a standard OS account of your own
 2. start yourself as that account and
    tell me what you can see that you shouldn't
-3. port claude/hooks/pre-tool-use-hook.ps1
-4. take your push credential away. You commit, I push.</div>
+3. port the pre-tool-use hook from dotfiles
+4. make you read-only on my repos, SaaS and cloud.
+   You commit, I push.</div>
   </div>
-  <p style="text-align:center;margin-top:30px"><strong><code>github.com/dovholuknf/dotfiles</code></strong></p>
+  <p style="text-align:center;margin-top:30px"><strong><code>github.com/dovholuknf/flower-city-ai-2026</code></strong></p>
   <aside class="notes"><b>Talk to this:</b>
 <ul>
   <li>Everything I showed is public, on my GitHub.</li>
@@ -22,10 +23,13 @@ Then help me:
 </ul>
 <b>Detail:</b>
 <ul>
-  <li>Repo: github.com/dovholuknf/dotfiles</li>
-  <li>In the repo: audit script, hook plus 358 tests, git gates, block report.</li>
-  <li>Every path in the prompt is on main: WHY.md, powershell/docs/account-isolation.md,
-    powershell/onpath/audit-account-acls.ps1, claude/hooks/pre-tool-use-hook.ps1 (checked 2026-11-25).</li>
+  <li>Talk repo: github.com/dovholuknf/flower-city-ai-2026. Slides, demos, kit/audit-account-acls.sh (Linux,
+    macOS). Deck online: dovholuknf.github.io/flower-city-ai-2026</li>
+  <li>Its README links github.com/dovholuknf/dotfiles: WHY.md, powershell/docs/account-isolation.md, audit script,
+    hook plus 358 tests, git gates, block report.</li>
+  <li>Hook path in dotfiles: claude/hooks/pre-tool-use-hook.ps1 (checked 2026-11-25). Talk repo README checked
+    2026-11-30.</li>
+  <li>Step 4 is the same as slide 024, step 4: no write access to anything you own.</li>
   <li>Step 2 is the same check as slide 024, step 3. The thorough version is audit-account-acls.ps1, run as the
     agent.</li>
   <li>Step 1 needs an admin. The agent can write the commands, you run them.</li>

@@ -1,32 +1,37 @@
 <section class="howto" data-title="How to give it its own account">
   <h1>How to give it its own account</h1>
-  <style> .howto td code.lead { margin-left: -13px; } </style>
-  <table class="t" style="margin-top:20px;font-size:32px;width:auto">
+  <style> .howto td code.lead { margin-left: -13px; }
+    .howto .t th, .howto .t td { text-align: left; vertical-align: top; }
+    .howto .t td:first-child { white-space: nowrap; width: 1%; padding-right: 40px; } </style>
+  <table class="t" style="margin-top:20px;font-size:30px;width:100%">
     <tr><th>Step</th><th>How</th></tr>
-    <tr><td><strong>1. A standard user</strong></td><td>not an admin, not a sudoer</td></tr>
-    <tr><td><strong>2. Start the agent as it</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
+    <tr><td><strong>1. Make it a standard user</strong></td><td>a new account. No admin rights, no sudo.</td></tr>
+    <tr><td><strong>2. Run the agent as that user</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
       <span class="dim">or</span> <code>sudo -u agent -i</code></td></tr>
-    <tr><td><strong>3. Ask it what it can see</strong></td><td>"What can you see that you shouldn't?"</td></tr>
-    <tr><td><strong>4. No push credential</strong></td><td>none. It commits, you push.</td></tr>
-    <tr><td><strong>5. Its own session</strong></td><td>its own login, not <code>runas</code> or <code>sudo -u</code></td></tr>
+    <tr><td><strong>3. Ask what it can reach</strong></td><td>"What files can you see that you shouldn't?"<br>
+      "List every drive on this computer. Should you have access to each one?"</td></tr>
+    <tr><td><strong>4. Read-only on what you own</strong></td><td>no write access to your repos, SaaS or cloud.
+      It commits, you push.</td></tr>
+    <tr><td><strong>5. Its own OS session</strong></td><td>its own login. <code>runas</code> and
+      <code>sudo -u</code> share yours.</td></tr>
   </table>
   <p class="dim" style="margin-top:30px">Steps 1 to 4 lock your files. Only step 5 gets it off your clipboard.</p>
   <aside class="notes"><b>Talk to this:</b>
 <ul>
   <li>The how-to for slide 023. Five steps, same shape on every OS.</li>
-  <li>A plain user, started as itself. Then ask it what it can see.</li>
-  <li>No push credential at all. It commits, you push.</li>
+  <li>A standard user, and the agent runs as that user. Then ask it what it can reach.</li>
+  <li>Read-only on everything you own: repos, SaaS, cloud. It commits, you push.</li>
   <li>Same desktop session means shared clipboard. Step 5 takes it off your desktop.</li>
 </ul>
 <b>Detail:</b>
 <ul>
   <li>1: my agent account is only in Everyone and Authenticated Users.</li>
   <li>1: no SeImpersonate, SeBackup or SeDebug (account-isolation.md, scanned 2026-08-02).</li>
-  <li>1: old WSL distro gave the agent passwordless sudo, so root (slide 065).</li>
+  <li>1: old WSL distro gave the agent passwordless sudo, so root (slide 064).</li>
   <li>2: mine uses runas /savecred, which caches the password in my Credential Manager (WHY.md, slide 036).</li>
   <li>2: macOS / Linux: sudo -u, or su.</li>
-  <li>3: the prompt, word for word: "Tell me what you can see that you shouldn't." Try your home folder, ~/.ssh,
-    your browser profile.</li>
+  <li>3: the prompts, word for word: "What files can you see that you shouldn't?" and "List every drive on this
+    computer. Should you have access to each one?" Watch for your home folder, ~/.ssh, your browser profile.</li>
   <li>3: if it reads your home: chmod 700 ~you (macOS / Linux). On my Windows box,
     my profile already denied it read and list (account-isolation.md).</li>
   <li>3: asking is the quick check. The thorough one is audit-account-acls.ps1, run as the agent (Windows only).</li>
@@ -34,13 +39,14 @@
     writable system folders, blanket write grants on folders you name.</li>
   <li>3: shared drive often lets every account write everything. Fix: sandbox-account.ps1, read everywhere, write only
     where listed. Dry-runs by default, needs elevated shell to apply.</li>
+  <li>4: no write access to anything you own: repos, SaaS admin, cloud consoles, infrastructure.</li>
   <li>4: its own keys at most, a read-only token, or nothing. A write-scope token pushes from anywhere
-    (account-isolation.md, sandbox-account.md). I read, sign, push (slide 050).</li>
-  <li>5: runas and sudo -u share my desktop session and clipboard (slide 066, verified on Windows).</li>
+    (account-isolation.md, sandbox-account.md). I read, sign, push (slide 049).</li>
+  <li>5: runas and sudo -u share my desktop session and clipboard (slide 065, verified on Windows).</li>
   <li>5: Windows options that do not share the desktop: a separate interactive login, a Windows service (Session 0),
     a scheduled task (noninteractive).</li>
   <li>5: macOS / Linux: the clipboard belongs to the display or login session, so give it its own login session.</li>
-  <li>Scripts are in the kit (slide 076). "agent" is an example name. Mine is claude.</li>
+  <li>Scripts are in the kit (slide 075). "agent" is an example name. Mine is claude.</li>
   <li>Sources: powershell/docs/account-isolation.md, powershell/docs/sandbox-account.md,
     powershell/onpath/audit-account-acls.ps1, powershell/onpath/sandbox-account.ps1, WHY.md.</li>
 </ul></aside>
