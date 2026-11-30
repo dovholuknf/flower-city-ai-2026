@@ -1,0 +1,44 @@
+<section data-title="A hook reads text/commands, not intent">
+  <h1>A hook reads text/commands, not intent</h1>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:center">
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:30px">
+      <div class="card green">
+        <span class="tag verified" style="display:inline-block;align-self:flex-start">blocked</span>
+        <h3 style="margin-top:16px;font-size:44px"><code>git push</code></h3>
+        <p style="font-size:32px">The hook sees the words and says no</p></div>
+      <div class="card red">
+        <span class="tag open" style="display:inline-block;align-self:flex-start">can't be blocked</span>
+        <h3 style="margin-top:16px;font-size:44px"><code style="color: var(--red);border-color: rgba(255, 59, 92, .3)">./git-push.sh</code></h3>
+        <p style="font-size:32px">Base64 encoded, in Python, or in a bash script</p></div>
+    </div>
+    <div style="flex:none;width:780px;position:relative;font-weight:800;color:#fff;text-align:center;
+      text-shadow:0 0 6px #000,0 0 12px #000,0 2px 4px #000">
+      <img class="shot" src="../images/distracted-boyfriend.jpg"
+        alt="A man walking with his girlfriend turns to stare at another woman while his girlfriend glares at him"
+        style="display:block;width:100%;border-radius:14px">
+      <div style="position:absolute;left:4%;top:68%;width:40%;font-size:34px">the same push,<br>from bash</div>
+      <div style="position:absolute;left:50%;top:60%;width:24%;font-size:38px">the agent</div>
+      <div style="position:absolute;left:74%;top:18%;width:24%;font-size:38px">the hook</div>
+    </div>
+  </div>
+  <p style="margin-top:40px;font-size:40px">It catches mistakes. <strong>It can't stop an agent that is trying to get
+    around it.</strong></p>
+  <aside class="notes"><b>Talk to this:</b>
+  <ul>
+    <li>The hook matches text. Hide the text, nothing to match.</li>
+    <li>A script with git push walks through. So does base64.</li>
+    <li>So what stops the push? Not this layer.</li>
+    <li>Same lesson in git: a client-side pre-push hook is skippable.</li>
+  </ul>
+  <b>Detail:</b>
+  <ul>
+    <li>LIVE option: pwsh -File presentation/demos/demo-hook.ps1, about 5 seconds, no LLM.</li>
+    <li>Demo pipes the JSON the harness sends into the real hook, one line per fake command.</li>
+    <li>Demo result: six blocks, git status allowed, script push and base64 push walk through.</li>
+    <li>07-31: pre-push hook refuses any commit without my signature. Agent-signed commits cannot reach origin.</li>
+    <li>It is client side, so --no-verify skips it.</li>
+    <li>Era 4 (11-03): the gate blocks --no-verify and core.hooksPath changes.</li>
+    <li>Sources: timeline.md, dotfiles 58937b2, 1089a19.</li>
+    <li>Meme: Distracted Boyfriend (Antonio Guillem stock photo, via imgflip). Rights check before the public deck.</li>
+  </ul></aside>
+</section>

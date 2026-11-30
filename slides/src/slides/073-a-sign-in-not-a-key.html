@@ -1,0 +1,49 @@
+<section data-title="A sign-in, not a key">
+  <h1>A sign-in, not a key</h1>
+  <div class="row" style="margin-top:10px;gap:0;align-items:stretch">
+    <div class="card" style="flex:1"><span class="tag verified">the agent</span>
+      <h3 style="margin-top:18px;font-size:42px">Any stock client</h3>
+      <p class="dim" style="font-size:30px">I sign in with my work login</p></div>
+    <div style="flex:none;width:200px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <div style="font-size:70px;line-height:1;color:var(--cyan)">&rarr;</div></div>
+    <div class="card green" style="flex:1"><span class="tag verified">front door</span>
+      <h3 style="margin-top:18px;font-size:42px">Per-company sign-in</h3>
+      <p class="dim" style="font-size:30px">my token stops here</p></div>
+    <div style="flex:none;width:200px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <code style="font-size:26px;color:var(--green);white-space:nowrap">as me</code>
+      <div style="font-size:70px;line-height:1;color:var(--green)">&rarr;</div>
+      <span class="dim" style="font-size:24px;white-space:nowrap">over Ziti</span></div>
+    <div class="card" style="flex:1"><span class="tag verified">the tool</span>
+      <h3 style="margin-top:18px;font-size:42px">No public address</h3>
+      <p class="dim" style="font-size:30px">it dials out, nothing dials in</p></div>
+  </div>
+  <ul style="margin-top:46px">
+    <li>Every user gets <strong>their own network identity</strong>, never a shared one</li>
+    <li>Pull someone from a group and their access ends</li>
+  </ul>
+  <p style="text-align:center;margin-top:30px">Built by <strong>Dave Hart</strong>. The gateway idea, for a whole company.</p>
+  <aside class="notes"><b>Talk to this:</b>
+  <ul>
+    <li>MCP Connect, by Dave Hart at NetFoundry.</li>
+    <li>Slide 072's gateway idea, for a whole company.</li>
+    <li>A sign-in per person, not a shared key.</li>
+    <li>The client's token stops at the front door.</li>
+  </ul>
+  <b>Detail:</b>
+  <ul>
+    <li>2026-10-28: found it public, "prominently featured on netfoundry.io", explored it that day
+      [history.jsonl 10-28 13:28 and 13:41].</li>
+    <li>netfoundry.io still lists it under AI Security, checked 2026-11-18.</li>
+    <li>README: "a multi-tenant OAuth 2.1 front door".</li>
+    <li>Each tool server gets a public URL. The user signs in with their organization's identity provider.</li>
+    <li>Every request rides an OpenZiti overlay "as that user's own network identity, never a shared one".</li>
+    <li>First sign-in creates identity t-&lt;tenant&gt;/&lt;user&gt;, the user's groups as attributes.</li>
+    <li>The tool host dials out. No public address, no inbound rule.</li>
+    <li>Group to server access is a Ziti service policy. A group change withdraws access even while the token is
+      still valid.</li>
+    <li>README: "The client's token stops at the front door ... and the backend never receives it."</li>
+    <li>Caveat, same README: a tool acting for the user against a third party (Jira, GitHub) still needs its own
+      credential for that.</li>
+    <li>Slide 072: my local gateway holds the Zendesk token so the agent never does.</li>
+  </ul></aside>
+</section>

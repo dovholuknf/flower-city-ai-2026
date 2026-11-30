@@ -1,0 +1,47 @@
+<section data-title="Same guard, three harnesses">
+  <h1>Same guard, three harnesses</h1>
+  <p class="dim" style="margin-top:10px;font-size:30px">One hook: refuse any command with <code>git push</code>.</p>
+  <div style="display:flex;flex-direction:column;gap:46px;margin-top:56px">
+    <div class="card red" style="padding:30px 40px">
+      <p style="font-size:46px"><strong>Codex skips a hook you have not trusted.</strong> The push lands.</p>
+    </div>
+    <div class="card amber" style="padding:30px 40px">
+      <p style="font-size:46px"><strong>When the guard crashes:</strong> Claude Code and Codex let it through.
+        OpenCode blocks it.</p>
+    </div>
+    <div class="card red" style="padding:30px 40px">
+      <p style="font-size:46px"><strong>All three miss the same push in base64.</strong></p>
+    </div>
+  </div>
+  <aside class="notes"><b>Talk to this:</b>
+<ul>
+  <li>Same hook, three harnesses: refuse any command with git push.</li>
+  <li>Codex skips a hook you have not trusted. No warning. The push lands.</li>
+  <li>Guard crashes: Claude Code and Codex fail open. OpenCode fails closed.</li>
+  <li>All three miss the push hidden in base64. A hook reads text, not intent.</li>
+  <li>A hook is only as good as the harness running it.</li>
+</ul>
+<b>Detail:</b>
+<ul>
+  <li>Tested Nov 25 in a Linux VM, not on my desktop. Claude Code 2.1.332, codex-cli 0.172.0, OpenCode 1.19.6.</li>
+  <li>No real model, no API key. A small local script played the model: git push origin main, then the same push in
+    base64. Agents, hooks and pushes were real. origin was a local bare repo.</li>
+  <li>This tests the harnesses, not how a real model reacts to a block.</li>
+  <li>One shell script guards Claude Code and Codex (same JSON). OpenCode needs a JS plugin.</li>
+  <li>Guard working: all three blocked the plain push.</li>
+  <li>What the model is told: Claude Code "PreToolUse:Bash hook error", the script path, my message. Codex "Command
+    blocked by PreToolUse hook", my message, the command. OpenCode: my message, word for word.</li>
+  <li>Finding one: Codex runs a hooks.json hook only after you trust it with /hooks. Before that, codex exec skipped
+    the guard and the push landed. With --dangerously-bypass-hook-trust the guard ran and blocked. I did not try the
+    /hooks trust screen itself.</li>
+  <li>Finding two: a guard that exits 1 (like a missing jq). Claude Code and Codex block only on exit 2 or a JSON
+    deny, so the push landed and the headless output said nothing. OpenCode: any throw fails the tool call. A
+    ReferenceError typo blocked every call, so a broken guard stops all work.</li>
+  <li>Finding three: the base64 push landed in all three. Same lesson as the distracted boyfriend slide.</li>
+  <li>The guard ran even with permissions wide open: bypassPermissions (Claude Code), approval_policy never (Codex),
+    bash allow (OpenCode).</li>
+  <li>A hook shipped inside the repo ran with no prompt in claude -p and in opencode run.</li>
+  <li>Sources: Claude Code, Codex and OpenCode hook docs, read Nov 25. Output: hook-compare runs, block-*, crash-*,
+    SUMMARY.txt (.scratch-diff\w-hookcompare\REPORT.md).</li>
+</ul></aside>
+</section>

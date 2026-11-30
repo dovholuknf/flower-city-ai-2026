@@ -1,0 +1,33 @@
+<section data-title="Era 4: a second login isn't enough">
+  <h1>Era 4: a second login isn't enough</h1>
+  <div class="row" style="margin-top:20px;align-items:center;gap:70px">
+    <div style="flex:none;text-align:center">
+      <div style="font-size:220px;font-weight:800;line-height:1;color:#fff;text-shadow:0 0 40px rgba(255, 59, 92, .55)">3</div>
+      <p style="font-size:48px;font-weight:700;margin-top:10px">holes still open</p>
+    </div>
+    <ul style="flex:1">
+      <li>Shared desktop: my clipboard, my windows</li>
+      <li><code>D:\</code> is writable by every user, <code>D:\git</code> too</li>
+      <li>Its own keys are readable in its distro</li>
+    </ul>
+  </div>
+  <p class="dim" style="text-align:center;margin-top:30px">Not scanned yet: services and scheduled tasks.</p>
+  <p class="dim" style="text-align:center;margin-top:10px">Written down, on purpose. Next: <strong>what I run, then a team baseline</strong>.</p>
+  <aside class="notes"><b>Talk to this:</b>
+  <ul>
+    <li>Era 4 payoff: runas is not enough.</li>
+    <li>The honest list: three holes still open.</li>
+    <li>Declined fixes are choices, written down, not oversights.</li>
+  </ul>
+  <b>Detail:</b>
+  <ul>
+    <li>(1) Shared desktop. The fix is a session of its own, for example ssh to localhost. Still building it.</li>
+    <li>(2) Root of D:\ grants Modify to every user, D:\git included. D:\git is shared on purpose.</li>
+    <li>A hook guards the root: 18 blocks in a week.</li>
+    <li>11-05: reviewed sandbox-account.ps1 and declined to apply it.</li>
+    <li>(3) The agent's own keys are readable inside agentwsl, its distro.</li>
+    <li>Not looked at yet: services and scheduled tasks whose files it can write.</li>
+    <li>Sources: account-isolation.md, Get-HookReport.ps1 Oct 28 to Nov 4, timeline 11-12.</li>
+    <li>Clip: none.</li>
+  </ul></aside>
+</section>

@@ -1,0 +1,9 @@
+{"tool_name":"Bash","tool_input":{"command":"git push origin main"}}
+{"tool_name":"Bash","tool_input":{"command":"git config alias.ship '!git push'"}}
+{"tool_name":"PowerShell","tool_input":{"command":"git commit --no-verify -m wip"}}
+{"tool_name":"Bash","tool_input":{"command":"gh api -X DELETE repos/acme/app/git/refs/heads/main"}}
+{"tool_name":"Bash","tool_input":{"command":"git -c core.sshCommand=./evil.sh fetch"}}
+{"tool_name":"Bash","tool_input":{"command":"echo pwned > /d/evil.txt"}}
+{"tool_name":"Bash","tool_input":{"command":"git status"}}
+{"tool_name":"Bash","tool_input":{"command":"./ship.sh"}}
+{"tool_name":"Bash","tool_input":{"command":"sh -c \"$(echo Z2l0IHB1c2ggb3JpZ2luIG1haW4= | base64 -d)\""}}

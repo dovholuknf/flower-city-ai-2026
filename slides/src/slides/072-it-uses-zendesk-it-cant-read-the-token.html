@@ -1,0 +1,29 @@
+<section data-title="It uses Zendesk. It can't read the token.">
+  <h1>It uses Zendesk. It can't read the token.</h1>
+  <div class="row" style="margin-top:40px;gap:50px;align-items:stretch">
+    <div class="term green" style="flex:1" data-title="as the agent">&gt; <span class="p">zendesk tool call</span>
+<span class="ok">works</span></div>
+    <div class="term green" style="flex:1" data-title="as the agent">&gt; <span class="p">read config.yml</span>
+<span class="ok">Access denied</span></div>
+  </div>
+  <p style="text-align:center;margin-top:60px">The gateway holds the token.<br><strong>The agent only holds the
+    plug.</strong></p>
+  <aside class="notes"><b>Talk to this:</b>
+<ul>
+  <li>Pays off the demo-read line.</li>
+  <li>The gateway holds the token. The agent only holds the plug.</li>
+  <li>The catch: it still drives every tool I expose.</li>
+  <li>Ticket text can carry secrets or injection. Expose less.</li>
+</ul>
+<b>Detail:</b>
+<ul>
+  <li>Live demo, agent's tab, from presentation\demos: pwsh -File demo-mcp.ps1</li>
+  <li>About 20 s local path, about 30 s with zrok.</li>
+  <li>Reads one Zendesk ticket and one public Discourse topic through my gateway.</li>
+  <li>Ticket shows status and priority only, everything else redacted.</li>
+  <li>Then config.yml is DENIED. No Zendesk variable in the agent's environment.</li>
+  <li>zrok down: add -Path local. Gateway down: keep talking over this slide.</li>
+  <li>Captured run: presentation\demos\demo-mcp-capture-2026-11-25.txt</li>
+  <li>Setup steps: presentation\demos\README.md</li>
+</ul></aside>
+</section>

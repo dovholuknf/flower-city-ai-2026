@@ -1,0 +1,34 @@
+<section data-title="Set it up once. Every agent uses it.">
+  <h1>Set it up once. Every agent uses it.</h1>
+  <div class="row" style="margin-top:0;align-items:center;gap:50px">
+    <div class="term green" style="flex:1;min-width:0" data-title="~/.mcp-gateway/config.yml">backends:
+  - id: zendesk
+    tools:
+      mode: allow
+      list: [get_ticket, search_tickets]
+  - id: jfrog
+  - id: discourse
+  - id: mercurius
+  - id: ask-netfoundry
+  - id: dwh
+  - id: elastic
+# 7 backends, 83 tools, one file</div>
+  </div>
+  <p><strong>Edit one file. Restart mcp-gateway.</strong> Every harness, every account: same list.</p>
+  <aside class="notes"><b>Talk to this:</b>
+<ul>
+  <li>Ease of use: one gateway config, not one MCP config per harness per account.</li>
+  <li>Edit once, restart the gateway, every agent gets the change.</li>
+  <li>Allowlist: leave a tool out and the agent never sees it.</li>
+  <li>The annoyance of N harnesses times M accounts is the point.</li>
+</ul>
+<b>Detail:</b>
+<ul>
+  <li>Real config: C:\Users\clint\.mcp-gateway\config.yml. 7 backends, 83 tools. Tokens not shown.</li>
+  <li>Keys checked in github.com/openziti/mcp-gateway aggregator/config.go: backends, id, tools.mode, tools.list.</li>
+  <li>tools.mode is allow or deny. Allow fails closed, deny fails open like my hook rules did.</li>
+  <li>Config is read at startup, so a restart picks up edits (roadmap: runtime-backend-add-and-remove).</li>
+  <li>Persistent zrok share keeps the same share token across a gateway restart, so agent configs stay put.</li>
+  <li>zendesk tool names on screen are illustrative.</li>
+</ul></aside>
+</section>

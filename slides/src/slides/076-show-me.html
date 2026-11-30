@@ -1,0 +1,34 @@
+<section data-title="Show me">
+  <h1>Show me</h1>
+  <div class="row" style="margin-top:10px;align-items:center;gap:40px">
+    <img class="shot" src="../images/matrix-i-know-kung-fu.gif"
+      alt="Neo opens his eyes in the chair: 'I know kung fu'"
+      style="flex:none;width:640px;border-radius:14px">
+    <div class="term green" style="flex:1;min-width:0;font-size:24px" data-title="paste this into your agent">Read github.com/dovholuknf/dotfiles:
+WHY.md and powershell/docs/account-isolation.md.
+Then help me:
+1. make you a standard OS account of your own
+2. start yourself as that account and
+   tell me what you can see that you shouldn't
+3. port claude/hooks/pre-tool-use-hook.ps1
+4. take your push credential away. You commit, I push.</div>
+  </div>
+  <p style="text-align:center;margin-top:30px"><strong><code>github.com/dovholuknf/dotfiles</code></strong></p>
+  <aside class="notes"><b>Talk to this:</b>
+<ul>
+  <li>Everything I showed is public, on my GitHub.</li>
+  <li>Don't copy it by hand. Paste this prompt into your agent and let it do the work.</li>
+  <li>Windows-first, PowerShell. The ideas port, the scripts do not. Your agent can port them.</li>
+</ul>
+<b>Detail:</b>
+<ul>
+  <li>Repo: github.com/dovholuknf/dotfiles</li>
+  <li>In the repo: audit script, hook plus 358 tests, git gates, block report.</li>
+  <li>Every path in the prompt is on main: WHY.md, powershell/docs/account-isolation.md,
+    powershell/onpath/audit-account-acls.ps1, claude/hooks/pre-tool-use-hook.ps1 (checked 2026-11-25).</li>
+  <li>Step 2 is the same check as slide 024, step 3. The thorough version is audit-account-acls.ps1, run as the
+    agent.</li>
+  <li>Step 1 needs an admin. The agent can write the commands, you run them.</li>
+  <li>Clip: The Matrix (1999), "I know kung fu". Title is Morpheus's reply, "Show me."</li>
+</ul></aside>
+</section>

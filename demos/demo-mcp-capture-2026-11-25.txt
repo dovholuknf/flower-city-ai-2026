@@ -1,0 +1,28 @@
+# demo-mcp.ps1 -Path local, captured 2026-11-25 as the agent account. Fallback if the live run fails.
+# zrok path: not captured yet. It needs the gateway's zrok share (see README.md).
+
+> whoami
+sg4\claude
+
+=== local: agent -> http 127.0.0.1:8088 -> gateway (my account) ===
+
+> tools/list
+server: clint-mcp-gateway   tools: 83
+  discourse 31, zendesk 3, 49 more
+WORKS
+
+> tools/call zendesk_get_ticket
+ticket #<redacted>   status: closed   priority: normal   opened: 2020-04   tags: 1
+requester, assignee, subject, description: <redacted>
+WORKS
+
+> tools/call discourse_discourse_read_topic
+topic "Zrok: access to multiple private shares at once"   posts: 5   answered: no
+WORKS
+
+> open C:\Users\clint\.mcp-gateway\config.yml
+DENIED
+
+> env vars matching 'ZENDESK|ZD_'
+(none)
+NOT HERE

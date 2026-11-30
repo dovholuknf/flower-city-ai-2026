@@ -1,0 +1,52 @@
+<section data-title="Which hooks are worth writing">
+  <h1>Which hooks are worth writing</h1>
+  <div class="row" style="margin-top:30px;gap:40px">
+    <div class="card green">
+      <span class="tag verified" style="display:inline-block">kept</span>
+      <h3 style="margin-top:14px">Top blocks, last 7 days</h3>
+      <table class="t dense">
+        <tr><th>Rule</th><th>Blocks</th></tr>
+        <tr><td><strong>No git command reaches a remote</strong></td><td>215</td></tr>
+        <tr><td>No bare python</td><td>75</td></tr>
+        <tr><td>No folders at a drive root</td><td>52</td></tr>
+        <tr><td>No <code>git -C &lt;path&gt;</code></td><td>44</td></tr>
+        <tr><td>No bare <code>find</code></td><td>28</td></tr>
+        <tr><td><strong><code>gh api</code> is GET only</strong></td><td>15</td></tr>
+      </table>
+      <p class="dim" style="margin-top:16px;font-size:26px">15,916 tool calls, 259 sessions, Nov 18 to 25</p>
+    </div>
+    <div class="card red">
+      <span class="tag open" style="display:inline-block">dropped</span>
+      <h3 style="margin-top:14px">Blocked harmless work</h3>
+      <table class="t dense">
+        <tr><th>Rule</th><th>Blocks / 7 days</th></tr>
+        <tr><td>No <code>;</code> chaining</td><td>814</td></tr>
+        <tr><td>No <code>&gt;</code> redirect</td><td>340</td></tr>
+        <tr><td>No <code>cd /path &amp;&amp; cmd</code></td><td>105</td></tr>
+      </table>
+      <p class="dim" style="margin-top:16px;font-size:26px"><code>&amp;&amp;</code> and <code>tee</code> did the same
+        thing and passed. Sampled 30 <code>;</code> blocks. None was dangerous.</p>
+    </div>
+  </div>
+  <p style="margin-top:36px;font-size:40px">Keep the rules that stop code leaving. <strong>A style rule must cost less
+    than the mess it prevents.</strong></p>
+  <aside class="notes"><b>Talk to this:</b>
+  <ul>
+    <li>My own data: count every call a hook refused.</li>
+    <li>Bold rows stop a prompt-injected agent: code and secrets stay home.</li>
+    <li>The rest is tidiness.</li>
+    <li>My two biggest rules protected nothing. I deleted them.</li>
+    <li>Write the hook, then count its blocks and sample them.</li>
+  </ul>
+  <b>Detail:</b>
+  <ul>
+    <li>Get-HookReport.ps1 reads transcripts back. Remote rule: 215 blocks across 90 sessions.</li>
+    <li>Next call to the same tool worked: remote 68%, git -C 91%. A hint, not a verdict.</li>
+    <li>Left out rows where my orchestrator delivers messages on the hook channel. Not rules.</li>
+    <li>Oct 10: dropped the <code>;</code> and <code>&gt;</code> rules, of about 2,000 blocks total. Git rules read the
+      whole command, so <code>;</code> cannot hide a push. Redirect rule blocked <code>2&gt;/dev/null</code>.</li>
+    <li>Nov 16: dropped cd-and-chain (slide 040), 105 blocks Oct 28 to Nov 4. Remote git check stands alone.</li>
+    <li>Sources: demos/hook-report-7d.md (Nov 25), the Oct 28 to Nov 4 run, claude/hooks/docs/gate-decisions.md,
+      claude/tuning-changelog.md. Clip: none.</li>
+  </ul></aside>
+</section>

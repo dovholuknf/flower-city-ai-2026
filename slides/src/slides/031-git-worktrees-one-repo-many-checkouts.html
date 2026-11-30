@@ -1,0 +1,30 @@
+<section data-title="Git worktrees: one repo, many checkouts">
+  <h1>Git worktrees: one repo, many checkouts</h1>
+  <div class="row" style="margin-top:30px;align-items:center;gap:60px">
+    <div class="term green" style="flex:none;width:1000px;font-size:30px;white-space:pre;line-height:1.5" data-title="one clone, many checkouts">D:\git\github\openziti\ziti          <span class="p">one .git</span>
+D:\worktrees\github\openziti\ziti\
+  pr-4397\          <span class="p">a PR under review</span>
+  issue-3120\       <span class="p">a bug fix</span>
+  discourse-6213\   <span class="p">a forum question</span>
+  zendesk-16059\    <span class="p">a support ticket</span></div>
+    <ul style="flex:1">
+      <li>Every folder is a full checkout of its own branch</li>
+      <li>All share one .git: no re-clone, no copy</li>
+      <li>Two agents never edit the same files</li>
+      <li><strong>Agent history tied to a worktree</strong></li>
+    </ul>
+  </div>
+  <aside class="notes"><b>Talk to this:</b>
+  <ul>
+    <li>One repo, many working folders, each on its own branch, one .git.</li>
+    <li>Before: two agents in one clone fought over the checkout.</li>
+    <li>Each agent gets its own folder. The path says what the work is.</li>
+    <li>Big one: claude-code keys session history by folder.</li>
+    <li>Reopen a worktree, get that task's history and nothing else.</li>
+  </ul>
+  <b>Detail:</b>
+  <ul>
+    <li>Command: git worktree add.</li>
+    <li>Layout is load-bearing: gwt cleanup refuses anything outside worktrees\host\org\repo\branch.</li>
+  </ul></aside>
+</section>
