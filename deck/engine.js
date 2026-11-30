@@ -199,6 +199,14 @@
       }
       notesPanel.innerHTML = '<div style="color:#8ff3f5;font-weight:700;margin-bottom:6px">' + (cur + 1) + '. ' +
         m.title + (m.steps ? '  ·  step ' + step + ' of ' + m.steps : '') + '</div>' + (m.notes || '<i>no notes</i>');
+      markDetail(notesPanel);
+    }
+    // Tag the list after a "Detail:" label so the notes panel and presenter window can shrink it.
+    function markDetail(root) {
+      root.querySelectorAll('b').forEach((b) => {
+        const ul = b.nextElementSibling;
+        if (/^detail/i.test(b.textContent.trim()) && ul && ul.tagName === 'UL') ul.classList.add('notes-detail');
+      });
     }
     function toggleNotesPanel() {
       notesPanel.style.display = notesOpen() ? 'none' : 'block';
@@ -451,7 +459,7 @@
         #thumb{display:block;height:45vh;width:auto;max-width:100%;aspect-ratio:16/9;border:1px solid #2a3560;
                border-radius:6px;margin-bottom:16px;pointer-events:none;background:#000}
         h1{font-size:30px;margin:0 0 6px} .sub{color:#8b93b0;margin-bottom:18px}
-        .notes{font-size:24px;line-height:1.5;white-space:pre-wrap}
+        .notes{font-size:24px;line-height:1.5;white-space:pre-wrap} .notes ul.notes-detail{font-size:14px}
         aside{border-left:1px solid #1e2748;padding:16px;overflow:auto;font-size:16px}
         .next{background:#0d1326;border:1px solid #2a3560;border-radius:10px;padding:12px;margin-bottom:16px}
         .next b{color:#8ff3f5} table{width:100%;border-collapse:collapse}
@@ -504,6 +512,7 @@
       $('ttl').textContent = m.title;
       $('sub').textContent = (m.module || '') + (m.steps ? '  ·  step ' + step + ' of ' + m.steps : '');
       $('nts').innerHTML = m.notes || '<i>no notes</i>';
+      markDetail($('nts'));
       const n = model[cur + 1];
       $('nxt').textContent = step < m.steps ? '(step ' + (step + 1) + ' on this slide)' : n ? n.title : 'end';
       $('pos').textContent = (cur + 1) + ' / ' + slides.length;

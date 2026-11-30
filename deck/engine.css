@@ -87,6 +87,8 @@ code {
 }
 ul, ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 14px; }
 li::marker { color: var(--violet); font-weight: 800; }
+/* speaker notes: the "Detail:" list is reference, so it reads smaller and tighter than "Talk to this:" */
+#notes-panel ul.notes-detail { display: block; font-size: 14px; }
 a { color: var(--cyan-soft); }
 .dim { color: var(--ink-dim); }
 .faint { color: var(--ink-faint); }
