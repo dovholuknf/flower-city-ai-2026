@@ -1,0 +1,21 @@
+<section data-module="A separate account" class="demo captured red" data-title="WSL was not a wall">
+  <h1>WSL was not a wall</h1>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:stretch">
+    <div class="term red" style="flex:1" data-title="my distro">$ <span class="p">cmd.exe /c whoami</span>
+<span class="no">sg4\clint</span>       <span class="c"># interop: me</span></div>
+    <div class="term green" style="flex:1" data-title="its own distro">$ <span class="p">cmd.exe /c whoami</span>
+<span class="ok">sg4\claude</span>
+$ <span class="p">ls /mnt/c/Users/clint</span>
+<span class="ok">Permission denied</span></div>
+  </div>
+  <p style="margin-top:50px">A user inside <em>my</em> distro was still me. <strong>Its own distro was not.</strong>
+    <span class="tag verified">verified</span></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>I thought WSL isolated me, but I was still running as the clint user, just isolated inside WSL.</li>
+  <li>Inside WSL I was shocked to see the user had access to my Windows user profile.</li>
+  <li>My Amazon cloud credentials were in my WSL, and I am an administrator on that AWS account.</li>
+  <li>I asked the agent to expose a server on a test machine and it changed Route 53, the DNS management console.</li>
+  <li>&quot;How did you change Route 53?&quot; &quot;I just used the aws cli.&quot; &quot;You have access to the aws cli?&quot; &quot;Yeah, man.&quot;</li>
+</ul></aside>
+</section>

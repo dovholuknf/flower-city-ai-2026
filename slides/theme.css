@@ -1,0 +1,38 @@
+/* v4 palette: OpenZiti blue and pink instead of the engine's default cyan and violet.
+   Brand values come from the gradient in the OpenZiti logo (openziti/ziti-doc, docusaurus/static/img/
+   openziti-logo-light.svg): pink #fc0147, blue #0068f9. The light blue tints keep text readable on the dark stage. */
+:root {
+  --zt-blue: #0068f9;
+  --zt-pink: #fc0147;
+  --cyan: #4d94ff;
+  --cyan-soft: #a8c8ff;
+  --violet: var(--zt-blue);
+  --red: var(--zt-pink);
+}
+
+#stage {
+  background:
+    radial-gradient(1200px 700px at 18% 12%, color-mix(in srgb, var(--zt-blue) 18%, transparent), transparent 60%),
+    radial-gradient(1100px 800px at 85% 90%, color-mix(in srgb, var(--zt-pink) 10%, transparent), transparent 60%),
+    radial-gradient(ellipse at 50% 40%, var(--bg1) 0%, var(--bg0) 75%);
+}
+
+/* the title underline runs the logo gradient, pink to blue */
+h1::after { background: linear-gradient(90deg, var(--zt-pink), var(--zt-blue)); }
+
+/* zitiGateway (slide 35): click a box to read what it does, the rest fade back */
+.dgm .zg-node { cursor: pointer; }
+body:not(.static) .dgm .zg-node { transition: opacity .35s; }
+.dgm .zg-node.zg-faded { opacity: .4; }
+.dgm .zg-node.sel .zg-card { stroke-width: 4; }
+.dgm .zg-node:hover .zg-card { stroke-width: 4; }
+
+/* kicker on a normal slide (folded title cards) */
+section:not(.module) > .kicker {
+  font-size: 26px; letter-spacing: .32em; text-transform: uppercase; font-weight: 800; color: var(--violet);
+  margin-bottom: -10px;
+}
+
+/* pills in Russo One, and pill and card borders 1px wider than the engine's */
+.tag { font-family: 'Russo One', sans-serif; font-weight: 400; border-width: 2.5px; }
+.card { border-width: 2px; }

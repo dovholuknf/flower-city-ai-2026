@@ -1,0 +1,34 @@
+<section class="hooks-all" data-title="Every hook I wrote">
+  <style>.hooks-all table.t th, .hooks-all table.t td { padding: 9px 20px; }</style>
+  <h1>Every hook I wrote</h1>
+  <table class="t" style="margin-top:6px;font-size:26px;line-height:1.25">
+    <tr><th>Event</th><th>Hook</th><th>What it did</th><th></th></tr>
+    <tr><td><code>PreToolUse</code></td><td><code>pre-tool-use-hook.ps1</code></td>
+      <td>Blocks push, <code>git -C</code>, <code>--no-verify</code></td><td class="good">kept</td></tr>
+    <tr><td><code>PreToolUse</code></td><td><code>atrium-perm-hook.ps1</code></td>
+      <td>Asks me on my board, waits for approve</td><td class="good">kept, now Go</td></tr>
+    <tr><td><code>PreToolUse</code></td><td><code>no-compound-cd.ps1</code></td>
+      <td>Blocks <code>cd x &amp;&amp; ...</code></td><td class="bad">cut</td></tr>
+    <tr><td><code>Notification</code></td><td><code>SoundPlayer</code> one-liner</td>
+      <td>Plays a wav when it needs me</td><td class="bad">cut</td></tr>
+    <tr><td><code>Notification</code></td><td><code>set-tab-title.ps1</code></td>
+      <td>Tab says "needs input"</td><td class="bad">cut</td></tr>
+    <tr><td><code>Stop</code></td><td><code>set-session-state.ps1</code></td>
+      <td>Marks it idle in my log</td><td class="good">kept</td></tr>
+    <tr><td><code>Stop</code></td><td><code>atrium-stop-hook.ps1</code></td>
+      <td>Hands it the message I queued</td><td class="good">kept, now Go</td></tr>
+    <tr><td><code>SubagentStop</code></td><td><code>log-subagent.ps1</code></td>
+      <td>Logs every subagent</td><td class="good">kept</td></tr>
+    <tr><td><code>UserPromptSubmit</code></td><td><code>filler-guard.ps1</code></td>
+      <td>"Cut the filler" on every prompt</td><td class="warn">now a clock</td></tr>
+    <tr><td>git</td><td><code>pre-push</code>, <code>pre-commit</code></td>
+      <td>My signature. <code>claude/*</code> only. No Claude author.</td><td class="good">kept</td></tr>
+  </table>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>The slide lists every hook I wrote, by event, and what happened to each.</li>
+  <li>The security hooks stayed: blocking push, asking me on my board, and the git pre-push and pre-commit checks.</li>
+  <li>The sound and tab title hooks were cut, since they stopped scaling with many agents.</li>
+  <li>Hooks are good for more than security, such as notifications and logging.</li>
+</ul></aside>
+</section>

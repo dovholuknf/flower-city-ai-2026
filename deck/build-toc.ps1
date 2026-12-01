@@ -8,7 +8,7 @@
     stripped, else the file name. The link is index.html#N, where N is the 1-based position in name order, the same
     order build-deck.ps1 uses.
 .EXAMPLE
-    ./build-toc.ps1 -Dir ../slides
+    ./build-toc.ps1 -Dir ../v4-preview
 #>
 param([Parameter(Mandatory)] [string] $Dir)
 $ErrorActionPreference = 'Stop'

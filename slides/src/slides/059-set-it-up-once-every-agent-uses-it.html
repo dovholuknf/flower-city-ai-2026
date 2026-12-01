@@ -1,0 +1,25 @@
+<section data-title="Set it up once. Every agent uses it.">
+  <h1>Set it up once. Every agent uses it.</h1>
+  <div class="row" style="margin-top:0;align-items:center;gap:50px">
+    <div class="term green" style="flex:1;min-width:0" data-title="~/.mcp-gateway/config.yml">backends:
+  - id: zendesk
+    tools:
+      mode: allow
+      list: [get_ticket, search_tickets]
+  - id: jfrog
+  - id: discourse
+  - id: mercurius
+  - id: ask-netfoundry
+  - id: dwh
+  - id: elastic
+# 7 backends, 83 tools, one file</div>
+  </div>
+  <p><strong>Edit one file. Restart mcp-gateway.</strong> Every harness, every account: same list.</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>You set the MCP gateway up once and then every agent you have can use it.</li>
+  <li>You do have to assign MCP tools to each agent, and that's fine.</li>
+  <li>Once the tools are set up, every agent can reach your Zendesk support tickets, your data warehouse and your Elastic data store.</li>
+  <li>At NetFoundry we reached the data warehouse through an MCP gateway running in a cloud agent somewhere.</li>
+</ul></aside>
+</section>

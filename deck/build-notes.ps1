@@ -7,7 +7,7 @@
     else the first h1, else the file name), a link to index.html#N, and the <aside class="notes"> text. A slide with
     no notes is flagged so it stands out.
 
-    ./build-notes.ps1 -Dir ../slides
+    ./build-notes.ps1 -Dir ../v4-preview
 #>
 param([Parameter(Mandatory)][string]$Dir)
 

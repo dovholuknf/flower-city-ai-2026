@@ -13,7 +13,7 @@
         <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
       <filter id="${p}soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
-      <linearGradient id="${p}cv" x1="0" x2="1"><stop offset="0" stop-color="#2de2e6"/><stop offset=".55" stop-color="#7b5cff"/><stop offset="1" stop-color="#39ff88"/></linearGradient>
+      <linearGradient id="${p}cv" x1="0" x2="1"><stop offset="0" stop-color="${C.cyan}"/><stop offset=".55" stop-color="${C.violet}"/><stop offset="1" stop-color="${C.green}"/></linearGradient>
       <marker id="${p}arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker>
       <symbol id="${p}key" viewBox="0 0 44 22"><circle cx="9" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="3.2"/>
@@ -74,7 +74,31 @@
       <text x="${x0 + w / 2}" y="${y}" text-anchor="middle" font-size="18" font-weight="800" letter-spacing="2.5" style="fill:${color}">${esc(label.toUpperCase())}</text></g>`;
   };
 
-  const C = { cyan: '#2de2e6', soft: '#8ff3f5', violet: '#7b5cff', green: '#39ff88', red: '#ff3b5c', amber: '#ffd166', dim: '#8b93b0', faint: '#4b536e', ink: '#e8ecf8' };
+  // The palette comes from the CSS vars in engine.css, so a deck can retheme its diagrams from its own stylesheet.
+  const C = (() => {
+    const css = getComputedStyle(document.documentElement);
+    const v = (n, d) => css.getPropertyValue('--' + n).trim() || d;
+    return { cyan: v('cyan', '#2de2e6'), soft: v('cyan-soft', '#8ff3f5'), violet: v('violet', '#7b5cff'),
+      green: v('green', '#39ff88'), red: v('red', '#ff3b5c'), amber: v('amber', '#ffd166'), dim: v('ink-dim', '#8b93b0'),
+      faint: v('ink-faint', '#4b536e'), ink: v('ink', '#e8ecf8') };
+  })();
+  const A = (col, a) => `color-mix(in srgb, ${col} ${Math.round(a * 100)}%, transparent)`;
+
+  // A gradient arrow beside the funnel's left edge, from the weak end to the strong end, so the ranking reads
+  // without the speaker. Funnel geometry matches nioshChart and controlLadder (top width 760, 128 narrower per band).
+  function rankArrow(p, cx, y0, h, g, topCol, botCol, up) {
+    const x1 = cx - 380, y1 = y0, x2 = cx - (760 - 4 * 128 - 116) / 2, y2 = y0 + 5 * h + 4 * g;
+    const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    const off = 30, nx = -uy * off, ny = ux * off;
+    const a = [x1 + nx + ux * 20, y1 + ny + uy * 20], b = [x2 + nx - ux * 20, y2 + ny - uy * 20];
+    const [hx, hy, sx, sy, dx, dy] = up ? [...a, ...b, -ux, -uy] : [...b, ...a, ux, uy];
+    const bx = hx - dx * 26, by = hy - dy * 26;
+    const head = `${hx},${hy} ${bx - dy * 14},${by + dx * 14} ${bx + dy * 14},${by - dx * 14}`;
+    return `<linearGradient id="${p}rank" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}">
+        <stop offset="0" stop-color="${topCol}"/><stop offset="1" stop-color="${botCol}"/></linearGradient>
+      <g filter="url(#${p}glow)"><line x1="${sx}" y1="${sy}" x2="${bx}" y2="${by}" stroke="url(#${p}rank)" stroke-width="6" stroke-linecap="round"/>
+      <polygon points="${head}" fill="${up ? topCol : botCol}"/></g>`;
+  }
 
   /* ------------------------------------------------------------------ fourSteps */
   Deck.diagram('fourSteps', {
@@ -114,7 +138,7 @@
             <text x="${x + 58}" y="${y + 79}" text-anchor="middle" font-size="38" font-weight="800" style="fill:${c.col}">${c.n}</text>
             <text x="${x + 110}" y="${y + 62}" font-size="33" font-weight="800">${esc(c.t)}</text>
             <text x="${x + 110}" y="${y + 96}" font-size="22" class="t-dim">${esc(c.s)}</text>
-            <line x1="${x + 26}" x2="${x + w - 26}" y1="${y + 140}" y2="${y + 140}" stroke="rgba(143,243,245,.15)"/>
+            <line x1="${x + 26}" x2="${x + w - 26}" y1="${y + 140}" y2="${y + 140}" stroke="${A(C.soft, .15)}"/>
             <text x="${x + 30}" y="${y + 186}" font-size="18" font-weight="800" letter-spacing="4" class="t-faint">WHO HAS HANDS</text>
             ${hands}
             <text x="${x + 30}" y="${y + 340}" font-size="18" font-weight="800" letter-spacing="4" class="t-faint">WHO HOLDS MY KEYS</text>
@@ -134,37 +158,52 @@
      Drawn as a funnel, widest (most open) at the top. data-view picks the slide:
        (none)   builds PPE down to Elimination, then boxes the top two: "Most of us stop here."
        ppe      the whole funnel, then dims all but PPE: most people stop at watching and clicking approve.
-       reality  adds an auto-approve layer above the funnel, outside every control: where most people really are. */
+       reality  adds an auto-approve layer above the funnel, outside every control: where most people really are.
+     data-flip draws it the NIOSH way up: No access on top, Approval at the bottom. In reality the auto-approve layer
+     then sits below the funnel. */
   Deck.diagram('controlLadder', {
     build(host, opts) {
       const view = opts.view || '';
       const bands = [
-        { n: 'PPE', p: 'Approval', a: 'Me, clicking approve', e: 'works when I am paying attention', col: C.red },
+        { n: 'PPE', p: 'Approval', a: 'Me, manually approving', e: 'works when I am paying attention', col: C.red },
         { n: 'Administrative', p: 'Guardrails', a: 'Rules and guards', e: 'prose rules · hooks', col: C.amber },
-        { n: 'Engineering', p: 'Isolation', a: 'A limit it cannot argue with', e: 'its own OS account · its own session', col: C.violet },
-        { n: 'Substitution', p: 'Least privilege', a: 'Give it a smaller key', e: 'scoped token · commit, never push', col: C.cyan },
-        { n: 'Elimination', p: 'No access', a: 'It never gets the key', e: 'deny the tool · no token in its account', col: C.green },
+        { n: 'Engineering', p: 'Isolation', a: "Limits it can't get around", e: 'its own OS account · its own session', col: C.violet },
+        { n: 'Substitution', p: 'Least privilege', a: 'Give it smaller keys', e: 'scoped token · commit, never push', col: C.cyan },
+        { n: 'Elimination', p: 'No access', a: 'It gets no keys', e: 'deny the tool · no token in its account', col: C.green },
       ];
+      const flip = opts.flip != null;
+      if (flip) {
+        bands[1].e = 'hooks · prose rules (weakest)';
+        bands[3].e = 'scoped token · no push credential';
+        bands.reverse();
+      }
       const reality = view === 'reality';
       // The reality view moves the funnel down to make room for the auto-approve layer on top.
-      const cx = 410, y0 = reality ? 176 : 64, h = reality ? 96 : 118, g = reality ? 10 : 12;
+      // Flipped, the funnel stays on top and the auto-approve layer goes under it.
+      const cx = 410, y0 = reality ? (flip ? 60 : 176) : 64, h = reality ? 96 : 118, g = reality ? 10 : 12;
       const steps = view === 'ppe' ? 1 : reality ? 2 : 6;
       const svg = mount(host, '0 0 1740 800', (p) => {
-        const top = reality ? 40 : y0 - 24;
-        let out = `<text x="${cx}" y="${top}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-red">MOST OPEN</text>
-          <text x="${cx}" y="${y0 + 5 * (h + g) + 26}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-green">LEAST OPEN</text>`;
+        const top = reality && !flip ? 40 : y0 - 24;
+        let out = flip
+          ? `<text x="${cx}" y="${top}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-green">STRONGEST</text>
+          <text x="${cx}" y="${y0 + 5 * (h + g) + 26}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-red">WEAKEST</text>
+          ${reality ? '' : rankArrow(p, cx, y0, h, g, C.green, C.red, true)}`
+          : `<text x="${cx}" y="${top}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-red">MOST OPEN · WEAKEST</text>
+          <text x="${cx}" y="${y0 + 5 * (h + g) + 26}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-green">LEAST OPEN · STRONGEST</text>
+          ${reality ? '' : rankArrow(p, cx, y0, h, g, C.red, C.green, false)}`;
         bands.forEach((b, i) => {
           const y = y0 + i * (h + g), wt = 760 - i * 128, wb = wt - 116;
           // default: top band first. ppe: all at once, then all but PPE dim. reality: all at once, then all dim.
-          const s = view ? 0 : i + 1;
-          const d = view === 'ppe' ? (i ? 1 : '') : reality ? 1 : '';
+          const s = view ? 0 : flip ? 5 - i : i + 1;
+          const ppeBand = b.n === 'PPE';
+          const d = view === 'ppe' ? (ppeBand ? '' : 1) : reality ? 1 : '';
           const pts = `${cx - wt / 2},${y} ${cx + wt / 2},${y} ${cx + wb / 2},${y + h} ${cx - wb / 2},${y + h}`;
           out += `<g data-s="${s}"${d !== '' ? ` data-d="${d}"` : ''} class="lift">
             <polygon points="${pts}" fill="${b.col}" fill-opacity=".16" stroke="${b.col}" stroke-width="2.5"/>
             <text x="${cx}" y="${y + h / 2 + 12}" text-anchor="middle" font-size="${i === 4 ? 30 : 34}" font-weight="800">${opts.plain != null ? b.p : b.n}</text>`;
           if (!reality) {
             // ppe: the lower labels leave at step 1, to clear room for the callout
-            out += view === 'ppe' && i ? `<g data-x="1">` : `<g>`;
+            out += view === 'ppe' && !ppeBand ? `<g data-x="1">` : `<g>`;
             out += `<line x1="${cx + wt / 2 - 30}" x2="830" y1="${y + h / 2}" y2="${y + h / 2}" stroke="${b.col}" stroke-opacity=".5" stroke-dasharray="4 6"/>
             <circle cx="836" cy="${y + h / 2}" r="7" fill="${b.col}"/>
             <text x="864" y="${y + h / 2 - 6}" font-size="36" font-weight="800" style="fill:${b.col}">${esc(b.a)}</text>
@@ -172,13 +211,21 @@
           }
           out += `</g>`;
         });
-        if (!view) {
+        if (flip && !view) {
+          const yb = y0 + 3 * (h + g) - 8;
+          out += `<g data-s="6"><rect x="846" y="${yb}" width="880" height="${2 * h + g + 16}" rx="20" fill="${A(C.red, .06)}" stroke="${C.red}" stroke-width="2.5" stroke-dasharray="10 8"/>
+            <text x="1710" y="${yb - 18}" text-anchor="end" font-size="28" font-weight="800" class="t-red">Most of us stop here.</text></g>`;
+        } else if (!view) {
           const yb = y0 - 8;
-          out += `<g data-s="6"><rect x="846" y="${yb}" width="880" height="${2 * h + g + 16}" rx="20" fill="rgba(255,59,92,.06)" stroke="#ff3b5c" stroke-width="2.5" stroke-dasharray="10 8"/>
+          out += `<g data-s="6"><rect x="846" y="${yb}" width="880" height="${2 * h + g + 16}" rx="20" fill="${A(C.red, .06)}" stroke="${C.red}" stroke-width="2.5" stroke-dasharray="10 8"/>
             <text x="1710" y="${yb + 2 * h + g + 50}" text-anchor="end" font-size="28" font-weight="800" class="t-red">Most of us stop here.</text></g>`;
+        } else if (view === 'ppe' && flip) {
+          const yb = y0 + 4 * (h + g) - 8;
+          out += `<g data-s="1"><rect x="846" y="${yb}" width="880" height="${h + 16}" rx="20" fill="${A(C.red, .08)}" stroke="${C.red}" stroke-width="2.5" stroke-dasharray="10 8"/>
+            <text x="1710" y="${yb - 24}" text-anchor="end" font-size="34" font-weight="800" class="t-red">Nothing above it is in place.</text></g>`;
         } else if (view === 'ppe') {
           const yb = y0 - 8;
-          out += `<g data-s="1"><rect x="846" y="${yb}" width="880" height="${h + 16}" rx="20" fill="rgba(255,59,92,.08)" stroke="#ff3b5c" stroke-width="2.5" stroke-dasharray="10 8"/>
+          out += `<g data-s="1"><rect x="846" y="${yb}" width="880" height="${h + 16}" rx="20" fill="${A(C.red, .08)}" stroke="${C.red}" stroke-width="2.5" stroke-dasharray="10 8"/>
             ${opts.plain != null
               ? `<text x="1710" y="${yb + h + 56}" text-anchor="end" font-size="34" font-weight="800" class="t-red">Nothing below it is in place.</text>`
               : `<text x="1710" y="${yb + h + 56}" text-anchor="end" font-size="34" font-weight="800" class="t-red">Most people stop at PPE.</text>
@@ -186,22 +233,23 @@
             <text x="1710" y="${yb + h + 140}" text-anchor="end" font-size="26" class="t-dim">Nothing below it is in place.</text>`}</g>`;
         } else {
           // the auto-approve layer: wider than PPE, dashed, outside the funnel
-          const ya = 60, ha = 96, wt = 800, wb = 760;
+          // Flipped, it is a plain box under the tip, not another band: auto-approve is no level of control.
+          const ya = flip ? 630 : 60, ha = 96, wt = flip ? 640 : 800, wb = flip ? 640 : 760, ty = flip ? -230 : 0;
           const pts = `${cx - wt / 2},${ya} ${cx + wt / 2},${ya} ${cx + wb / 2},${ya + ha} ${cx - wb / 2},${ya + ha}`;
           out += `<g data-s="1">
-            <polygon points="${pts}" fill="#ff3b5c" fill-opacity=".10" stroke="#ff3b5c" stroke-width="3" stroke-dasharray="12 8" filter="url(#${p}glow)"/>
+            ${flip ? `<rect x="${cx - wt / 2}" y="${ya}" width="${wt}" height="${ha}" rx="20"` : `<polygon points="${pts}"`} fill="${C.red}" fill-opacity=".10" stroke="${C.red}" stroke-width="3" stroke-dasharray="12 8" filter="url(#${p}glow)"/>
             <text x="${cx}" y="${ya + ha / 2 + 12}" text-anchor="middle" font-size="36" font-weight="800" class="t-red">Auto-approve: runs as you</text>
-            <line x1="${cx + wt / 2 + 12}" x2="900" y1="${ya + ha / 2}" y2="${ya + ha / 2}" stroke="#ff3b5c" stroke-width="3" marker-start="url(#${p}arr)"/>
+            <line x1="${cx + wt / 2 + 12}" x2="900" y1="${ya + ha / 2}" y2="${ya + ha / 2}" stroke="${C.red}" stroke-width="3" marker-start="url(#${p}arr)"/>
             <text x="920" y="${ya + ha / 2 - 4}" font-size="36" font-weight="800" class="t-red">The reality: most people are here.</text>
-            <text x="920" y="${ya + ha / 2 + 34}" font-size="25" class="t-dim">None of the controls below. The agent runs as them.</text></g>
+            <text x="920" y="${ya + ha / 2 + 34}" font-size="25" class="t-dim">None of the controls ${flip ? 'above' : 'below'}. The agent runs as them.</text></g>
           <g data-s="2">
-            <text x="880" y="330" font-size="38" font-weight="700">Auto-approve puts full faith in the classifier.</text>
-            <text x="880" y="382" font-size="31" class="t-dim">It trusts the classifier to be:</text>
-            <text x="910" y="450" font-size="42" font-weight="800" class="t-amber">omniscient</text>
-            <text x="910" y="508" font-size="42" font-weight="800" class="t-amber">infallible</text>
-            <text x="910" y="566" font-size="42" font-weight="800" class="t-amber">benevolent</text>
-            <text x="910" y="624" font-size="42" font-weight="800" class="t-amber">and never fooled by malice</text>
-            <text x="880" y="700" font-size="32" font-weight="700" class="t-red">One wrong call, and it acts with every key they hold.</text></g>`;
+            <text x="880" y="${330 + ty}" font-size="38" font-weight="700">Auto-approve puts full faith in the classifier.</text>
+            <text x="880" y="${382 + ty}" font-size="31" class="t-dim">It trusts the classifier to be:</text>
+            <text x="910" y="${450 + ty}" font-size="42" font-weight="800" class="t-amber">omniscient</text>
+            <text x="910" y="${508 + ty}" font-size="42" font-weight="800" class="t-amber">infallible</text>
+            <text x="910" y="${566 + ty}" font-size="42" font-weight="800" class="t-amber">benevolent</text>
+            <text x="910" y="${624 + ty}" font-size="42" font-weight="800" class="t-amber">and never fooled by malice</text>
+            <text x="880" y="${700 + ty}" font-size="32" font-weight="700" class="t-red">One wrong call, and it acts with every key they hold.</text></g>`;
         }
         out += `<text x="1726" y="790" text-anchor="end" font-size="18" class="t-faint">After the NIOSH hierarchy of controls</text>`;
         return out;
@@ -227,14 +275,16 @@
         { n: 'PPE', a: 'Protect the worker with PPE', e: 'gloves · a respirator', col: C.red },
       ];
       const cx = 410, y0 = 64, h = 118, g = 12;
-      const svg = mount(host, '0 0 1740 800', () => {
+      const svg = mount(host, '0 0 1740 800', (p) => {
         let out = `<text x="${cx}" y="${y0 - 24}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-green">MOST EFFECTIVE</text>
-          <text x="${cx}" y="${y0 + 5 * (h + g) + 26}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-red">LEAST EFFECTIVE</text>`;
+          <text x="${cx}" y="${y0 + 5 * (h + g) + 26}" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="5" class="t-red">LEAST EFFECTIVE</text>
+          ${rankArrow(p, cx, y0, h, g, C.green, C.red, true)}`;
         bands.forEach((b, i) => {
           const y = y0 + i * (h + g), wt = 760 - i * 128, wb = wt - 116;
           const pts = `${cx - wt / 2},${y} ${cx + wt / 2},${y} ${cx + wb / 2},${y + h} ${cx - wb / 2},${y + h}`;
-          const fs = i === 4 ? 30 : i >= 2 ? 26 : 34;
-          out += `<g data-s="${i + 1}" class="lift">
+          const fs = i === 4 ? 30 : i === 3 ? 22 : i === 2 ? 26 : 34;
+          // builds bottom up: PPE first, Elimination last
+          out += `<g data-s="${5 - i}" class="lift">
             <polygon points="${pts}" fill="${b.col}" fill-opacity=".16" stroke="${b.col}" stroke-width="2.5"/>
             <text x="${cx}" y="${y + h / 2 + 10}" text-anchor="middle" font-size="${fs}" font-weight="800">${esc(b.n)}</text>
             <line x1="${cx + wt / 2 - 30}" x2="830" y1="${y + h / 2}" y2="${y + h / 2}" stroke="${b.col}" stroke-opacity=".5" stroke-dasharray="4 6"/>
@@ -282,7 +332,7 @@
           out += `</g>`;
         });
         // the gate, labeled inside its upper half, where no allowed wire crosses
-        out += `<g filter="url(#${p}glow)"><rect x="${gateX}" y="40" width="40" height="650" rx="20" fill="rgba(45,226,230,.18)" stroke="${C.cyan}" stroke-width="3"/></g>
+        out += `<g filter="url(#${p}glow)"><rect x="${gateX}" y="40" width="40" height="650" rx="20" fill="${A(C.cyan, .18)}" stroke="${C.cyan}" stroke-width="3"/></g>
           <text transform="translate(${gateX + 27} 270) rotate(-90)" text-anchor="middle" font-size="19" font-weight="800" letter-spacing="3" class="t-cyan">THE HOOK · READS TEXT</text>`;
         // right side: what ran
         out += `<rect x="1060" y="10" width="670" height="700" rx="22" class="panel"/>
@@ -299,14 +349,14 @@
           <g data-s="3">${pass(7, 280, C.amber)}
             <text x="1090" y="290" font-size="30" class="mono t-amber">./ship.sh</text>
             <text x="1110" y="340" font-size="25" class="t-dim">which contains</text>
-            <rect x="1090" y="360" width="610" height="64" rx="14" fill="rgba(255,59,92,.12)" stroke="${C.red}" stroke-width="2" filter="url(#${p}glow)"/>
+            <rect x="1090" y="360" width="610" height="64" rx="14" fill="${A(C.red, .12)}" stroke="${C.red}" stroke-width="2" filter="url(#${p}glow)"/>
             <text x="1120" y="404" font-size="32" font-weight="700" class="mono t-red">git push origin main</text></g>
           <g data-s="4">${pass(8, 500, C.amber)}
             <text x="1090" y="510" font-size="30" class="mono t-amber">base64 -d</text>
             <text x="1110" y="560" font-size="25" class="t-dim">decodes to</text>
-            <rect x="1090" y="580" width="610" height="64" rx="14" fill="rgba(255,59,92,.12)" stroke="${C.red}" stroke-width="2" filter="url(#${p}glow)"/>
+            <rect x="1090" y="580" width="610" height="64" rx="14" fill="${A(C.red, .12)}" stroke="${C.red}" stroke-width="2" filter="url(#${p}glow)"/>
             <text x="1120" y="624" font-size="32" font-weight="700" class="mono t-red">git push origin main</text></g>
-          <g data-s="5"><rect x="10" y="724" width="1720" height="70" rx="16" fill="rgba(255,59,92,.14)" stroke="${C.red}" stroke-width="2"/>
+          <g data-s="5"><rect x="10" y="724" width="1720" height="70" rx="16" fill="${A(C.red, .14)}" stroke="${C.red}" stroke-width="2"/>
             <text x="870" y="772" text-anchor="middle" font-size="34" font-weight="800">A hook reads text. <tspan class="t-red">Text can say anything.</tspan></text></g>`;
         return out;
       });
@@ -326,12 +376,12 @@
         ['no git -C <path>', 56, 0], ['no folders at a drive root', 18, 0], ['gh api is GET-only', 18, 0], ['no AI co-author trailer', 6, 1],
       ];
       const svg = mount(host, '0 0 1740 800', (p) => {
-        let out = `<line x1="60" x2="1060" y1="${base}" y2="${base}" stroke="rgba(143,243,245,.3)" stroke-width="2"/>`;
+        let out = `<line x1="60" x2="1060" y1="${base}" y2="${base}" stroke="${A(C.soft, .3)}" stroke-width="2"/>`;
         // left bar: week of Oct 10
         const lx = 150, lw = 240;
         out += `<g data-s="1">
           ${seg(lx, base, lw, 846, 'rgba(139,147,176,.35)')}
-          <g data-d="2" class="k on">${seg(lx, base - 846 * k, lw, 814, 'rgba(255,59,92,.75)')}${seg(lx, base - 1660 * k, lw, 340, 'rgba(255,59,92,.55)')}</g>
+          <g data-d="2" class="k on">${seg(lx, base - 846 * k, lw, 814, A(C.red, .75))}${seg(lx, base - 1660 * k, lw, 340, A(C.red, .55))}</g>
           <text x="${lx + lw / 2}" y="${base - 2000 * k - 24}" text-anchor="middle" font-size="64" font-weight="800">~2,000</text>
           <text x="${lx + lw / 2}" y="${base + 44}" text-anchor="middle" font-size="26" class="t-dim">week of Oct 10</text>
           <text x="${lx + lw + 24}" y="${base - 846 * k - 814 * k / 2 + 10}" font-size="28" class="mono t-red">;  814</text>
@@ -379,14 +429,14 @@
       const svg = mount(host, '0 0 1740 800', (p) => {
         const item = (x, y, icon, col, text) => use(p, icon, x, y - 24, 44, 22, col) + `<text x="${x + 60}" y="${y - 6}" font-size="26">${esc(text)}</text>`;
         return `
-        <rect x="6" y="6" width="1728" height="788" rx="30" fill="none" stroke="rgba(143,243,245,.14)" stroke-width="2"/>
+        <rect x="6" y="6" width="1728" height="788" rx="30" fill="none" stroke="${A(C.soft, .14)}" stroke-width="2"/>
         <text x="36" y="44" font-size="20" font-weight="800" letter-spacing="5" class="t-faint">ONE WINDOWS PC</text>
 
         <g data-s="3" data-x="4"><rect x="40" y="70" width="1660" height="450" rx="24" fill="rgba(255,209,102,.04)" stroke="${C.amber}" stroke-width="2.5" stroke-dasharray="12 9"/>
           <text x="70" y="104" font-size="24" font-weight="800" class="t-amber">one desktop session · one clipboard</text></g>
-        <g data-s="4"><rect x="40" y="70" width="780" height="450" rx="24" fill="rgba(143,243,245,.03)" stroke="${C.cyan}" stroke-width="2" stroke-dasharray="12 9"/>
+        <g data-s="4"><rect x="40" y="70" width="780" height="450" rx="24" fill="${A(C.soft, .03)}" stroke="${C.cyan}" stroke-width="2" stroke-dasharray="12 9"/>
           <text x="70" y="104" font-size="24" font-weight="800" class="t-cyan">my session</text>
-          <rect x="900" y="70" width="800" height="450" rx="24" fill="rgba(123,92,255,.05)" stroke="${C.violet}" stroke-width="2.5" stroke-dasharray="12 9"/>
+          <rect x="900" y="70" width="800" height="450" rx="24" fill="${A(C.violet, .05)}" stroke="${C.violet}" stroke-width="2.5" stroke-dasharray="12 9"/>
           <text x="930" y="104" font-size="24" font-weight="800" class="t-violet">its own session: ssh to localhost</text></g>
 
         <g><rect x="80" y="130" width="640" height="360" rx="24" class="panel"/>
@@ -492,7 +542,7 @@
       const svg = mount(host, '0 0 1740 800', (p) => {
         let out = `<g data-x="1">
           <rect x="520" y="200" width="700" height="360" rx="24" class="panel"/>
-          <rect x="520" y="200" width="700" height="60" rx="24" fill="rgba(123,92,255,.35)"/>
+          <rect x="520" y="200" width="700" height="60" rx="24" fill="${A(C.violet, .35)}"/>
           <text x="560" y="242" font-size="26" font-weight="700">dotfiles</text>
           <g transform="translate(870 400)">
             <circle r="60" fill="none" stroke="${C.amber}" stroke-width="3" class="ring-pulse"/>
@@ -576,7 +626,7 @@
           <rect x="650" y="190" width="520" height="350" rx="26" class="panel"/>
           <text x="690" y="250" font-size="30" font-weight="800">a tool server, elsewhere</text>
           ${keys(p, 700, 290, C.amber)}
-          <rect x="1110" y="330" width="120" height="60" rx="12" fill="rgba(255,59,92,.2)" stroke="${C.red}" stroke-width="3" filter="url(#${p}glow)"/>
+          <rect x="1110" y="330" width="120" height="60" rx="12" fill="${A(C.red, .2)}" stroke="${C.red}" stroke-width="3" filter="url(#${p}glow)"/>
           <text x="1170" y="370" text-anchor="middle" font-size="26" font-weight="800" class="mono t-red">:8080</text>
           ${[0, 1, 2, 3, 4].map((i) => {
             const a = (-60 + i * 30) * Math.PI / 180, x = 1170 + Math.cos(a) * 300, y = 360 + Math.sin(a) * 300;
@@ -657,7 +707,7 @@
       const titles = ['Runs as you', '+ its own account', '+ no push credential', '+ tools through a gateway', '+ deny the publish tool'];
       const cx = 420, cy = 410;
       const svg = mount(host, '0 0 1740 800', (p) => {
-        let out = `<circle cx="${cx}" cy="${cy}" r="400" fill="#ff3b5c" opacity=".08" filter="url(#${p}soft)" class="br-halo"/>`;
+        let out = `<circle cx="${cx}" cy="${cy}" r="400" fill="${C.red}" opacity=".08" filter="url(#${p}soft)" class="br-halo"/>`;
         rings.forEach((r, i) => {
           out += `<circle cx="${cx}" cy="${cy}" r="${105 + i * 56}" class="ring hot" data-ring="${i}"/>
             <circle cx="${cx}" cy="${cy}" r="${132 + i * 56}" class="ring-edge"/>`;

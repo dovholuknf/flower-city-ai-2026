@@ -1,0 +1,42 @@
+<section class="tradeoffs" data-title="Security comes with trade-offs">
+  <style> .tradeoffs .t td strong { color: var(--ink); }
+    .tradeoffs .t { table-layout: fixed; width: 100%; }
+    .tradeoffs .t th, .tradeoffs .t td { width: 50%; } </style>
+  <h1>Security comes with trade-offs</h1>
+  <table class="t" style="margin-top:10px;font-size:30px">
+    <tr><th>What it costs</th><th>What you get</th></tr>
+    <tr><td><strong>Its windows pop up and steal your focus</strong></td>
+      <td>No VM. It works on your desktop.</td></tr>
+    <tr><td><strong>Its password sits in my Windows credential vault</strong></td>
+      <td>One command starts an agent. No password prompt.</td></tr>
+    <tr><td><strong>It can't stop a server you started</strong></td>
+      <td>It can't kill your processes either</td></tr>
+    <tr><td><strong>Or use a VM: two copies of every repo, and you carry files between them</strong></td>
+      <td>More isolation than a second account</td></tr>
+  </table>
+  <p class="dim" style="margin-top:20px">Every fix has a daily cost. <strong>You pick where it lands.</strong></p>
+  <aside class="notes"><b>Talk to this:</b>
+<ul>
+  <li>The abstract promised the daily annoyances. Here they are.</li>
+  <li>Left column is what it costs. Right column is why I keep paying.</li>
+  <li>A VM trades these for a different, bigger set.</li>
+  <li>Every fix has a daily cost. You pick where it lands.</li>
+</ul>
+<b>Detail:</b>
+<ul>
+  <li>Windows: mostly consoles, sometimes a browser. Yelled about it in prompts Oct 26, Nov 2, Nov 17.</li>
+  <li>Vault: runas /savecred, first committed May 1 in git-worktree.ps1. It caches the agent's password in my
+    Credential Manager. Anything running as me can start a process as the agent with no prompt. An elevated shell
+    reads a different vault, so launch from a normal shell. WHY.md.</li>
+  <li>Shared drive: D:\git grants Modify to Authenticated Users. It can write my clones and the scripts my shell runs
+    at launch. Aug 2 scan (account-isolation.md), icacls D:\git run Nov 25 still shows it. Fix is sandbox-account.ps1,
+    not applied.</li>
+  <li>Processes: Sep 1, I started a server as the agent's user just so the agent could stop it. Upside: agents leave
+    dev servers, watchers and headless Chrome. If it runs as the agent, I kill it.</li>
+  <li>VM: a colleague, unnamed, gave me his list Nov 12. Sync drops edits with no error. It hands him VM paths to run
+    on the host. Moved folder, a setting silently did not load. Shared-box guardrails block routine sandbox work. The
+    human is the bus: copies files, pastes output, re-trusts, restarts, reinstalls.</li>
+  <li>Sources: prompt history (Oct 26, Nov 2, Nov 17, Sep 1), git history of git-worktree.ps1, WHY.md,
+    powershell/docs/account-isolation.md, icacls D:\git Nov 25. Clip: none.</li>
+</ul></aside>
+</section>

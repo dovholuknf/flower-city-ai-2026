@@ -1,0 +1,28 @@
+<section data-title="Hooks worth writing">
+  <h1>Hooks worth writing</h1>
+  <div class="row" style="margin-top:10px;gap:50px;align-items:stretch">
+    <div class="card green" style="flex:1">
+      <span class="tag verified" style="display:inline-block;align-self:flex-start">write these</span>
+      <ul style="margin-top:18px;font-size:38px;line-height:1.4">
+        <li>Block <code>git push</code> and <code style="white-space:nowrap">--no-verify</code></li>
+        <li>Git hooks: <code>claude/*</code> branches only, my signature</li>
+        <li>Ask me somewhere I will see it</li>
+        <li>Log what it did: sessions, subagents</li>
+      </ul></div>
+    <div class="card red" style="flex:1">
+      <span class="tag open" style="display:inline-block;align-self:flex-start">skip these</span>
+      <ul style="margin-top:18px;font-size:38px;line-height:1.4">
+        <li>Style rules: <code>;</code>, <code>&gt;</code>, <code>cd x &amp;&amp;</code></li>
+        <li>Sounds and tab titles, once you run many agents</li>
+        <li>Anything slow. Under load it times out and <strong class="bad">fails open</strong></li>
+      </ul></div>
+  </div>
+  <p style="text-align:center;margin-top:34px">Guard the keys and the exits. <strong>Not the agent's typing style.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>This is the short list from every hook I wrote.</li>
+  <li>Worth it: the ones that guard the keys and the exits. No push, no hook bypass, its own branches, and a log.</li>
+  <li>Not worth it: rules about how the agent types commands. They blocked about 2,000 times in a week and none were dangerous.</li>
+  <li>Sounds and tab titles helped with two agents. With many they were noise.</li>
+</ul></aside>
+</section>

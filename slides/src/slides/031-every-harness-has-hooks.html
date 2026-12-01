@@ -1,0 +1,26 @@
+<section data-title="Every harness has hooks">
+  <h1>Every harness has hooks</h1>
+  <table class="t" style="margin-top:10px;font-size:30px;width:100%">
+    <tr><th style="text-align:left">What my hook does</th><th style="text-align:left">Claude Code</th>
+      <th style="text-align:left">Codex</th><th style="text-align:left">OpenCode<br><span style="font-weight:400;opacity:.7;font-size:24px">from its docs, not tested</span></th></tr>
+    <tr><td><strong>Block a command</strong></td><td><code>PreToolUse</code></td><td><code>PreToolUse</code></td>
+      <td>permission <code>evaluate</code>, set to deny</td></tr>
+    <tr><td><strong>Ask me on my board</strong></td><td><code>PreToolUse</code></td><td><code>PermissionRequest</code></td>
+      <td>permission <code>evaluate</code>, set to ask</td></tr>
+    <tr><td><strong>Mark it idle when it stops</strong></td><td><code>Stop</code></td><td><code>Stop</code></td>
+      <td style="color:var(--ink-dim)">not in the docs</td></tr>
+    <tr><td><strong>"Needs input" alert</strong></td><td><code>Notification</code></td>
+      <td style="color:var(--ink-dim)">none</td><td style="color:var(--ink-dim)">not in the docs</td></tr>
+    <tr><td><strong>Log every subagent</strong></td><td><code>SubagentStop</code></td><td><code>SubagentStop</code></td>
+      <td style="color:var(--ink-dim)">not in the docs</td></tr>
+  </table>
+  <p style="text-align:center;margin-top:24px">Same file shape, same fields. <strong>One script gates both.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Every harness has hooks: Claude Code, Codex and OpenCode. Codex came after Claude Code and has many of the same hooks.</li>
+  <li>Which hooks you get depends on the harness.</li>
+  <li>You can block a command with a PowerShell script, a shell script or an executable, run on pre-tool use, on a permission request, or when the agent is idle.</li>
+  <li>I used idle for a beep or a notification. Claude Code also has notification and subagent stop.</li>
+  <li>Hooks are good for more than security.</li>
+</ul></aside>
+</section>

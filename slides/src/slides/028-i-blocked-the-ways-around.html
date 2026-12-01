@@ -1,0 +1,18 @@
+<section data-title="I blocked the ways around">
+  <h1>I blocked the ways around</h1>
+  <table class="t" style="margin-top:20px;font-size:32px;width:100%">
+    <tr><th style="text-align:left">The way around</th><th style="text-align:left">What I blocked</th></tr>
+    <tr><td><code>cd repo &amp;&amp; git push</code></td><td>compound commands. One command, so my regex can read it.</td></tr>
+    <tr><td><code>git -C ../other push</code></td><td><code>git -C</code></td></tr>
+    <tr><td><code>python -c "...git push..."</code></td><td>Python. A script can shell out past the hook.</td></tr>
+    <tr><td><code>git config alias.p push</code></td><td>git aliases</td></tr>
+  </table>
+  <p style="text-align:center;margin-top:50px">Each rule closed <strong>one way around the last rule.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Allowing just the git push command was not sufficient, so I wrote complicated regular expressions and kept updating the hooks because they constantly failed.</li>
+  <li>I denied compound expressions, because getting the regex right is harder when commands are joined with a semicolon.</li>
+  <li>I worried the agent would bypass the hooks unknowingly, by putting everything in one command so a push slid out the door.</li>
+  <li>I also blocked Python, afraid the agent would build its own program with a git library to get around a missing tool.</li>
+</ul></aside>
+</section>

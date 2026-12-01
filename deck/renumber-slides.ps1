@@ -14,7 +14,7 @@
     another slide as "slide NNN" are rewritten to that slide's new number. A cited number that matches no current
     file (a cut slide, say) is left alone.
 .EXAMPLE
-    ./renumber-slides.ps1 -Dir ../slides
+    ./renumber-slides.ps1 -Dir ../v4-preview
 #>
 param([Parameter(Mandatory)] [string] $Dir)
 $ErrorActionPreference = 'Stop'

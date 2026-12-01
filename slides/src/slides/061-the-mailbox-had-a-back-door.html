@@ -1,0 +1,25 @@
+<section class="red" data-title="The mailbox had a back door">
+  <h1>The mailbox had a back door</h1>
+  <div class="grow" style="display:flex;align-items:center;gap:60px">
+    <blockquote style="flex:1;margin:0;font-size:72px;line-height:1.25;font-weight:700;border-left:12px solid var(--red);padding-left:50px">
+      "A list of files is a guess about what runs."</blockquote>
+    <img class="shot" src="../images/shawshank-poster-tunnel.gif"
+      alt="The warden pokes through a poster on a cell and finds a tunnel behind it"
+      style="flex:none;width:640px;border-radius:14px">
+  </div>
+  <p>I guarded two files. <strong>The code they import ran as me.</strong> <span class="tag open">found, not exploited</span></p>
+  <aside class="notes"><b>Talk to this:</b>
+<ul>
+  <li>I guarded two files. The code they import was not guarded.</li>
+  <li>Agent-written code ran as me, next to my signing key.</li>
+  <li>The fix: run land from a pinned copy outside the working tree.</li>
+</ul>
+<b>Detail:</b>
+<ul>
+  <li>Found 2026-11-10 by asking an agent to critique the loop for this talk.</li>
+  <li>Guarded: the land script and land-history.go.</li>
+  <li>land-history.go imports internal/base/land, which is not on the list.</li>
+  <li>land runs the Go from whatever tree claude/main points at.</li>
+  <li>Clip: The Shawshank Redemption (1994), the poster.</li>
+</ul></aside>
+</section>

@@ -1,0 +1,57 @@
+<section class="s23" data-title="It's only a matter of time before it's you">
+  <style>
+    .s23 .stage { position: relative; }
+    .s23 .layer { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .s23 .solo { align-items: center; justify-content: center; text-align: center; }
+    .s23 .solo h3 { margin: 14px 0 24px; font-size: 52px; }
+    .s23 .layer.frag.on:has(~ .frag.on) { opacity: 0; transform: none; }
+    .s23 .ask { align-items: center; justify-content: center; }
+    .s23 .q { font-size: 100px; white-space: nowrap; font-weight: 800; color: var(--cyan); text-align: center;
+      text-shadow: 0 0 40px color-mix(in srgb, var(--cyan) 45%, transparent); }
+    body:not(.static) .s23 .ask.on .q { animation: s23pop .7s cubic-bezier(.2, 1.6, .4, 1) both,
+      s23glow 2.4s ease-in-out .7s infinite; }
+    @keyframes s23pop { from { opacity: 0; transform: scale(.4) rotate(-4deg); } to { opacity: 1; transform: none; } }
+    .s23 .yet { display: inline-block; color: var(--red); text-shadow: 0 0 40px color-mix(in srgb, var(--red) 60%, transparent); }
+    body:not(.static) .s23 .ask.on .yet { animation: s23drop .5s cubic-bezier(.3, 1.8, .5, 1) .9s both,
+      s23shake 3s ease-in-out 1.6s infinite; }
+    @keyframes s23drop { from { opacity: 0; transform: translateY(-160px) scale(1.6); } to { opacity: 1; transform: none; } }
+    @keyframes s23shake { 0%, 80%, 100% { transform: none; } 84% { transform: rotate(-7deg) scale(1.1); }
+      88% { transform: rotate(6deg) scale(1.1); } 92% { transform: rotate(-4deg); } 96% { transform: rotate(2deg); } }
+    @keyframes s23glow { 50% { text-shadow: 0 0 80px color-mix(in srgb, var(--cyan) 90%, transparent); transform: scale(1.03); } }
+  </style>
+  <h1>It's only a matter of time before it's you</h1>
+  <div class="stage grow">
+    <div class="layer solo frag" data-at="1"><span class="tag reported">r/ClaudeCode</span>
+      <h3>"Do not remove any data."</h3>
+      <img class="shot" src="../images/reddit-202gb-archive-crop.png" style="width:1680px"></div>
+    <div class="layer solo frag" data-at="2"><span class="tag reported">r/ClaudeCode</span>
+      <h3>One space. No ~/Library.</h3>
+      <div style="align-self:center;flex:none;width:1240px;background:#fff;border-radius:14px;overflow:hidden">
+        <img src="../images/reddit-library-wipe-top.png" style="display:block;width:100%">
+        <div class="term" style="margin:0 34px;font-size:28px;line-height:1.4;white-space:pre;text-align:left"
+><span class="c"># meant to delete 5 test folders in</span>
+~/Library/<span class="y">Application Support</span>/AgentThreads/channels/
+<span class="p">$</span> ... | xargs -n1 dirname
+/Users/mac/Library/<span class="no">Application</span>  <span class="c">&larr; split at the space</span>
+/Users/mac/Library              <span class="c">&larr; dirname of that</span>
+<span class="p">$</span> <span class="no">rm -rf "/Users/mac/Library"</span>   <span class="c">&larr; apps, data, passwords</span></div>
+        <img src="../images/reddit-library-wipe-bottom.png" style="display:block;width:100%">
+      </div></div>
+    <div class="layer solo frag" data-at="3"><span class="tag reported">Tom's Hardware</span>
+      <h3>"Renumber the pages."</h3>
+      <img class="shot" src="../images/tomshardware-syllabus.png" style="height:600px"></div>
+    <div class="layer frag ask" data-at="4">
+      <p class="q">Has your agent got you, <span class="yet">yet?</span></p>
+    </div>
+  </div>
+  <aside class="notes"><b>Talk notes:</b>
+  <ul>
+    <li data-at="1">I take pleasure in watching the Reddit posts. In one, Claude deleted a whole archive after the user explicitly said do not remove any data.</li>
+    <li data-at="2">In another, the post titled "one space, no ~/Library", Opus 5.5 deleted all the user's apps, data and passwords.</li>
+    <li data-at="2">It wanted to delete 5 test folders under ~/Library/Application Support. "Application Support" has a space in it.</li>
+    <li data-at="2">Its xargs command split the path at that space, so /Users/mac/Library/Application became one piece. dirname turned that into /Users/mac/Library, and the next step was rm -rf on it.</li>
+    <li data-at="3">A law professor lost a whole syllabus after saying "renumber all the pages". Claude then said I shouldn't have done this.</li>
+    <li data-at="4">These agents are not malicious. They do what you asked, sometimes misunderstand and make mistakes.</li>
+    <li data-at="4">It is only a matter of time. Some of you have probably been busted by this already.</li>
+  </ul></aside>
+</section>

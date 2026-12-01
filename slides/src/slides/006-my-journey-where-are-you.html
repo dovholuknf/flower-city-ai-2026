@@ -1,0 +1,74 @@
+<section class="full" data-title="My journey (where are you?)">
+  <style>
+    .eb-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; position: relative; }
+    .eb-punch { position: absolute; right: 0; bottom: 0; font-size: 40px; font-weight: 900; color: var(--red); text-align: right; line-height: 1.1;
+      text-shadow: 0 0 14px color-mix(in srgb, var(--red) 70%, transparent); }
+    .eb { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .eb-row { display: flex; align-items: stretch; gap: 0; height: 150px; }
+    .eb-cap { flex: none; width: 820px; background: #fff; color: #111; padding: 12px 30px; display: flex;
+      flex-direction: column; justify-content: center; border-radius: 8px 0 0 8px; }
+    .eb-cap b { color: #111; font-size: 44px; font-weight: 900; line-height: 1.05; }
+    .eb-cap span { font-size: 26px; color: #444; font-weight: 600; margin-top: 6px; }
+    /* one 216x150 window per panel onto the 862x1124 template. --y and --h are the panel's top and height in the
+       original image. The brain column is x 527 to 860. */
+    .eb-brain { flex: none; width: 216px; height: 150px; border-radius: 0 8px 8px 0;
+      background: #000 url(../images/expanding-brain-5-panel.jpg) no-repeat;
+      background-size: calc(862px * 150 / var(--h)) auto;
+      background-position: calc(108px - 692px * 150 / var(--h)) calc(-1px * var(--y) * 150 / var(--h)); }
+    .eb-me { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-left: 34px;
+      border-left: 4px solid var(--amber); margin-left: 30px; }
+    .eb-me .who { font-size: 22px; letter-spacing: .18em; text-transform: uppercase; color: var(--amber);
+      font-weight: 800; }
+    .eb-me .what { font-size: 28px; color: var(--ink); line-height: 1.25; }
+    .eb-me.skip { border-left-style: dashed; border-left-color: var(--ink-faint); }
+    .eb-me.skip .who { color: var(--ink-dim); }
+    .eb-me.skip .what { color: var(--ink-dim); }
+  </style>
+  <div class="eb-top">
+    <h1>My journey <span style="color:var(--ink-dim);font-weight:600">(where are you?)</span></h1>
+    <p class="eb-punch frag" data-at="5">Bigger brain.<br>Bigger blast radius.</p>
+  </div>
+  <div class="eb">
+    <div class="eb-row">
+      <div class="eb-cap"><b>Web chat</b><span>claude.ai, ChatGPT. Copy and paste.</span></div>
+      <div class="eb-brain" style="--y:4;--h:227"></div>
+      <div class="eb-me"><div class="who">Sep '24 to Jan '26</div><div class="what">two chat subscriptions, copy and paste</div></div>
+    </div>
+    <div class="eb-row frag" data-at="1">
+      <div class="eb-cap"><b>Desktop app, Cowork, IDE</b><span>Claude Desktop, Cursor. Edits your files.</span></div>
+      <div class="eb-brain" style="--y:239;--h:227"></div>
+      <div class="eb-me skip"><div class="who">Feb '26 (skipped)</div><div class="what">tinkered with it for about a week</div></div>
+    </div>
+    <div class="eb-row frag" data-at="2">
+      <div class="eb-cap"><b>Terminal agent</b><span>Claude Code, Codex. Edits files and runs commands as you.</span></div>
+      <div class="eb-brain" style="--y:473;--h:214"></div>
+      <div class="eb-me"><div class="who">Feb to Mar '26</div><div class="what">Claude Code, Feb 11</div></div>
+    </div>
+    <div class="eb-row frag" data-at="3">
+      <div class="eb-cap"><b>Many agents at once</b><span>A worktree and a tab each.</span></div>
+      <div class="eb-brain" style="--y:694;--h:222"></div>
+      <div class="eb-me"><div class="who">Apr to Jun '26</div><div class="what">a worktree per task, Apr 7. A dozen tabs by June</div></div>
+    </div>
+    <div class="eb-row frag" data-at="4">
+      <div class="eb-cap"><b>Agents running unwatched</b><span>Overnight. Nobody clicks approve.</span></div>
+      <div class="eb-brain" style="--y:924;--h:193"></div>
+      <div class="eb-me"><div class="who">Sep '26</div><div class="what">first overnight runs, Sep 3 to 6</div></div>
+    </div>
+  </div>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li data-at="0">I started in September 2024. I asked my wife if I could spend $40 a month of our money on Claude and GPT.</li>
+  <li data-at="0">She is an educator and has followed AI since GPT in 2023. I came to Flower City AI in 2023 and have not been back since.</li>
+  <li data-at="0">I copied and pasted code from the website.</li>
+  <li data-at="1">Then the Claude and OpenAI desktop apps came out. I tried them for about a week.</li>
+  <li data-at="1">They were no better than the website, and I did not need one more Electron process on my box. So I gave up on them.</li>
+  <li data-at="2">Then Claude Code started calling my name. I was astonished at how good and how fast it was.</li>
+  <li data-at="2">That was only February. For a year and a half I copied and pasted from the web and thought these agents would never catch up. What a mistake.</li>
+  <li data-at="2">Terminal agents: Codex and Claude.</li>
+  <li data-at="3">I was no longer waiting for the code to compile, like the XKCD comic. I was waiting for the agents to write it and compile it.</li>
+  <li data-at="3">So I had lots of time and lots of ideas, and I needed many agents running at once.</li>
+  <li data-at="4">Then I let those agents go ham in their own little world, with no supervision. Usually you have to supervise each one.</li>
+  <li data-at="5">The further down this stack you go, the bigger the chance that one mistake causes more harm.</li>
+  <li data-at="5">Copy and paste limits what can go wrong. A swarm of agents multiplies and cascades a simple mistake.</li>
+</ul></aside>
+</section>

@@ -134,7 +134,7 @@
     const viewport = document.getElementById('viewport');
     const notesPanel = document.createElement('div'); notesPanel.id = 'notes-panel';
     notesPanel.style.cssText = `position:fixed;top:0;right:0;bottom:0;width:${NOTES_W}vw;box-sizing:border-box;` +
-      'overflow:auto;z-index:50;display:none;padding:24px 32px;background:#070a14;border-left:1px solid #2a3560;' +
+      'overflow:auto;z-index:50;display:none;padding:24px 32px 220px;background:#070a14;border-left:1px solid #2a3560;' +
       "color:#e8ecf8;font:26px/1.5 'Segoe UI',sans-serif";
     document.body.appendChild(notesPanel);
     const notesOpen = () => notesPanel.style.display !== 'none';
@@ -153,6 +153,86 @@
     splitter.style.cssText = 'position:fixed;top:0;bottom:0;width:12px;margin-left:-6px;cursor:col-resize;' +
       'z-index:51;display:none';
     document.body.appendChild(splitter);
+    // A talk timer at the bottom right of the notes panel, 00:00. It runs only when started: Start/Stop toggles it,
+    // Reset zeroes it. The buttons are controls, so clicking them never steps the deck.
+    let tAcc = 0, tFrom = null;
+    const tNow = () => tAcc + (tFrom != null ? Date.now() - tFrom : 0);
+    const timerBox = document.createElement('div'); timerBox.id = 'talk-timer';
+    timerBox.style.cssText = 'position:fixed;right:24px;bottom:16px;z-index:52;display:none;align-items:center;' +
+      'gap:14px;padding:10px 18px;background:#0d1326;border:1px solid #2a3560;border-radius:12px';
+    const BTN = "font:700 22px 'Segoe UI',sans-serif;padding:8px 16px;border-radius:8px;cursor:pointer;" +
+      'border:1px solid #2a3560;background:#141b33;color:#e8ecf8';
+    timerBox.innerHTML = '<span id="tt-clk" style="font:700 84px Consolas,monospace;' +
+      'font-variant-numeric:tabular-nums;color:#e8ecf8;line-height:1">00:00</span>' +
+      `<button type="button" id="tt-go" style="${BTN};width:110px;text-align:center">Start</button>` +
+      `<button type="button" id="tt-reset" style="${BTN}">Reset</button>` +
+      '<span id="tt-cnt" style="font:600 20px Consolas,monospace;color:#8b93b0;line-height:1.4;' +
+      'min-width:84px"></span>' +
+      `<button type="button" id="tt-log" style="${BTN}">Log</button>`;
+    document.body.appendChild(timerBox);
+    const ttClk = timerBox.querySelector('#tt-clk'), ttGo = timerBox.querySelector('#tt-go');
+    function renderTimer() {
+      const s = Math.floor(tNow() / 1000);
+      ttClk.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      ttClk.style.color = tFrom != null ? '#39ff88' : '#e8ecf8';
+      ttGo.textContent = tFrom != null ? 'Stop' : 'Start';
+    }
+    ttGo.addEventListener('click', (e) => {
+      if (tFrom != null) { tAcc += Date.now() - tFrom; tFrom = null; } else tFrom = Date.now();
+      renderTimer(); e.currentTarget.blur();
+    });
+    timerBox.querySelector('#tt-reset').addEventListener('click', (e) => {
+      tAcc = 0; if (tFrom != null) tFrom = Date.now();
+      renderTimer(); e.currentTarget.blur();
+    });
+    setInterval(renderTimer, 250);
+
+    // Navigation log, for lining up a run-through recording with the slides. Every move is one row: wall clock,
+    // talk timer, direction (fwd, back, jump), from and to as slide.step. It persists in localStorage across reloads.
+    // Log downloads it as a TSV. Reset zeroes the timer and starts a new log.
+    const NAV_KEY = 'deck-navlog:' + location.pathname;
+    let navLog = [];
+    try { navLog = JSON.parse(localStorage.getItem(NAV_KEY)) || []; } catch (e) { navLog = []; }
+    let navAt = null;
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const mmss = (ms) => { const s = Math.floor(ms / 1000); return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60); };
+    function renderCounts() {
+      const f = navLog.filter((r) => r.dir === 'fwd').length, b = navLog.filter((r) => r.dir === 'back').length;
+      timerBox.querySelector('#tt-cnt').innerHTML = '&rarr; ' + f + '<br>&larr; ' + b;
+    }
+    function logNav(i, s, title) {
+      const here = { i, s };
+      if (navAt && (navAt.i !== i || navAt.s !== s)) {
+        const fwd = i > navAt.i || (i === navAt.i && s > navAt.s);
+        const one = (i === navAt.i && Math.abs(s - navAt.s) === 1) || Math.abs(i - navAt.i) === 1;
+        const d = new Date();
+        navLog.push({
+          wall: d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) +
+            ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()),
+          timer: mmss(tNow()), dir: one ? (fwd ? 'fwd' : 'back') : 'jump',
+          from: (navAt.i + 1) + '.' + navAt.s, to: (i + 1) + '.' + s, title,
+        });
+        if (navLog.length > 5000) navLog.shift();
+        try { localStorage.setItem(NAV_KEY, JSON.stringify(navLog)); } catch (e) { /* storage blocked */ }
+        renderCounts();
+      }
+      navAt = here;
+    }
+    timerBox.querySelector('#tt-reset').addEventListener('click', () => {
+      navLog = [];
+      try { localStorage.removeItem(NAV_KEY); } catch (e) { /* storage blocked */ }
+      renderCounts();
+    });
+    timerBox.querySelector('#tt-log').addEventListener('click', (e) => {
+      const rows = ['wall\ttimer\tdir\tfrom\tto\ttitle'].concat(navLog.map((r) =>
+        [r.wall, r.timer, r.dir, r.from, r.to, r.title].join('\t')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n') + '\n'], { type: 'text/tab-separated-values' }));
+      a.download = 'navlog-' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.tsv';
+      document.body.appendChild(a); a.click(); a.remove();
+      e.currentTarget.blur();
+    });
+    renderCounts();
     function layoutNotes() {
       const open = notesOpen();
       notesPanel.style.width = NOTES_W + 'vw';
@@ -162,6 +242,7 @@
       if (viewport) viewport.style.right = open ? NOTES_W + 'vw' : '';
       if (viewport) viewport.style.bottom = open ? (100 - NOW_H) + 'vh' : '';
       nextBox.style.display = open && !THUMB ? 'flex' : 'none';
+      timerBox.style.display = open && !THUMB ? 'flex' : 'none';
       fit();
     }
     splitter.addEventListener('pointerdown', (e) => {
@@ -199,7 +280,20 @@
       }
       notesPanel.innerHTML = '<div style="color:#8ff3f5;font-weight:700;margin-bottom:6px">' + (cur + 1) + '. ' +
         m.title + (m.steps ? '  ·  step ' + step + ' of ' + m.steps : '') + '</div>' + (m.notes || '<i>no notes</i>');
-      markDetail(notesPanel);
+      markDetail(notesPanel); markStep(notesPanel);
+    }
+    // A note item with data-at="N" belongs to step N: it is bright on that step and dim on every other step.
+    // The first bright item scrolls into view, clear of the timer box at the bottom of the panel.
+    function markStep(root) {
+      let first = null;
+      root.querySelectorAll('[data-at]').forEach((el) => {
+        const on = Number(el.dataset.at) === step;
+        if (on && !first) first = el;
+        el.style.opacity = on ? '1' : '.35';
+        el.style.borderLeft = on ? '4px solid #8ff3f5' : '4px solid transparent';
+        el.style.paddingLeft = '8px';
+      });
+      if (first) first.scrollIntoView({ block: 'center' });
     }
     // Tag the list after a "Detail:" label so the notes panel and presenter window can shrink it.
     function markDetail(root) {
@@ -229,6 +323,7 @@
       modlabel.textContent = m.module || '';
       const hash = '#' + (cur + 1) + (step ? '.' + step : '');
       if (location.hash !== hash) history.replaceState(null, '', hash);
+      if (!THUMB && !PRINT) logNav(cur, step, m.title);
       broadcast();
       renderPresenter();
       renderNotesPanel();
@@ -254,6 +349,15 @@
     function go(i, s, instant) {
       i = Math.max(0, Math.min(slides.length - 1, i));
       const changed = i !== cur;
+      // Between a slide and the "cont" slide that continues it, swap with no slide transition.
+      if (changed && cur >= 0 && Math.abs(i - cur) === 1 && model[Math.max(i, cur)].sec.classList.contains('cont')) {
+        document.body.classList.add('no-slide-trans');
+        clearTimeout(go.noTrans);
+        go.noTrans = setTimeout(() => document.body.classList.remove('no-slide-trans'), 750);
+      } else if (changed) {
+        clearTimeout(go.noTrans);
+        document.body.classList.remove('no-slide-trans');
+      }
       cur = i;
       step = Math.max(0, Math.min(model[i].steps, s == null ? 0 : s));
       if (changed || instant) enter(i);
@@ -328,9 +432,10 @@
 
     // a left click advances one step, like ArrowRight. Clicks on links, form fields, media and diagram controls
     // (.clickable, data-band, data-tab) keep their own job, and so does a click that ends a text selection.
-    // The presenter window is its own document, so its clicks never reach this listener.
+    // The presenter window is its own document, so its clicks never reach this listener. A click in the notes panel
+    // advances too. Only its splitter keeps its own job.
     const CONTROLS = 'a, button, input, select, textarea, video, audio, label, summary, [contenteditable], ' +
-      '[role="button"], [onclick], .clickable, [data-band], [data-tab], #notes-panel, #notes-split';
+      '[role="button"], [onclick], .clickable, [data-band], [data-tab], #notes-split';
     document.addEventListener('click', (e) => {
       if (PRINT || e.button !== 0 || e.defaultPrevented) return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
@@ -349,13 +454,20 @@
       e.preventDefault();
     });
 
-    // The mouse wheel steps like the arrows: down is next, up is previous. One step per gesture. While events keep
-    // coming less than 250ms apart (trackpad momentum, a fast spin) the lock extends, so a flick moves one step, not ten.
+    // The mouse wheel steps like the arrows: down is next, up is previous. A notched mouse wheel moves one step per
+    // notch, so a fast spin moves fast. A trackpad sends a stream of small pixel deltas: one step per gesture, and
+    // while events keep coming less than 250ms apart (momentum) the lock extends, so a flick moves one step, not ten.
     let wheelAcc = 0, wheelLock = 0;
     document.addEventListener('wheel', (e) => {
       if (PRINT || e.ctrlKey || document.body.classList.contains('overview')) return;
       if (e.target && e.target.closest && e.target.closest('#notes-panel')) return;
       e.preventDefault();
+      const notch = e.deltaMode !== 0 || (Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+      if (notch) {
+        if (e.deltaY > 0) next(); else if (e.deltaY < 0) prev();
+        wheelAcc = 0;
+        return;
+      }
       const now = Date.now();
       if (now < wheelLock) { wheelLock = now + 250; return; }
       wheelAcc += e.deltaY;
@@ -512,7 +624,7 @@
       $('ttl').textContent = m.title;
       $('sub').textContent = (m.module || '') + (m.steps ? '  ·  step ' + step + ' of ' + m.steps : '');
       $('nts').innerHTML = m.notes || '<i>no notes</i>';
-      markDetail($('nts'));
+      markDetail($('nts')); markStep($('nts'));
       const n = model[cur + 1];
       $('nxt').textContent = step < m.steps ? '(step ' + (step + 1) + ' on this slide)' : n ? n.title : 'end';
       $('pos').textContent = (cur + 1) + ' / ' + slides.length;

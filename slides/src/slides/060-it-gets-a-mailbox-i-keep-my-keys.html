@@ -1,0 +1,31 @@
+<section data-title="It gets a mailbox. I keep my keys.">
+  <h1>It gets a mailbox. I keep my keys.</h1>
+  <div class="row" style="margin-top:40px;gap:50px;align-items:stretch">
+    <div class="card" style="flex:1"><span class="tag reported">the agent</span>
+      <h3 style="margin-top:20px;font-size:48px">It drops a note: <code>push</code>, <code>rerun</code></h3></div>
+    <div class="card green" style="flex:1"><span class="tag verified">me</span>
+      <h3 style="margin-top:20px;font-size:48px">My shell does the work, as me</h3></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:50px;gap:50px">
+    <p style="margin:0;font-size:52px">Touch my code, <strong class="bad">and it stops.</strong></p>
+    <img class="shot" src="../images/youve-got-mail-meg-ryan.gif"
+      alt="A woman at her laptop hears 'You've got mail' and smiles"
+      style="flex:none;width:400px;border-radius:14px;box-shadow:0 0 40px rgba(0, 0, 0, .8)">
+  </div>
+  <aside class="notes"><b>Talk to this:</b>
+<ul>
+  <li>The orchestrator needs to push and land, but holds no key or push rights.</li>
+  <li>It writes one line to a folder. My shell runs it as me.</li>
+  <li>It won't take a branch that edits code that runs as me.</li>
+  <li>Restarting the loop is my approval.</li>
+</ul>
+<b>Detail:</b>
+<ul>
+  <li>atrium's ci-loop. Writes a log for each run.</li>
+  <li>At start it pins its scripts, git hooks and git config. Any change and it stops.</li>
+  <li>A CI change ships on its own and never auto-merges. Since Nov 6 it refuses a branch that mixes CI edits with
+    other changes.</li>
+  <li>Everything else auto-merges when CI passes.</li>
+  <li>Clip: You've Got Mail (1998).</li>
+</ul></aside>
+</section>

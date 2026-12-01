@@ -1,0 +1,33 @@
+<section data-title="A hook reads text/commands, not intent">
+  <h1>A hook reads text/commands, not intent</h1>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:center">
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:30px">
+      <div class="card green">
+        <span class="tag verified" style="display:inline-block;align-self:flex-start">blocked</span>
+        <h3 style="margin-top:16px;font-size:44px"><code>git push</code></h3>
+        <p style="font-size:32px">The hook sees the words and says no</p></div>
+      <div class="card red">
+        <span class="tag open" style="display:inline-block;align-self:flex-start">can't be blocked</span>
+        <h3 style="margin-top:16px;font-size:44px"><code style="color: var(--red);border-color: color-mix(in srgb, var(--red) 30%, transparent)">./git-push.sh</code></h3>
+        <p style="font-size:32px">Base64 encoded, in Python, or in a bash script</p></div>
+    </div>
+    <div style="flex:none;width:780px;position:relative;font-weight:800;color:#fff;text-align:center;
+      text-shadow:0 0 6px #000,0 0 12px #000,0 2px 4px #000">
+      <img class="shot" src="../images/distracted-boyfriend.jpg"
+        alt="A man walking with his girlfriend turns to stare at another woman while his girlfriend glares at him"
+        style="display:block;width:100%;border-radius:14px">
+      <div style="position:absolute;left:4%;top:68%;width:40%;font-size:34px">the same push,<br>from bash</div>
+      <div style="position:absolute;left:50%;top:60%;width:24%;font-size:38px">the agent</div>
+      <div style="position:absolute;left:74%;top:18%;width:24%;font-size:38px">the hook</div>
+    </div>
+  </div>
+  <p style="margin-top:40px;font-size:40px">It catches mistakes. <strong>It can't stop an agent that is trying to get
+    around it.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>A hook can read text and commands, but it can't read the intention of the text.</li>
+  <li>If I block G1push, the agent may put the push inside a shell script, and the hook can't see it happening deep inside the script.</li>
+  <li>If you were prompt injected, someone could hand the agent base64 and tell it to decode and execute it.</li>
+  <li>A hook is only so good and can only catch so much. These are things my own guards were missing.</li>
+</ul></aside>
+</section>
