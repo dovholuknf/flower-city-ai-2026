@@ -1,0 +1,39 @@
+<section data-title="AGENTS.md vs. the harness">
+  <style>
+    .dn-glow.frag { opacity: 1; transform: none; display: inline; }
+    .dn-glow.frag.on { color: #f3dd9a;
+      text-shadow: 0 0 10px rgba(230, 195, 105, .9), 0 0 30px rgba(230, 195, 105, .8), 0 0 60px rgba(230, 195, 105, .6),
+        0 0 100px rgba(230, 195, 105, .4); }
+    body:not(.static) .dn-glow.frag { transition: color 2s ease, text-shadow 2s ease; }
+    .dn-glow.soft.frag.on {
+      text-shadow: 0 0 10px rgba(230, 195, 105, .5), 0 0 30px rgba(230, 195, 105, .4), 0 0 60px rgba(230, 195, 105, .28),
+        0 0 100px rgba(230, 195, 105, .18); }
+    .wipe.frag { opacity: 1; transform: none; clip-path: inset(-80px 100% -80px -80px); }
+    .wipe.frag.on, body.overview .wipe.frag { clip-path: inset(-80px -80px -80px -80px); }
+    body:not(.static) .wipe.frag { transition: clip-path .9s ease-out; }
+  </style>
+  <h1>AGENTS.md vs. the harness</h1>
+  <p style="font-size:40px;margin-top:0">My AGENTS.md: "Never add the <code>Co-Authored-By</code> trailer."<br>
+    The harness: "Maybe he won't mind this time."</p>
+  <p class="frag" data-at="1" style="font-size:40px;margin-top:0">I have to catch it every time. <strong class="bad">It got through 6 times.</strong> So I changed
+    what it says:</p>
+  <div class="row frag" data-at="2" style="margin-top:10px;align-items:center;gap:50px">
+    <div class="term green" style="flex:1;min-width:0;font-size:30px;white-space:pre" data-title="~/.claude/settings.json">"attribution": {
+  "commit": "Co-Authored-By: <span class="dn-glow frag" data-at="2">deez nutz</span>",
+  "pr": "🤖  Generated with <span class="dn-glow frag" data-at="2">deez nutz</span>"
+}</div>
+    <img class="shot frag" data-at="2" src="../images/anchorman-not-even-mad.gif"
+      alt="Ron Burgundy says 'I'm not even mad. That's amazing.'"
+      style="flex:none;width:600px;border-radius:14px">
+  </div>
+  <p class="wipe frag" data-at="2">If I committed and pushed this, <strong>I didn't <span class="dn-glow soft frag" data-at="2">read closely</span> enough.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li data-at="0">AGENTS.md: never add the trailer</li>
+  <li data-at="0">The model is stochastic: same prompt, different result</li>
+  <li data-at="0">A rule in prose is a suggestion</li>
+  <li data-at="1">Harness added it anyway, six times</li>
+  <li data-at="2">So I made the text easy to spot</li>
+  <li data-at="2">If I see it, I wasn&#39;t reading commits</li>
+</ul></aside>
+</section>

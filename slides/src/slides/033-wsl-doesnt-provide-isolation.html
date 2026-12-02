@@ -1,0 +1,26 @@
+<section data-module="Its own account" class="red" data-title="WSL doesn't provide isolation">
+  <h1>WSL doesn't provide isolation</h1>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:stretch">
+    <div class="term red" style="flex:1" data-title="my distro">claude@sg4:~$ <span class="p">whoami</span>
+<span class="p">claude</span>          <span class="c"># a new linux user</span>
+claude@sg4:~$ <span class="p">cmd.exe /c whoami</span>
+<span class="no">sg4\clint</span>       <span class="c"># windows: still me</span>
+claude@sg4:~$ <span class="p">ls /mnt/c/Users/clint/.ssh</span>
+<span class="no">id_ed25519</span>      <span class="c"># my private key</span></div>
+    <div class="term green" style="flex:1" data-title="its own distro">$ <span class="p">whoami</span>
+<span class="p">claude</span>
+$ <span class="p">cmd.exe /c whoami</span>
+<span class="ok">sg4\claude</span>
+$ <span class="p">ls /mnt/c/Users/clint</span>
+<span class="ok">Permission denied</span></div>
+  </div>
+  <p style="margin-top:50px">A user inside <em>my</em> distro was still me. <strong>Its own distro was not.</strong>
+    <span class="tag verified">verified</span></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Made a claude user. Windows still saw me.</li>
+  <li>It could see my Windows profile</li>
+  <li>My AWS admin creds were in WSL</li>
+  <li>It opened ports in a security group. &quot;Yeah, man.&quot;</li>
+</ul></aside>
+</section>

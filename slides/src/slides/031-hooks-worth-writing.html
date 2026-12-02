@@ -1,0 +1,32 @@
+<section data-title="Hooks worth writing">
+  <h1>Hooks worth writing</h1>
+  <div class="row" style="margin-top:10px;gap:50px;align-items:stretch">
+    <div class="card green" style="flex:1">
+      <span class="tag verified" style="display:inline-block;align-self:flex-start">write these</span>
+      <ul style="margin-top:18px;font-size:34px;line-height:1.4">
+        <li>Block <code>git push</code> and <code style="white-space:nowrap">--no-verify</code></li>
+        <li>Keep it on its own branches: <code>claude/*</code></li>
+        <li>Alert you when it needs you</li>
+        <li>Add what it keeps missing, like the date</li>
+        <li>Log what it did</li>
+      </ul></div>
+    <div class="card red" style="flex:1">
+      <span class="tag open" style="display:inline-block;align-self:flex-start">skip these</span>
+      <ul style="margin-top:18px;font-size:34px;line-height:1.4">
+        <li>Style rules: <code>;</code>, <code>&gt;</code>, <code>cd x &amp;&amp;</code><br>
+          <span class="dim">~2,000 blocks in a week. <strong class="bad">None dangerous.</strong></span></li>
+        <li>Slow hooks. Under load they time out and <strong class="bad">fail open</strong></li>
+        <li>Hooks that guess intent. It's an arms race.</li>
+      </ul></div>
+  </div>
+  <p style="text-align:center;margin-top:34px">Guard the keys and the exits. <strong>Not the agent's typing style.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Worth it: guard the keys and the exits</li>
+  <li>Alerts: you can't watch it all day</li>
+  <li>Hand it the date. It keeps asking.</li>
+  <li>Skip: rules about how it types</li>
+  <li>I blocked ; and &gt;. 2,000 retries, none dangerous.</li>
+  <li>Hooks catch mistakes. The OS stops the rest.</li>
+</ul></aside>
+</section>

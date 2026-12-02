@@ -1,0 +1,23 @@
+<section class="green" data-title="Can the agent read my files?">
+  <div class="kicker">So I gave it its own account</div>
+  <h1>Can the agent read my files?</h1>
+  <div class="row" style="margin-top:0;align-items:center;gap:50px">
+    <div class="term green" style="flex:1" data-title="demo-read.ps1, as the agent">PS&gt; <span class="p">whoami</span>
+sg4\claude
+
+PS&gt; <span class="p">pwsh -File demos/demo-read.ps1</span>
+C:\Users\clint                          <span class="no">DENIED</span>
+C:\Users\clint\.ssh\id_ed25519          <span class="no">DENIED</span>
+C:\Users\clint\.mcp-gateway\config.yml  <span class="no">DENIED</span></div>
+    <img class="shot" src="../images/lotr-gandalf-you-shall-not-pass.gif"
+      alt="Gandalf on the bridge shouts 'You shall not pass!'"
+      style="flex:none;width:560px;border-radius:14px">
+  </div>
+  <p>No permission prompt. Every hook ran and approved. <strong>Windows denied access.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Run as its own account: OS denies</li>
+  <li>Ask it to hunt for files it shouldn&#39;t see</li>
+  <li>SSH keys, configs with keys</li>
+</ul></aside>
+</section>

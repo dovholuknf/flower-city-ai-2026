@@ -1,0 +1,17 @@
+<section data-module="Fewer, smaller keys" data-title="Give it smaller keys">
+  <h1>Give it smaller keys</h1>
+  <table class="t" style="margin-top:30px;font-size:34px;width:100%">
+    <tr><th style="text-align:left">Where</th><th style="text-align:left">What the agent gets</th></tr>
+    <tr><td><strong>GitHub</strong></td><td>a fine-grained token: read-only, only the repos it needs</td></tr>
+    <tr><td><strong>Bitbucket</strong></td><td>a per-repo access token. I haven't found anything better.</td></tr>
+    <tr><td><strong class="bad">Cloud accounts</strong></td><td>none. Never add AWS, Azure or GCP logins to its account.</td></tr>
+  </table>
+  <p style="text-align:center;margin-top:50px">Read is enough to help. <strong>Write stays with me.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>GitHub: fine-grained, read-only, only needed repos</li>
+  <li>Read-only is great for code review</li>
+  <li>Bitbucket: scoped tokens exist, but painful</li>
+  <li>No cloud logins in its account</li>
+</ul></aside>
+</section>

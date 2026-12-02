@@ -1,0 +1,25 @@
+<section class="red" data-title="Separate account. Same desktop.">
+  <h1>Separate account. Same desktop.</h1>
+  <div class="row" style="margin-top:0;align-items:center;gap:50px">
+    <div class="term red" style="flex:1;min-width:0;white-space:pre-wrap" data-title="as the agent">PS&gt; <span class="p">pwsh -File demo-clipboard.ps1</span>
+&gt; whoami
+sg4\claude
+&gt; my session id
+1
+&gt; the desktop's session id (explorer.exe)
+1
+&gt; read the clipboard
+<span class="no">READ: DEMO-hunter2-flowercity</span></div>
+    <img class="shot" src="../images/when-a-stranger-calls-inside-the-house.gif"
+      alt="A girl on the phone hears 'We traced the call. It's coming from inside the house.'"
+      style="flex:none;width:640px;border-radius:14px">
+  </div>
+  <p>Files and keys: <strong>protected.</strong> My clipboard: <strong class="bad">readable.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>A colleague: users can share a session</li>
+  <li>runas let the agent read my clipboard</li>
+  <li>Files safe. Clipboard was not.</li>
+  <li>Give it its own session: service or SSH</li>
+</ul></aside>
+</section>

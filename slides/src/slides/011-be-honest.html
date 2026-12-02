@@ -1,0 +1,44 @@
+<section class="full" data-title="Be honest">
+  <style>
+    .bh { display: flex; gap: 70px; height: 100%; align-items: center; }
+    .bh-meme { flex: none; width: 584px; display: flex; flex-direction: column; gap: 0; }
+    .bh-row { position: relative; height: 300px; background: url(../images/beckham-be-honest.png) no-repeat;
+      background-size: 100% 300%; border-radius: 6px; }
+    .bh-row.r1 { background-position: 0 0; }
+    .bh-row.r2 { background-position: 0 50%; }
+    .bh-row.r3 { background-position: 0 100%; }
+    .bh-cap { position: absolute; bottom: 12px; width: 50%; padding: 0 12px; text-align: center; font-size: 30px;
+      line-height: 1.15; font-weight: 900; color: #fff; text-shadow: 0 0 4px #000, 0 0 4px #000, 2px 2px 0 #000,
+      -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000; }
+    .bh-cap.v { left: 0; }
+    .bh-cap.d { right: 0; }
+    .bh-text h1 { margin-bottom: 40px; }
+    .bh-text ul { margin: 0; }
+    .bh-text li { margin-bottom: 26px; }
+  </style>
+  <div class="bh">
+    <div class="bh-meme">
+      <div class="bh-row r1"><div class="bh-cap v">My agent doesn't run as me</div><div class="bh-cap d">Be honest.</div></div>
+      <div class="bh-row r2 frag" data-at="1"><div class="bh-cap v">Fine. But I read every command first</div><div class="bh-cap d">Be honest.</div></div>
+      <div class="bh-row r3 frag" data-at="2"><div class="bh-cap v">And my GitHub token is on this laptop</div><div class="bh-cap d">Thank you.</div></div>
+    </div>
+    <div class="bh-text">
+      <h1>"My agents are safe."</h1>
+      <ul>
+        <li>your agents run as you</li>
+        <li class="frag" data-at="1">you have auto-approve or "always allow" on</li>
+        <li class="frag" data-at="2">you're logged in to the GitHub or AWS CLI</li>
+      </ul>
+      <p class="frag" data-at="3" style="margin-top:40px">Do you <strong>know</strong> what your agents did with
+        them today?</p>
+    </div>
+  </div>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li data-at="0">Hands up: your agent runs as you</li>
+  <li data-at="1">Hands up: auto-approve or always allow</li>
+  <li data-at="2">Hands up: logged in to a CLI</li>
+  <li data-at="3">Keep it up if you know what they did</li>
+  <li data-at="3">I stopped looking, and that worries me</li>
+</ul></aside>
+</section>
