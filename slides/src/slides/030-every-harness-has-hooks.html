@@ -1,0 +1,25 @@
+<section data-title="Every harness has hooks">
+  <h1>Every<span style="color:var(--accent,#4f8cff)">*</span> harness has hooks</h1>
+  <table class="t" style="margin-top:10px;font-size:26px;width:100%">
+    <tr><th style="text-align:left">What my hook does</th><th style="text-align:left">Claude Code</th>
+      <th style="text-align:left">Codex</th><th style="text-align:left">OpenCode</th><th style="text-align:left">pi</th></tr>
+    <tr><td><strong>Block a command</strong></td><td><code>PreToolUse</code></td><td><code>PreToolUse</code></td>
+      <td><code>execute.before</code></td><td><code>tool_call</code></td></tr>
+    <tr><td><strong>Ask me on my board</strong></td><td><code>PreToolUse</code></td><td><code>PermissionRequest</code></td>
+      <td>permission <code>evaluate</code></td><td><code>tool_call</code> + a dialog</td></tr>
+    <tr><td><strong>Mark it idle when it stops</strong></td><td><code>Stop</code></td><td><code>Stop</code></td>
+      <td><code>experimental.idle</code></td><td><code>agent_settled</code></td></tr>
+    <tr><td><strong>"Needs input" alert</strong></td><td><code>Notification</code></td>
+      <td style="color:var(--ink-dim)">none</td><td><code>permission.asked</code></td><td style="color:var(--ink-dim)">none</td></tr>
+    <tr><td><strong>Log every subagent</strong></td><td><code>SubagentStop</code></td><td><code>SubagentStop</code></td>
+      <td style="color:var(--ink-dim)">no hook</td><td style="color:var(--ink-dim)">no subagents</td></tr>
+  </table>
+  <p style="text-align:center;margin-top:24px">Same idea everywhere. <strong>The details differ.</strong></p>
+  <p style="text-align:center;margin-top:18px;font-size:24px;color:var(--ink-dim)">* Okay, every one I checked. I did not test every harness out there.</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Claude Code, Codex, OpenCode, pi all have hooks</li>
+  <li>Block, ask, or alert when idle</li>
+  <li>Good for more than security</li>
+</ul></aside>
+</section>

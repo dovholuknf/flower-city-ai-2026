@@ -23,10 +23,14 @@
     .eb-me.skip { border-left-style: dashed; border-left-color: var(--ink-faint); }
     .eb-me.skip .who { color: var(--ink-dim); }
     .eb-me.skip .what { color: var(--ink-dim); }
-  </style>
-  <div class="eb-top">
+    .eb-row { position: relative; }
+    .eb-focus { position: absolute; inset: -8px -14px; border: 5px solid var(--green); border-radius: 14px; pointer-events: none;
+      box-shadow: 0 0 26px color-mix(in srgb, var(--green) 60%, transparent); }
+    .eb-focus span { position: absolute; right: 18px; top: -24px; background: var(--green); color: #04110a; font-size: 24px;
+      font-weight: 900; letter-spacing: .12em; text-transform: uppercase; padding: 4px 16px; border-radius: 8px; }
+  </style>  <div class="eb-top">
     <h1>My journey <span style="color:var(--ink-dim);font-weight:600">(where are you?)</span></h1>
-    <p class="eb-punch frag" data-at="5">Bigger brain.<br>Bigger blast radius.</p>
+    <p class="eb-punch frag" data-at="5">Bigger brain.<br>Bigger scope and damage.</p>
   </div>
   <div class="eb">
     <div class="eb-row">
@@ -43,6 +47,7 @@
       <div class="eb-cap"><b>Terminal agent</b><span>Claude Code, Codex. Edits files and runs commands as you.</span></div>
       <div class="eb-brain" style="--y:473;--h:214"></div>
       <div class="eb-me"><div class="who">Feb to Mar '26</div><div class="what">Claude Code, Feb 11</div></div>
+      <div class="eb-focus frag" data-at="5"><span>Most of this talk</span></div>
     </div>
     <div class="eb-row frag" data-at="3">
       <div class="eb-cap"><b>Many agents at once</b><span>A worktree and a tab each.</span></div>
@@ -57,18 +62,15 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li data-at="0">I started in September 2024. I asked my wife if I could spend $40 a month of our money on Claude and GPT.</li>
-  <li data-at="0">She is an educator and has followed AI since GPT in 2023. I came to Flower City AI in 2023 and have not been back since.</li>
-  <li data-at="0">I copied and pasted code from the website.</li>
-  <li data-at="1">Then the Claude and OpenAI desktop apps came out. I tried them for about a week.</li>
-  <li data-at="1">They were no better than the website, and I did not need one more Electron process on my box. So I gave up on them.</li>
-  <li data-at="2">Then Claude Code started calling my name. I was astonished at how good and how fast it was.</li>
-  <li data-at="2">That was only February. For a year and a half I copied and pasted from the web and thought these agents would never catch up. What a mistake.</li>
-  <li data-at="2">Terminal agents: Codex and Claude.</li>
-  <li data-at="3">I was no longer waiting for the code to compile, like the XKCD comic. I was waiting for the agents to write it and compile it.</li>
-  <li data-at="3">So I had lots of time and lots of ideas, and I needed many agents running at once.</li>
-  <li data-at="4">Then I let those agents go ham in their own little world, with no supervision. Usually you have to supervise each one.</li>
-  <li data-at="5">The further down this stack you go, the bigger the chance that one mistake causes more harm.</li>
-  <li data-at="5">Copy and paste limits what can go wrong. A swarm of agents multiplies and cascades a simple mistake.</li>
+  <li data-at="0">Sep 2024: asked my wife for $40 a month</li>
+  <li data-at="0">Copied and pasted from the website</li>
+  <li data-at="1">Desktop apps: tried a week, no better</li>
+  <li data-at="2">Claude Code: astonished, so good, so fast</li>
+  <li data-at="2">Only February. I thought agents would never catch up.</li>
+  <li data-at="3">Waiting on agents now, not the compiler</li>
+  <li data-at="3">Lots of ideas, so many agents at once</li>
+  <li data-at="4">Then let them go ham, unsupervised</li>
+  <li data-at="5">Further down the stack, bigger the harm</li>
+  <li data-at="5">A swarm multiplies and cascades one mistake</li>
 </ul></aside>
 </section>

@@ -1,16 +1,16 @@
 <section data-title="A setting, not a sentence">
   <div class="kicker">Back to August 27</div>
   <h1>A setting, not a sentence</h1>
-  <div class="row" style="margin-top:20px;gap:50px;align-items:stretch">
+  <div class="row" style="margin-top:0;gap:50px;align-items:stretch">
     <div class="card red" style="flex:1">
       <span class="tag open" style="display:inline-block;align-self:flex-start">no</span>
       <img class="shot" src="../images/the-office-michael-declare-bankruptcy.gif"
         alt="Michael Scott walks into the office and shouts 'I DECLARE BANKRUPTCY!'"
-        style="display:block;height:420px;width:auto;max-width:100%;margin:20px auto 0;border-radius:14px">
+        style="display:block;height:340px;width:auto;max-width:100%;margin:20px auto 0;border-radius:14px">
       <h3 style="margin-top:20px;font-size:48px">"Please don't publish."</h3></div>
     <div class="card green" style="flex:1">
       <span class="tag verified" style="display:inline-block;align-self:flex-start">yes</span>
-      <div class="term green" style="margin-top:20px;font-size:34px;white-space:pre-wrap" data-title="settings.json">"permissions": {
+      <div class="term green" style="margin-top:20px;font-size:28px;white-space:pre-wrap" data-title="settings.json">"permissions": {
   "deny": [
     "Artifact",
     "Artifact(*)"
@@ -18,12 +18,13 @@
 }</div>
       <h3 style="margin-top:20px;font-size:48px">The tool is denied</h3></div>
   </div>
-  <p style="text-align:center;margin-top:30px">Not discouraged. <strong>Denied.</strong></p>
+  <p style="text-align:center;margin-top:10px">Not discouraged. <strong>Denied.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>Saying it in a prompt does not guarantee the agent won't do it.</li>
-    <li>The longer the context window goes, the more apt the agent is to ignore prior directives. A long running agent can slide out of that golden window.</li>
-    <li>With a permissions deny list, the harness specifically will not permit that tool.</li>
-    <li>In my case the deny list has Artifact and Artifact(*). That stops Claude Code uploading markdown files as an artifact to Anthropic's file share.</li>
-  </ul></aside>
+<ul>
+  <li>Remember that Artifact upload? One setting stops it.</li>
+  <li>Michael just says it. Nothing happens.</li>
+  <li>A prompt is no guarantee</li>
+  <li>Long context, it forgets earlier rules</li>
+  <li>A deny list: the tool simply cannot run</li>
+</ul></aside>
 </section>

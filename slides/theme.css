@@ -33,6 +33,13 @@ section:not(.module) > .kicker {
   margin-bottom: -10px;
 }
 
-/* pills in Russo One, and pill and card borders 1px wider than the engine's */
+/* pills in Russo One. Pill borders 1px wider than the engine's. Cards and terminals share one 5px border */
 .tag { font-family: 'Russo One', sans-serif; font-weight: 400; border-width: 2.5px; }
-.card { border-width: 2px; }
+
+/* every pill the same size wherever it sits, a fixed px size and never relative to the parent */
+.deck > section .tag { font-size: 20px; }
+
+/* bold words on slides in Russo One. Russo One has one weight, so 400 avoids a faux bold.
+   Speaker notes keep the body font */
+.deck > section :is(strong, b):not(aside.notes *) { font-family: 'Russo One', sans-serif; font-weight: 400; }
+.card, .term { border-width: 5px; }

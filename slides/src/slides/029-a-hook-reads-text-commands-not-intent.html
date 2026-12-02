@@ -25,9 +25,10 @@
     around it.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>A hook can read text and commands, but it can't read the intention of the text.</li>
-  <li>If I block G1push, the agent may put the push inside a shell script, and the hook can't see it happening deep inside the script.</li>
-  <li>If you were prompt injected, someone could hand the agent base64 and tell it to decode and execute it.</li>
-  <li>A hook is only so good and can only catch so much. These are things my own guards were missing.</li>
+  <li>A hook reads text, not intent</li>
+  <li>Push inside a script: the hook can&#39;t see</li>
+  <li>Prompt injection: decode base64 and run</li>
+  <li>It catches mistakes, not determined agents</li>
+  <li>Claude renamed Task to Agent. My hook went dead.</li>
 </ul></aside>
 </section>

@@ -10,9 +10,9 @@
   <p style="text-align:center;margin-top:50px">Each rule closed <strong>one way around the last rule.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Allowing just the git push command was not sufficient, so I wrote complicated regular expressions and kept updating the hooks because they constantly failed.</li>
-  <li>I denied compound expressions, because getting the regex right is harder when commands are joined with a semicolon.</li>
-  <li>I worried the agent would bypass the hooks unknowingly, by putting everything in one command so a push slid out the door.</li>
-  <li>I also blocked Python, afraid the agent would build its own program with a git library to get around a missing tool.</li>
+  <li>Blocking just push wasn&#39;t enough</li>
+  <li>Regex kept failing, so I kept patching</li>
+  <li>Blocked compound commands, -C, Python</li>
+  <li>Each was a way around my hook</li>
 </ul></aside>
 </section>

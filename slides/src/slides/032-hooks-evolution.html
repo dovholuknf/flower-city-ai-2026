@@ -1,0 +1,40 @@
+<section class="hooks-all" data-title="Hooks evolution">
+  <style>.hooks-all table.t th, .hooks-all table.t td { padding: 9px 20px; }</style>
+  <h1>Hooks evolution</h1>
+  <table class="t" style="margin-top:6px;font-size:26px;line-height:1.25">
+    <tr><th>Event</th><th>Hook</th><th>What it does</th><th>Worth it?</th></tr>
+    <tr><td><code>PreToolUse</code></td><td><code>pre-tool-use-hook.ps1</code></td>
+      <td>Blocks push, <code>git -C</code>, <code>--no-verify</code></td><td class="warn">not really*</td></tr>
+    <tr><td><code>PreToolUse</code></td><td><code>no-compound-cd.ps1</code></td>
+      <td>Blocks <code>cd x &amp;&amp; ...</code></td><td class="bad">no</td></tr>
+    <tr><td><code>Notification</code></td><td><code>SoundPlayer</code> one-liner</td>
+      <td>Plays a wav when it needs me</td><td class="warn">one or two agents</td></tr>
+    <tr><td><code>Notification</code></td><td><code>set-tab-title.ps1</code></td>
+      <td>Tab says "needs input"</td><td class="warn">a few agents</td></tr>
+    <tr><td><code>Stop</code></td><td><code>set-session-state.ps1</code></td>
+      <td>Marks it idle in my log</td><td class="good">yes, many agents</td></tr>
+    <tr><td><code>Stop</code></td><td><code>atrium-stop-hook.ps1</code></td>
+      <td>Hands it the message I queued</td><td class="good">yes, many agents</td></tr>
+    <tr><td><code>SubagentStop</code></td><td><code>log-subagent.ps1</code></td>
+      <td>Logs every subagent</td><td class="good">yes, many agents</td></tr>
+    <tr><td><code>UserPromptSubmit</code></td><td><code>filler-guard.ps1</code></td>
+      <td>Injects the time on every prompt</td><td class="good">yes</td></tr>
+    <tr><td><code>UserPromptSubmit</code></td><td><code>clint.exe rw</code></td>
+      <td>Saves my rewrite of its reply. Never reaches it.</td><td class="warn">only for me</td></tr>
+
+  </table>
+  <p class="dim" style="margin-top:14px;font-size:26px">* Once it runs as its own user with no push credential. More on that next.</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Every hook I wrote, kept or cut</li>
+  <li>Kept: ask on my board, idle, queue</li>
+  <li>Cut: sounds and titles, didn&#39;t scale</li>
+  <li>log-subagent: subagents fire no Stop hook</li>
+  <li>So I logged them to see them work</li>
+  <li>filler-guard: hands it the clock every prompt</li>
+  <li>Orchestrator spent 32 of 1000 calls on date</li>
+  <li>clint.exe rw: I rewrite its reply my way</li>
+  <li>Saved as a style training pair</li>
+  <li>Blocked. Never reaches it. Zero tokens.</li>
+</ul></aside>
+</section>

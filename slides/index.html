@@ -46,10 +46,10 @@
   <p class="frag" style="font-size: 104px; font-weight: 800; color: #fff; margin-top: 40px">Why??</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li data-at="0">I work for NetFoundry. We publish OpenZiti, an open source zero trust overlay network.</li>
-  <li data-at="0">The OpenZiti project has many other projects under it, and many are AI focused now.</li>
-  <li data-at="1">The question for the talk: does your AI agent have your keys, and if so, why?</li>
-  <li data-at="1">I use Claude primarily, so Claude, him or my AI buddy all mean the same agent.</li>
+  <li data-at="0">I work at NetFoundry. We publish OpenZiti.</li>
+  <li data-at="0">Many OpenZiti projects are AI-focused now</li>
+  <li data-at="1">Does your agent have your keys? Why?</li>
+  <li data-at="1">Claude, him, my AI buddy: same agent</li>
 </ul></aside>
 </section>
 
@@ -58,18 +58,11 @@
   <h1>My agent posted my security setup somewhere without asking me first.</h1>
   <p>This made me think about what else it might be doing.</p>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>I asked my agent to document my whole AI setup so I could download it.</li>
-    <li>Without telling me, Claude uploaded it as an artifact to Anthropic's public share.</li>
-    <li>I wanted a file to download, not a durable link I'd forget, and Anthropic will almost certainly train on it.</li>
-    <li>It was being helpful. I didn't find it helpful, and I told it so.</li>
-  </ul>
-  <b>Talk to this:</b>
-  <ul>
-    <li>I asked for an overview of my AI setup.</li>
-    <li>The agent decided to share it. Published, off my machine.</li>
-    <li>I asked for a markdown file I could download. It published an Artifact instead.</li>
-  </ul></aside>
+<ul>
+  <li>Asked Claude to document my setup to download</li>
+  <li>It published a public Artifact instead</li>
+  <li>Off my machine, and it never asked</li>
+</ul></aside>
 </section>
 
 <!-- src/slides/003-it-was-being-helpful.html -->
@@ -80,11 +73,8 @@
   <p class="after1s">It posted a claude.ai Artifact for me. I didn't find that <em style="color: var(--red); font-weight: 800; text-shadow: 0 0 12px color-mix(in srgb, var(--red) 90%, transparent), 0 0 32px color-mix(in srgb, var(--red) 70%, transparent)">helpful</em>.</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I asked Claude to document my whole AI setup so I could download it.</li>
-  <li>Without my knowing, it uploaded the document as an artifact to Anthropic's public share.</li>
-  <li>It did that because it was being helpful, but I didn't find it helpful.</li>
-  <li>I wanted a file to download, not a durable link I would forget about.</li>
-  <li>Anthropic will almost certainly train on it, and I didn't like that.</li>
+  <li>It was trying to be helpful</li>
+  <li>I wanted a file, not a link I&#39;d forget</li>
 </ul></aside>
 </section>
 
@@ -94,10 +84,8 @@
   <p class="who">me, to my agent, August 27</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Claude uploaded an artifact to Anthropic's public share without my knowing. It was trying to be helpful.</li>
-  <li>I wanted a file I could just download, not a durable link I would forget about.</li>
-  <li>Anthropic will almost certainly train on it later, and I did not like that.</li>
-  <li>I told my agent how happy I was. Being angry does not fix things, though it sometimes gets faster results.</li>
+  <li>My real message to it, August 27</li>
+  <li>Anger got a faster answer, not a fix</li>
 </ul></aside>
 </section>
 
@@ -107,9 +95,9 @@
   <p>Two years. What broke, and what I did about it.</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>This talk is how I moved forward in my own AI journey.</li>
-  <li>I'm going to try to convince you to separate your agent from you, and I'll cover the problems that brings.</li>
-  <li>It started two years ago, in September 2024.</li>
+  <li>How my own AI journey moved forward</li>
+  <li>Convince you: separate your agent from you</li>
+  <li>And the problems that brings. Since Sep 2024.</li>
 </ul></aside>
 </section>
 
@@ -139,10 +127,14 @@
     .eb-me.skip { border-left-style: dashed; border-left-color: var(--ink-faint); }
     .eb-me.skip .who { color: var(--ink-dim); }
     .eb-me.skip .what { color: var(--ink-dim); }
-  </style>
-  <div class="eb-top">
+    .eb-row { position: relative; }
+    .eb-focus { position: absolute; inset: -8px -14px; border: 5px solid var(--green); border-radius: 14px; pointer-events: none;
+      box-shadow: 0 0 26px color-mix(in srgb, var(--green) 60%, transparent); }
+    .eb-focus span { position: absolute; right: 18px; top: -24px; background: var(--green); color: #04110a; font-size: 24px;
+      font-weight: 900; letter-spacing: .12em; text-transform: uppercase; padding: 4px 16px; border-radius: 8px; }
+  </style>  <div class="eb-top">
     <h1>My journey <span style="color:var(--ink-dim);font-weight:600">(where are you?)</span></h1>
-    <p class="eb-punch frag" data-at="5">Bigger brain.<br>Bigger blast radius.</p>
+    <p class="eb-punch frag" data-at="5">Bigger brain.<br>Bigger scope and damage.</p>
   </div>
   <div class="eb">
     <div class="eb-row">
@@ -159,6 +151,7 @@
       <div class="eb-cap"><b>Terminal agent</b><span>Claude Code, Codex. Edits files and runs commands as you.</span></div>
       <div class="eb-brain" style="--y:473;--h:214"></div>
       <div class="eb-me"><div class="who">Feb to Mar '26</div><div class="what">Claude Code, Feb 11</div></div>
+      <div class="eb-focus frag" data-at="5"><span>Most of this talk</span></div>
     </div>
     <div class="eb-row frag" data-at="3">
       <div class="eb-cap"><b>Many agents at once</b><span>A worktree and a tab each.</span></div>
@@ -173,19 +166,16 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li data-at="0">I started in September 2024. I asked my wife if I could spend $40 a month of our money on Claude and GPT.</li>
-  <li data-at="0">She is an educator and has followed AI since GPT in 2023. I came to Flower City AI in 2023 and have not been back since.</li>
-  <li data-at="0">I copied and pasted code from the website.</li>
-  <li data-at="1">Then the Claude and OpenAI desktop apps came out. I tried them for about a week.</li>
-  <li data-at="1">They were no better than the website, and I did not need one more Electron process on my box. So I gave up on them.</li>
-  <li data-at="2">Then Claude Code started calling my name. I was astonished at how good and how fast it was.</li>
-  <li data-at="2">That was only February. For a year and a half I copied and pasted from the web and thought these agents would never catch up. What a mistake.</li>
-  <li data-at="2">Terminal agents: Codex and Claude.</li>
-  <li data-at="3">I was no longer waiting for the code to compile, like the XKCD comic. I was waiting for the agents to write it and compile it.</li>
-  <li data-at="3">So I had lots of time and lots of ideas, and I needed many agents running at once.</li>
-  <li data-at="4">Then I let those agents go ham in their own little world, with no supervision. Usually you have to supervise each one.</li>
-  <li data-at="5">The further down this stack you go, the bigger the chance that one mistake causes more harm.</li>
-  <li data-at="5">Copy and paste limits what can go wrong. A swarm of agents multiplies and cascades a simple mistake.</li>
+  <li data-at="0">Sep 2024: asked my wife for $40 a month</li>
+  <li data-at="0">Copied and pasted from the website</li>
+  <li data-at="1">Desktop apps: tried a week, no better</li>
+  <li data-at="2">Claude Code: astonished, so good, so fast</li>
+  <li data-at="2">Only February. I thought agents would never catch up.</li>
+  <li data-at="3">Waiting on agents now, not the compiler</li>
+  <li data-at="3">Lots of ideas, so many agents at once</li>
+  <li data-at="4">Then let them go ham, unsupervised</li>
+  <li data-at="5">Further down the stack, bigger the harm</li>
+  <li data-at="5">A swarm multiplies and cascades one mistake</li>
 </ul></aside>
 </section>
 
@@ -195,10 +185,10 @@
   <div class="dgm" data-dgm="nioshChart"></div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li data-at="0">Safety engineers have talked about this for a long time with the NIOSH hierarchy of controls. Top is most effective, bottom is least.</li>
-  <li data-at="1">At the bottom is PPE, like a worker wearing gloves. Next are administrative controls like training, time and signs that change how people work.</li>
-  <li data-at="3">Then engineering controls isolate people from the hazard, like a fume hood, railings or guards.</li>
-  <li data-at="4">Then substitution, replacing the hazard with something safer. At the top is elimination, removing the solvent or hazard entirely.</li>
+  <li data-at="0">NIOSH hierarchy: top works best, bottom least</li>
+  <li data-at="1">PPE like gloves, then training and signs</li>
+  <li data-at="3">Engineering: isolate people from the hazard</li>
+  <li data-at="4">Substitute the hazard, or eliminate it</li>
 </ul></aside>
 </section>
 
@@ -208,27 +198,16 @@
   <div class="dgm" data-dgm="controlLadder" data-plain data-flip></div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li data-at="0">Safety engineers use the NIOSH hierarchy of controls. The most effective controls are at the top and PPE like gloves is at the bottom.</li>
-  <li data-at="0">Above PPE come administrative controls (training, signs), then isolation (fume hood, guards), then substitution, then elimination.</li>
-  <li data-at="0">This maps well to agent trust. It's about the scope of what your agent has access to.</li>
-  <li data-at="1">You start with approvals, then rules and guards, then isolating the agent, then smaller keys, then no keys at all, only local tooling.</li>
-  <li data-at="6">Most of us stop at approvals or automated rules and guards.</li>
-</ul>
-<b>Talk to this:</b>
-<ul>
-  <li>NIOSH hierarchy of controls, drawn as a funnel.</li>
-  <li>This is the map for the rest of the talk.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>PPE: me clicking approve. Administrative: prose rules and hooks.</li>
-  <li>Engineering: its own account. Substitution: a smaller key. Elimination: it never gets the key.</li>
+  <li data-at="0">Same ladder, mapped to agent trust</li>
+  <li data-at="0">It is about the scope of its access</li>
+  <li data-at="1">Approvals, rules, isolation, smaller keys, no keys</li>
+  <li data-at="6">Most of us stop at approvals and rules</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/009-same-agent-different-blast-radius.html -->
-<section data-title="Same agent. Different blast radius.">
-  <h1>Same agent. Different blast radius.</h1>
+<!-- src/slides/009-same-agent-reduced-scope-and-damage.html -->
+<section data-title="Same agent. Reduced scope and damage.">
+  <h1>Same agent. Reduced scope and damage.</h1>
   <div class="row" style="margin-top:0;gap:60px;align-items:flex-start;justify-content:center">
     <div style="flex:1;text-align:center">
       <svg viewBox="0 0 600 600" style="width:600px;height:600px;color:var(--red)"><circle cx="300" cy="300" r="297" fill="currentColor" fill-opacity="0.11" stroke="currentColor" stroke-opacity=".7" stroke-width="2"/><circle cx="300" cy="300" r="264" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity=".7" stroke-width="2"/><circle cx="300" cy="300" r="231" fill="currentColor" fill-opacity="0.17" stroke="currentColor" stroke-opacity=".7" stroke-width="2"/><circle cx="300" cy="300" r="198" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity=".7" stroke-width="2"/><circle cx="300" cy="300" r="165" fill="currentColor" fill-opacity="0.23" stroke="currentColor" stroke-opacity=".7" stroke-width="2"/><circle cx="300" cy="300" r="132" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-opacity=".7" stroke-width="2"/><circle cx="300" cy="300" r="99" fill="currentColor" fill-opacity="0.29" stroke="currentColor" stroke-opacity=".7" stroke-width="2"/><text x="300" y="223" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff" fill-opacity="1">your code</text><text x="300" y="190" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff" fill-opacity="1">your files</text><text x="300" y="157" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff" fill-opacity="1">SSH keys</text><text x="300" y="124" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff" fill-opacity="1">GPG signing key</text><text x="300" y="91" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff" fill-opacity="1">AWS and cloud logins</text><text x="300" y="58" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff" fill-opacity="1">browser and passwords</text><text x="300" y="25" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff" fill-opacity="1">GitHub, JFrog, npm CLI logins</text><circle cx="300" cy="300" r="66" fill="rgba(57,255,136,.18)" stroke="#39ff88" stroke-width="3"/><text x="300" y="307" text-anchor="middle" font-size="20" font-weight="800" fill="#39ff88">the agent</text></svg>
@@ -238,11 +217,10 @@
       <h3 style="margin-top:10px;font-size:48px">Its own account</h3></div>
   </div>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>When the agent runs in your user account it has access to everything. That means GitHub tokens, the support desk, SSH keys and Git signing keys.</li>
-    <li>If you give it its own account, it has access to none of your files.</li>
-    <li>It only reaches its own files, plus the files and code you share with it.</li>
-  </ul></aside>
+<ul>
+  <li>As me: GitHub, SSH, signing keys, everything</li>
+  <li>Own account: only its files and what I share</li>
+</ul></aside>
 </section>
 
 <!-- src/slides/010-be-honest.html -->
@@ -271,23 +249,23 @@
       <div class="bh-row r3 frag" data-at="2"><div class="bh-cap v">And my GitHub token is on this laptop</div><div class="bh-cap d">Thank you.</div></div>
     </div>
     <div class="bh-text">
-      <h1>Hands up if...</h1>
+      <h1>"My agents are safe."</h1>
       <ul>
-        <li>your agent runs as you</li>
+        <li>your agents run as you</li>
         <li class="frag" data-at="1">you have auto-approve or "always allow" on</li>
         <li class="frag" data-at="2">you're logged in to the GitHub or AWS CLI</li>
       </ul>
-      <p class="frag" data-at="3" style="margin-top:40px"><strong>Keep it up</strong> if you know what your agent did
-        with it today.</p>
+      <p class="frag" data-at="3" style="margin-top:40px">Do you <strong>know</strong> what your agents did with
+        them today?</p>
     </div>
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li data-at="0">Hands up if your agent runs as you.</li>
-  <li data-at="1">Hands up if you have auto approve or always allow on.</li>
-  <li data-at="2">Hands up if you have logged in to a CLI in your terminal, like the GitHub CLI or the AWS CLI.</li>
-  <li data-at="3">Keep it up if you know exactly what your agent did with those tokens today.</li>
-  <li data-at="3">I no longer look at everything my agent does, so what it can access, what it can do and what it does do worries me.</li>
+  <li data-at="0">Hands up: your agent runs as you</li>
+  <li data-at="1">Hands up: auto-approve or always allow</li>
+  <li data-at="2">Hands up: logged in to a CLI</li>
+  <li data-at="3">Keep it up if you know what they did</li>
+  <li data-at="3">I stopped looking, and that worries me</li>
 </ul></aside>
 </section>
 
@@ -304,8 +282,8 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>This is where I started, before February 2026. I asked the agent for help, then copied and pasted its code.</li>
-  <li>The agent had no hands. I was the only control.</li>
+  <li>Before Feb 2026: ask, then copy and paste</li>
+  <li>No hands. I was the only control.</li>
 </ul></aside>
 </section>
 
@@ -319,10 +297,8 @@
   <p class="dim">Me, copying and pasting from the web UI</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>For the first year and a half, before February 2026, I asked the agent for help, then copied and pasted its code.</li>
-  <li>I believe the code an agent creates is yours and you are responsible for it. You need to know what it does and review it.</li>
-  <li>Copy and paste is easy to scrutinize because I can look at the code and think about it.</li>
-  <li>I work on open source, so I don't worry if a model trains on my code. With private code or IP, think before you paste anything into a remote agent.</li>
+  <li>The code it writes is my responsibility</li>
+  <li>Small pasted blocks are easy to review</li>
 </ul></aside>
 </section>
 
@@ -342,12 +318,10 @@
     </div>
   </div>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>I believe the code an agent creates is yours and you are responsible for it. You need to know what it does and review it.</li>
-    <li>Copy and paste is easy to review because I can scrutinize small blocks of code.</li>
-    <li>I work on open source, so I do not worry about a model training on it.</li>
-    <li>With private code, think before you paste anything into a remote agent if you do not want it trained on your code and IP.</li>
-  </ul></aside>
+<ul>
+  <li>Open source: training on it doesn&#39;t matter</li>
+  <li>Private code or IP: think before pasting</li>
+</ul></aside>
 </section>
 
 <!-- src/slides/014-the-agent-had-no-hands.html -->
@@ -362,10 +336,9 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I got sick of copying and pasting. The agent had no agency, no ability to make changes.</li>
-  <li>It could not make a fix, run commands or edit files, because it had no hands.</li>
-  <li>So I gave the agent some hands. Claude Code pioneered this.</li>
-  <li>Now the agent reads my files and runs commands as me, and I no longer copy and paste.</li>
+  <li>I got sick of copying and pasting</li>
+  <li>It couldn&#39;t run commands or edit files</li>
+  <li>The LLM had no agency to act for me</li>
 </ul></aside>
 </section>
 
@@ -382,8 +355,8 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I got sick of copying and pasting, so I moved to terminal agents, Claude Code and Codex.</li>
-  <li>Now the agent has hands. It edits files and runs commands as me.</li>
+  <li>Moved to terminal agents: Claude Code, Codex</li>
+  <li>Edits files and runs commands as me</li>
 </ul></aside>
 </section>
 
@@ -407,9 +380,8 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Now the agent can do the work. It can read my files and run commands as me.</li>
-  <li>I no longer have to copy and paste, and that is fantastic.</li>
-  <li>Claude Code astonished me with how good and how fast it was.</li>
+  <li>It reads my files, runs my commands</li>
+  <li>No more copy and paste. Fantastic.</li>
 </ul></aside>
 </section>
 
@@ -430,8 +402,8 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>The catch is that this agent is running as me.</li>
-  <li>It has my shell, my access tokens, my GitHub account and my GPG keys, and that is dangerous.</li>
+  <li>The catch: it is running as me</li>
+  <li>My shell, tokens, GitHub, GPG keys</li>
 </ul></aside>
 </section>
 
@@ -444,8 +416,8 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>The agent now has keys to everything, which is scary to me.</li>
-  <li>I don't want it doing something I don't want it to do.</li>
+  <li>Now it has keys to everything</li>
+  <li>Scary. I don&#39;t want surprises.</li>
 </ul></aside>
 </section>
 
@@ -462,13 +434,12 @@
     </ul>
   </div>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>I don't want the agent doing something I don't want, and not because I distrust it. Agents are eager and trying to please, not evil, at least not yet, though prompt injection is a thing.</li>
-    <li>Zorg breaks the glass and the little robots come to life and clean it up. Agents are like that.</li>
-    <li>They do something that solves the problem you stated. It is like the monkey's paw.</li>
-    <li>The agent may do something you don't intend because it doesn't fully grasp the context of what you ask.</li>
-    <li>Typing makes us less verbose. If you can speak to your agent, you tend to be more thorough.</li>
-  </ul></aside>
+<ul>
+  <li>Eager to please, not evil. Not yet.</li>
+  <li>Zorg breaks the glass, robots clean up</li>
+  <li>Solves what you said. Monkey&#39;s paw.</li>
+  <li>Prompt injection is still a real thing</li>
+</ul></aside>
 </section>
 
 <!-- src/slides/020-git-add-a-every-file.html -->
@@ -487,11 +458,10 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I wasn't paying attention one day. Claude changed how it gave me commands and told me to run git add -A.</li>
-  <li>I committed and pushed without noticing. Shame on me.</li>
-  <li>A coworker had the same thing happen. He staged everything and pushed sandbox credentials, but it was a private repo so the blast radius was small.</li>
-  <li>28.6 million secrets hit GitHub in 2025, and AI co-authored commits leak twice as often.</li>
-  <li>If you keep letting your agent push, eventually some secrets get past the detector.</li>
+  <li>Claude told me git add -A. I pushed.</li>
+  <li>Coworker pushed sandbox creds, private repo</li>
+  <li>28.6M secrets in 2025. AI commits 2x.</li>
+  <li>Let it push long enough, secrets slip</li>
 </ul></aside>
 </section>
 
@@ -511,10 +481,9 @@
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I allowed the agent to make a commit, added the files and pushed.</li>
-  <li>My toy project no longer had just me as the contributor. It also had attributions to Claude Code, and I really do not want that.</li>
-  <li>I had no way out but to make a brand new repo and copy all my commits into it. It was a mess.</li>
-  <li>It is probably only a matter of time before it hits you.</li>
+  <li>Let the agent commit, then I pushed</li>
+  <li>Claude joined my contributor list</li>
+  <li>Only way out: a brand new repo</li>
 </ul></aside>
 </section>
 
@@ -566,48 +535,49 @@
     </div>
   </div>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li data-at="1">I take pleasure in watching the Reddit posts. In one, Claude deleted a whole archive after the user explicitly said do not remove any data.</li>
-    <li data-at="2">In another, the post titled "one space, no ~/Library", Opus 5.5 deleted all the user's apps, data and passwords.</li>
-    <li data-at="2">It wanted to delete 5 test folders under ~/Library/Application Support. "Application Support" has a space in it.</li>
-    <li data-at="2">Its xargs command split the path at that space, so /Users/mac/Library/Application became one piece. dirname turned that into /Users/mac/Library, and the next step was rm -rf on it.</li>
-    <li data-at="3">A law professor lost a whole syllabus after saying "renumber all the pages". Claude then said I shouldn't have done this.</li>
-    <li data-at="4">These agents are not malicious. They do what you asked, sometimes misunderstand and make mistakes.</li>
-    <li data-at="4">It is only a matter of time. Some of you have probably been busted by this already.</li>
-  </ul></aside>
-</section>
-
-<!-- src/slides/023-first-fix-rules.html -->
-<section data-module="Rules and hooks" data-title="First fix: rules">
-  <h1>First fix: rules</h1>
-  <div class="row" style="margin-top:30px;gap:50px;align-items:stretch">
-    <div class="card" style="flex:1">
-      <h3 style="font-size:48px">Where it ran</h3>
-      <ul style="font-size:36px;margin-top:20px">
-        <li>My WSL distro</li>
-        <li>My Linux user</li>
-        <li>My keys</li>
-      </ul></div>
-    <div class="card red" style="flex:1">
-      <h3 style="font-size:48px">What kept it safe</h3>
-      <ul style="font-size:36px;margin-top:20px">
-        <li>Rules in <code>settings.json</code></li>
-        <li>Me, clicking approve</li>
-      </ul></div>
-  </div>
-  <p style="text-align:center;margin-top:50px">Step one: <strong>tell it what it can't do.</strong></p>
-  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>My first attempt to keep things clean and separated: I run Windows, so I used WSL and ran the agent as a Linux user.</li>
-  <li>The idea was to isolate the agent's ability to discover things it shouldn't.</li>
-  <li>At this stage I used settings.json, where Claude keeps the permissions for what the agent can do.</li>
-  <li>For example, you can run git commit but not some other git commands, and everything else gets asked.</li>
+  <li data-at="1">&quot;Do not remove any data.&quot; Archive wiped.</li>
+  <li data-at="2">Opus wiped apps, data and passwords</li>
+  <li data-at="2">Meant to clear test folders in Application Support</li>
+  <li data-at="2">The space split the path. rm -rf hit ~/Library.</li>
+  <li data-at="3">Law professor: &quot;renumber pages.&quot; Syllabus gone.</li>
+  <li data-at="4">Not malicious. They misunderstand and slip.</li>
+  <li data-at="4">Only a matter of time. Maybe already.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/024-my-settings-json-said-no.html -->
-<section data-title="My settings.json said no">
-  <h1>My settings.json said no</h1>
+<!-- src/slides/023-first-fix-just-run-it-in-wsl.html -->
+<section data-module="Rules and hooks" data-title="First fix: just run it in WSL">
+  <h1>First fix: just run it in WSL</h1>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:stretch">
+    <div class="card" style="flex:1">
+      <h3 style="font-size:48px">What I expected</h3>
+      <ul style="font-size:36px;margin-top:20px">
+        <li>A Linux distro, away from Windows</li>
+        <li>A Linux user, away from me</li>
+        <li>That should be enough</li>
+      </ul></div>
+    <div class="card red frag" data-at="1" style="flex:1">
+      <h3 style="font-size:48px">What it could reach</h3>
+      <ul style="font-size:36px;margin-top:20px">
+        <li>My Windows files</li>
+        <li>Cloud and CLI logins</li>
+        <li>Old keys and cruft I forgot</li>
+      </ul></div>
+  </div>
+  <p class="frag" data-at="2" style="text-align:center;margin-top:50px;font-size:1.15em">It was <strong>not</strong> enough.</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li data-at="0">First fix: run it in WSL</li>
+  <li data-at="0">I assumed that was isolation enough</li>
+  <li data-at="1">Then saw the cruft it could use</li>
+  <li data-at="2">That worried me</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/024-second-fix-tell-it-what-it-cant-do.html -->
+<section data-module="Rules and hooks" data-title="Second fix: tell it what it can't do">
+  <h1>Second fix: tell it what it can't do</h1>
   <div class="row" style="margin-top:20px;gap:50px;align-items:stretch">
     <div class="term" style="flex:1.2;font-size:28px;white-space:pre" data-title="claude/settings.json"><span class="p">"permissions"</span>: {
   <span class="p">"allow"</span>: [ <span class="dim">84 rules</span> ],
@@ -630,10 +600,11 @@
   <p style="text-align:center;margin-top:40px">Every new command meant a prompt, or a new rule.</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>settings.json is where Claude keeps the permissions for the commands the agent may run.</li>
-  <li>You can allow G1commit or deny it, allow G1push but not G1fetch, and you get asked about everything else.</li>
-  <li>A deny list is enforced by the harness, which will not permit that tool at all.</li>
-  <li>In my case I deny artifact, which stops Claude Code uploading markdown files to Anthropic's file share.</li>
+  <li>settings.json: what the agent may run</li>
+  <li>Allow the safe, deny the dangerous, ask rest</li>
+  <li>A deny is enforced by the harness</li>
+  <li>Codex: rules files. OpenCode: opencode.json. pi: none.</li>
+  <li>I deny Artifact. No more uploads.</li>
 </ul></aside>
 </section>
 
@@ -641,16 +612,16 @@
 <section data-title="A setting, not a sentence">
   <div class="kicker">Back to August 27</div>
   <h1>A setting, not a sentence</h1>
-  <div class="row" style="margin-top:20px;gap:50px;align-items:stretch">
+  <div class="row" style="margin-top:0;gap:50px;align-items:stretch">
     <div class="card red" style="flex:1">
       <span class="tag open" style="display:inline-block;align-self:flex-start">no</span>
       <img class="shot" data-src="../images/the-office-michael-declare-bankruptcy.gif"
         alt="Michael Scott walks into the office and shouts 'I DECLARE BANKRUPTCY!'"
-        style="display:block;height:420px;width:auto;max-width:100%;margin:20px auto 0;border-radius:14px">
+        style="display:block;height:340px;width:auto;max-width:100%;margin:20px auto 0;border-radius:14px">
       <h3 style="margin-top:20px;font-size:48px">"Please don't publish."</h3></div>
     <div class="card green" style="flex:1">
       <span class="tag verified" style="display:inline-block;align-self:flex-start">yes</span>
-      <div class="term green" style="margin-top:20px;font-size:34px;white-space:pre-wrap" data-title="settings.json">"permissions": {
+      <div class="term green" style="margin-top:20px;font-size:28px;white-space:pre-wrap" data-title="settings.json">"permissions": {
   "deny": [
     "Artifact",
     "Artifact(*)"
@@ -658,14 +629,15 @@
 }</div>
       <h3 style="margin-top:20px;font-size:48px">The tool is denied</h3></div>
   </div>
-  <p style="text-align:center;margin-top:30px">Not discouraged. <strong>Denied.</strong></p>
+  <p style="text-align:center;margin-top:10px">Not discouraged. <strong>Denied.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>Saying it in a prompt does not guarantee the agent won't do it.</li>
-    <li>The longer the context window goes, the more apt the agent is to ignore prior directives. A long running agent can slide out of that golden window.</li>
-    <li>With a permissions deny list, the harness specifically will not permit that tool.</li>
-    <li>In my case the deny list has Artifact and Artifact(*). That stops Claude Code uploading markdown files as an artifact to Anthropic's file share.</li>
-  </ul></aside>
+<ul>
+  <li>Remember that Artifact upload? One setting stops it.</li>
+  <li>Michael just says it. Nothing happens.</li>
+  <li>A prompt is no guarantee</li>
+  <li>Long context, it forgets earlier rules</li>
+  <li>A deny list: the tool simply cannot run</li>
+</ul></aside>
 </section>
 
 <!-- src/slides/026-claude-md-vs-the-harness.html -->
@@ -700,11 +672,10 @@
   <p class="wipe frag" data-at="2">If I committed and pushed this, <strong>I didn't <span class="dn-glow soft frag" data-at="2">read closely</span> enough.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li data-at="0">My CLAUDE.md says never add the Co-Authored-By trailer, and the harness says maybe he won't mind this time.</li>
-  <li data-at="1">This is how I got burned. I had the agent look back and it found the trailer stuck through six times.</li>
-  <li data-at="2">So I changed the attribution text to something I can find easily.</li>
-  <li data-at="2">If I see it in a commit, I'm not watching my commits closely enough. I can't let these things push.</li>
-  <li data-at="2">Nowadays I know you can set an empty string and not get the trailer, but that wasn't there when I made this rule.</li>
+  <li data-at="0">CLAUDE.md: never add the trailer</li>
+  <li data-at="1">Harness added it anyway, six times</li>
+  <li data-at="2">So I made the text easy to spot</li>
+  <li data-at="2">If I see it, I wasn&#39;t reading commits</li>
 </ul></aside>
 </section>
 
@@ -716,10 +687,9 @@
   <p>The hook says no <strong>and says what to do instead.</strong> The agent follows the message.</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>You quickly learn the allow list becomes difficult to maintain.</li>
-  <li>So you reach for something more maintainable, shareable and more capable, and you find hooks.</li>
-  <li>A hook is something the agent simply cannot deny. It is a piece of software that runs on a lifecycle event and provides a response.</li>
-  <li>A hook can deny things like push access.</li>
+  <li>Allow lists get hard to maintain</li>
+  <li>Hooks: code that runs on agent events</li>
+  <li>The agent can&#39;t override a hook</li>
 </ul></aside>
 </section>
 
@@ -736,10 +706,10 @@
   <p style="text-align:center;margin-top:50px">Each rule closed <strong>one way around the last rule.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Allowing just the git push command was not sufficient, so I wrote complicated regular expressions and kept updating the hooks because they constantly failed.</li>
-  <li>I denied compound expressions, because getting the regex right is harder when commands are joined with a semicolon.</li>
-  <li>I worried the agent would bypass the hooks unknowingly, by putting everything in one command so a push slid out the door.</li>
-  <li>I also blocked Python, afraid the agent would build its own program with a git library to get around a missing tool.</li>
+  <li>Blocking just push wasn&#39;t enough</li>
+  <li>Regex kept failing, so I kept patching</li>
+  <li>Blocked compound commands, -C, Python</li>
+  <li>Each was a way around my hook</li>
 </ul></aside>
 </section>
 
@@ -771,95 +741,140 @@
     around it.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>A hook can read text and commands, but it can't read the intention of the text.</li>
-  <li>If I block G1push, the agent may put the push inside a shell script, and the hook can't see it happening deep inside the script.</li>
-  <li>If you were prompt injected, someone could hand the agent base64 and tell it to decode and execute it.</li>
-  <li>A hook is only so good and can only catch so much. These are things my own guards were missing.</li>
+  <li>A hook reads text, not intent</li>
+  <li>Push inside a script: the hook can&#39;t see</li>
+  <li>Prompt injection: decode base64 and run</li>
+  <li>It catches mistakes, not determined agents</li>
+  <li>Claude renamed Task to Agent. My hook went dead.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/030-my-guards-missed.html -->
-<section data-title="My guards missed">
-  <h1>My guards missed</h1>
-  <div class="row" style="margin-top:10px;gap:40px;align-items:stretch">
-    <div class="card red" style="flex:1">
-      <h3 style="margin-top:18px;font-size:44px">The git guard watched Bash</h3>
-      <div class="term red" style="margin-top:20px;font-size:25px" data-title="what the hook saw"><span class="dim">watched</span> <span class="p">"Bash"</span>
-<span class="dim">got    </span> <span class="ok">"PowerShell"</span>
-<span class="no">git commit walked through</span></div></div>
-    <div class="card red" style="flex:1">
-      <h3 style="margin-top:18px;font-size:44px">Claude Code renamed a tool</h3>
-      <div class="term red" style="margin-top:20px;font-size:25px" data-title="what the hook saw"><span class="dim">watched</span> <span class="p">"Task"</span>
-<span class="dim">got    </span> <span class="ok">"Agent"</span>
-<span class="no">subagent gate went dead</span></div></div>
-    <div class="card red" style="flex:1">
-      <h3 style="margin-top:18px;font-size:44px">Notebooks use another field</h3>
-      <div class="term red" style="margin-top:20px;font-size:25px" data-title="what the hook saw"><span class="dim">watched</span> <span class="p">file_path</span>
-<span class="dim">got    </span> <span class="ok">notebook_path</span>
-<span class="no">notebook edits skipped it</span></div></div>
-  </div>
-  <p style="text-align:center;margin-top:34px">A hook guards the words it knows. <strong>Not the ones it doesn't.</strong></p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li>My git guard watched the Bash tool, but the agent used PowerShell, so git commit walked through.</li>
-  <li>Claude Code renamed a tool from Task to Agent, so my subagent gate went dead.</li>
-  <li>Notebook edits use a different field, notebook_path instead of file_path, so my guard skipped them.</li>
-  <li>A hook guards the words it knows, not the ones it doesn't.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/031-every-harness-has-hooks.html -->
+<!-- src/slides/030-every-harness-has-hooks.html -->
 <section data-title="Every harness has hooks">
-  <h1>Every harness has hooks</h1>
-  <table class="t" style="margin-top:10px;font-size:30px;width:100%">
+  <h1>Every<span style="color:var(--accent,#4f8cff)">*</span> harness has hooks</h1>
+  <table class="t" style="margin-top:10px;font-size:26px;width:100%">
     <tr><th style="text-align:left">What my hook does</th><th style="text-align:left">Claude Code</th>
-      <th style="text-align:left">Codex</th><th style="text-align:left">OpenCode<br><span style="font-weight:400;opacity:.7;font-size:24px">from its docs, not tested</span></th></tr>
+      <th style="text-align:left">Codex</th><th style="text-align:left">OpenCode</th><th style="text-align:left">pi</th></tr>
     <tr><td><strong>Block a command</strong></td><td><code>PreToolUse</code></td><td><code>PreToolUse</code></td>
-      <td>permission <code>evaluate</code>, set to deny</td></tr>
+      <td><code>execute.before</code></td><td><code>tool_call</code></td></tr>
     <tr><td><strong>Ask me on my board</strong></td><td><code>PreToolUse</code></td><td><code>PermissionRequest</code></td>
-      <td>permission <code>evaluate</code>, set to ask</td></tr>
+      <td>permission <code>evaluate</code></td><td><code>tool_call</code> + a dialog</td></tr>
     <tr><td><strong>Mark it idle when it stops</strong></td><td><code>Stop</code></td><td><code>Stop</code></td>
-      <td style="color:var(--ink-dim)">not in the docs</td></tr>
+      <td><code>experimental.idle</code></td><td><code>agent_settled</code></td></tr>
     <tr><td><strong>"Needs input" alert</strong></td><td><code>Notification</code></td>
-      <td style="color:var(--ink-dim)">none</td><td style="color:var(--ink-dim)">not in the docs</td></tr>
+      <td style="color:var(--ink-dim)">none</td><td><code>permission.asked</code></td><td style="color:var(--ink-dim)">none</td></tr>
     <tr><td><strong>Log every subagent</strong></td><td><code>SubagentStop</code></td><td><code>SubagentStop</code></td>
-      <td style="color:var(--ink-dim)">not in the docs</td></tr>
+      <td style="color:var(--ink-dim)">no hook</td><td style="color:var(--ink-dim)">no subagents</td></tr>
   </table>
-  <p style="text-align:center;margin-top:24px">Same file shape, same fields. <strong>One script gates both.</strong></p>
+  <p style="text-align:center;margin-top:24px">Same idea everywhere. <strong>The details differ.</strong></p>
+  <p style="text-align:center;margin-top:18px;font-size:24px;color:var(--ink-dim)">* Okay, every one I checked. I did not test every harness out there.</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Every harness has hooks: Claude Code, Codex and OpenCode. Codex came after Claude Code and has many of the same hooks.</li>
-  <li>Which hooks you get depends on the harness.</li>
-  <li>You can block a command with a PowerShell script, a shell script or an executable, run on pre-tool use, on a permission request, or when the agent is idle.</li>
-  <li>I used idle for a beep or a notification. Claude Code also has notification and subagent stop.</li>
-  <li>Hooks are good for more than security.</li>
+  <li>Claude Code, Codex, OpenCode, pi all have hooks</li>
+  <li>Block, ask, or alert when idle</li>
+  <li>Good for more than security</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/032-wsl-was-not-a-wall.html -->
-<section data-module="A separate account" class="demo captured red" data-title="WSL was not a wall">
-  <h1>WSL was not a wall</h1>
-  <div class="row" style="margin-top:30px;gap:50px;align-items:stretch">
-    <div class="term red" style="flex:1" data-title="my distro">$ <span class="p">cmd.exe /c whoami</span>
-<span class="no">sg4\clint</span>       <span class="c"># interop: me</span></div>
-    <div class="term green" style="flex:1" data-title="its own distro">$ <span class="p">cmd.exe /c whoami</span>
-<span class="ok">sg4\claude</span>
-$ <span class="p">ls /mnt/c/Users/clint</span>
-<span class="ok">Permission denied</span></div>
+<!-- src/slides/031-my-hooks-blocked-too-much.html -->
+<section data-title="My hooks blocked too much">
+  <h1>My hooks blocked too much</h1>
+  <div class="row" style="margin-top:10px;gap:50px;align-items:stretch">
+    <div class="card red" style="flex:1">
+      <span class="tag open" style="display:inline-block;align-self:flex-start">one week</span>
+      <p style="font-size:96px;font-weight:800;line-height:1.1;margin-top:18px">~2,000 blocks</p>
+      <p style="font-size:40px;margin-top:10px"><code>;</code> blocked 814 times. <code>&gt;</code> blocked 340.</p>
+      <p style="font-size:40px;margin-top:10px">I sampled 55. <strong class="bad">None were dangerous.</strong></p>
+      <p style="font-size:40px;margin-top:10px">Both rules: deleted.</p></div>
+    <div class="card green" style="flex:1">
+      <span class="tag verified" style="display:inline-block;align-self:flex-start">what survived</span>
+      <h3 style="margin-top:18px;font-size:44px">Kept: the security rules</h3>
+      <p style="font-size:34px">no push, <code>claude/*</code> branches only, no hook bypass</p>
+      <h3 style="margin-top:26px;font-size:44px">Cut: sounds, tab titles, slow hooks</h3>
+      <p style="font-size:34px">Under load, hooks timed out. My guard <strong class="bad">failed open.</strong></p></div>
   </div>
-  <p style="margin-top:50px">A user inside <em>my</em> distro was still me. <strong>Its own distro was not.</strong>
-    <span class="tag verified">verified</span></p>
+  <p style="text-align:center;margin-top:34px">A rule earns its place only if the retries <strong>cost less than the mess it
+    prevents.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I thought WSL isolated me, but I was still running as the clint user, just isolated inside WSL.</li>
-  <li>Inside WSL I was shocked to see the user had access to my Windows user profile.</li>
-  <li>My Amazon cloud credentials were in my WSL, and I am an administrator on that AWS account.</li>
-  <li>I asked the agent to expose a server on a test machine and it changed Route 53, the DNS management console.</li>
-  <li>&quot;How did you change Route 53?&quot; &quot;I just used the aws cli.&quot; &quot;You have access to the aws cli?&quot; &quot;Yeah, man.&quot;</li>
+  <li>I went ham on blocking</li>
+  <li>Redirects, compound commands, Python</li>
+  <li>About 2,000 blocks a week, none dangerous</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/033-can-the-agent-read-my-files.html -->
+<!-- src/slides/032-hooks-evolution.html -->
+<section class="hooks-all" data-title="Hooks evolution">
+  <style>.hooks-all table.t th, .hooks-all table.t td { padding: 9px 20px; }</style>
+  <h1>Hooks evolution</h1>
+  <table class="t" style="margin-top:6px;font-size:26px;line-height:1.25">
+    <tr><th>Event</th><th>Hook</th><th>What it does</th><th>Worth it?</th></tr>
+    <tr><td><code>PreToolUse</code></td><td><code>pre-tool-use-hook.ps1</code></td>
+      <td>Blocks push, <code>git -C</code>, <code>--no-verify</code></td><td class="warn">not really*</td></tr>
+    <tr><td><code>PreToolUse</code></td><td><code>no-compound-cd.ps1</code></td>
+      <td>Blocks <code>cd x &amp;&amp; ...</code></td><td class="bad">no</td></tr>
+    <tr><td><code>Notification</code></td><td><code>SoundPlayer</code> one-liner</td>
+      <td>Plays a wav when it needs me</td><td class="warn">one or two agents</td></tr>
+    <tr><td><code>Notification</code></td><td><code>set-tab-title.ps1</code></td>
+      <td>Tab says "needs input"</td><td class="warn">a few agents</td></tr>
+    <tr><td><code>Stop</code></td><td><code>set-session-state.ps1</code></td>
+      <td>Marks it idle in my log</td><td class="good">yes, many agents</td></tr>
+    <tr><td><code>Stop</code></td><td><code>atrium-stop-hook.ps1</code></td>
+      <td>Hands it the message I queued</td><td class="good">yes, many agents</td></tr>
+    <tr><td><code>SubagentStop</code></td><td><code>log-subagent.ps1</code></td>
+      <td>Logs every subagent</td><td class="good">yes, many agents</td></tr>
+    <tr><td><code>UserPromptSubmit</code></td><td><code>filler-guard.ps1</code></td>
+      <td>Injects the time on every prompt</td><td class="good">yes</td></tr>
+    <tr><td><code>UserPromptSubmit</code></td><td><code>clint.exe rw</code></td>
+      <td>Saves my rewrite of its reply. Never reaches it.</td><td class="warn">only for me</td></tr>
+
+  </table>
+  <p class="dim" style="margin-top:14px;font-size:26px">* Once it runs as its own user with no push credential. More on that next.</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Every hook I wrote, kept or cut</li>
+  <li>Kept: ask on my board, idle, queue</li>
+  <li>Cut: sounds and titles, didn&#39;t scale</li>
+  <li>log-subagent: subagents fire no Stop hook</li>
+  <li>So I logged them to see them work</li>
+  <li>filler-guard: hands it the clock every prompt</li>
+  <li>Orchestrator spent 32 of 1000 calls on date</li>
+  <li>clint.exe rw: I rewrite its reply my way</li>
+  <li>Saved as a style training pair</li>
+  <li>Blocked. Never reaches it. Zero tokens.</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/033-hooks-worth-writing.html -->
+<section data-title="Hooks worth writing">
+  <h1>Hooks worth writing</h1>
+  <div class="row" style="margin-top:10px;gap:50px;align-items:stretch">
+    <div class="card green" style="flex:1">
+      <span class="tag verified" style="display:inline-block;align-self:flex-start">write these</span>
+      <ul style="margin-top:18px;font-size:38px;line-height:1.4">
+        <li>Block <code>git push</code> and <code style="white-space:nowrap">--no-verify</code></li>
+        <li>Git hooks: <code>claude/*</code> branches only, my signature</li>
+        <li>Ask me somewhere I will see it</li>
+        <li>Log what it did: sessions, subagents</li>
+      </ul></div>
+    <div class="card red" style="flex:1">
+      <span class="tag open" style="display:inline-block;align-self:flex-start">skip these</span>
+      <ul style="margin-top:18px;font-size:38px;line-height:1.4">
+        <li>Style rules: <code>;</code>, <code>&gt;</code>, <code>cd x &amp;&amp;</code></li>
+        <li>Sounds and tab titles, once you run many agents</li>
+        <li>Anything slow. Under load it times out and <strong class="bad">fails open</strong></li>
+      </ul></div>
+  </div>
+  <p style="text-align:center;margin-top:34px">Guard the keys and the exits. <strong>Not the agent's typing style.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Worth it: guard the keys and the exits</li>
+  <li>No push, no bypass, own branches, a log</li>
+  <li>Skip: rules about how it types commands</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/034-can-the-agent-read-my-files.html -->
 <section class="green" data-title="Can the agent read my files?">
   <div class="kicker">So I gave it its own account</div>
   <h1>Can the agent read my files?</h1>
@@ -877,42 +892,42 @@ C:\Users\clint\.mcp-gateway\config.yml  <span class="no">DENIED</span></div>
   </div>
   <p>No permission prompt. Every hook ran and approved. <strong>Windows denied access.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>When you make your agent user, ask it to go find files it shouldn't have access to.</li>
-    <li>You don't want it to see your SSH keys or the config files that contain keys.</li>
-    <li>You don't want it to discover those things and use them, being helpful but without your permission.</li>
-  </ul></aside>
-</section>
-
-<!-- src/slides/034-separate-account-same-desktop.html -->
-<section class="red" data-title="Separate account. Same desktop.">
-  <h1>Separate account. Same desktop.</h1>
-  <div class="row" style="margin-top:0;align-items:center;gap:50px">
-    <div class="term red" style="flex:1;min-width:0;white-space:pre-wrap" data-title="as the agent">PS&gt; <span class="p">pwsh -File demo-clipboard.ps1</span>
-&gt; whoami
-sg4\claude
-&gt; my session id
-1
-&gt; the desktop's session id (explorer.exe)
-1
-&gt; read the clipboard
-<span class="no">READ: DEMO-hunter2-flowercity</span></div>
-    <img class="shot" data-src="../images/when-a-stranger-calls-inside-the-house.gif"
-      alt="A girl on the phone hears 'We traced the call. It's coming from inside the house.'"
-      style="flex:none;width:640px;border-radius:14px">
-  </div>
-  <p>Files and keys: protected. <strong>My clipboard: read.</strong> <span class="tag verified">verified</span></p>
-  <p class="dim" style="margin-top:6px">A clipboard belongs to a session, not a user.</p>
-  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>A colleague pointed out that an operating system has sessions, and a session can be shared with any user running in it.</li>
-  <li>I used runas to start Windows Terminal as the Claude user, but that let the Claude user see my actual clipboard.</li>
-  <li>The windowing system shares the clipboard, on Windows and on X for Linux.</li>
-  <li>I'm not mainly worried the agents are nefarious, though prompt injection is a legit concern. I just wanted to close another gap in my design.</li>
+  <li>Run as its own account: OS denies</li>
+  <li>Ask it to hunt for files it shouldn&#39;t see</li>
+  <li>SSH keys, configs with keys</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/035-how-to-give-it-its-own-account.html -->
+<!-- src/slides/035-wsl-doesnt-provide-isolation.html -->
+<section class="red" data-title="WSL doesn't provide isolation">
+  <h1>WSL doesn't provide isolation</h1>
+  <div class="row" style="margin-top:30px;gap:50px;align-items:stretch">
+    <div class="term red" style="flex:1" data-title="my distro">claude@sg4:~$ <span class="p">whoami</span>
+<span class="p">claude</span>          <span class="c"># a new linux user</span>
+claude@sg4:~$ <span class="p">cmd.exe /c whoami</span>
+<span class="no">sg4\clint</span>       <span class="c"># windows: still me</span>
+claude@sg4:~$ <span class="p">ls /mnt/c/Users/clint/.ssh</span>
+<span class="no">id_ed25519</span>      <span class="c"># my private key</span></div>
+    <div class="term green" style="flex:1" data-title="its own distro">$ <span class="p">whoami</span>
+<span class="p">claude</span>
+$ <span class="p">cmd.exe /c whoami</span>
+<span class="ok">sg4\claude</span>
+$ <span class="p">ls /mnt/c/Users/clint</span>
+<span class="ok">Permission denied</span></div>
+  </div>
+  <p style="margin-top:50px">A user inside <em>my</em> distro was still me. <strong>Its own distro was not.</strong>
+    <span class="tag verified">verified</span></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Made a claude user. Windows still saw me.</li>
+  <li>It could see my Windows profile</li>
+  <li>My AWS admin creds were in WSL</li>
+  <li>It changed Route 53. &quot;Yeah, man.&quot;</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/036-how-to-give-it-its-own-account.html -->
 <section class="howto" data-title="How to give it its own account">
   <h1>How to give it its own account</h1>
   <style> .howto td code.lead { margin-left: -13px; }
@@ -933,15 +948,41 @@ sg4\claude
   <p class="dim" style="margin-top:30px">Steps 1 to 4 lock your files. Only step 5 gets it off your clipboard.</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>You give it its own account by making it a standard user and running the agent as that user.</li>
-  <li>I used runas and then ran as agent. On Linux or Mac you might use sudo -u agent -i.</li>
-  <li>Test it. Ask what it can reach and what it shouldn't be able to reach.</li>
-  <li>Then give it its own OS session. Run the application as a service, or do something like SSH into that account.</li>
-  <li>You can't just launch a new user from your current terminal, because it shares your operating system session.</li>
+  <li>Make a standard user, no admin</li>
+  <li>runas on Windows, sudo -u elsewhere</li>
+  <li>Ask what it can reach that it shouldn&#39;t</li>
+  <li>Give it its own session: service or SSH</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/036-every-screenshot-took-three-steps.html -->
+<!-- src/slides/037-separate-account-same-desktop.html -->
+<section class="red" data-title="Separate account. Same desktop.">
+  <h1>Separate account. Same desktop.</h1>
+  <div class="row" style="margin-top:0;align-items:center;gap:50px">
+    <div class="term red" style="flex:1;min-width:0;white-space:pre-wrap" data-title="as the agent">PS&gt; <span class="p">pwsh -File demo-clipboard.ps1</span>
+&gt; whoami
+sg4\claude
+&gt; my session id
+1
+&gt; the desktop's session id (explorer.exe)
+1
+&gt; read the clipboard
+<span class="no">READ: DEMO-hunter2-flowercity</span></div>
+    <img class="shot" data-src="../images/when-a-stranger-calls-inside-the-house.gif"
+      alt="A girl on the phone hears 'We traced the call. It's coming from inside the house.'"
+      style="flex:none;width:640px;border-radius:14px">
+  </div>
+  <p>Files and keys: protected. <strong>My clipboard: read.</strong> <span class="tag verified">verified</span></p>
+  <p class="dim" style="margin-top:6px">A clipboard belongs to a session, not a user.</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>A colleague: users can share a session</li>
+  <li>runas let the agent read my clipboard</li>
+  <li>Files safe. Clipboard was not.</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/038-every-screenshot-took-three-steps.html -->
 <section data-title="Every screenshot took three steps">
   <h1>Every screenshot took three steps</h1>
   <p style="margin-top:30px;font-size:40px"><strong>As me:</strong> paste the screenshot into the terminal. Done.</p>
@@ -955,32 +996,14 @@ sg4\claude
   <p class="dim" style="text-align:center;margin-top:12px">This chore is one reason I built my own agent board.</p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>As me, I take a screenshot with Windows key plus Shift+S and paste it into Claude Code. That works great.</li>
-  <li>As the Claude user, an image no longer pastes. Text pastes fine, but binary does not.</li>
-  <li>I had to save the screenshot to a folder and paste the path into the agent, which slowed me down.</li>
-  <li>Doing things more securely is often more of a pain, but I still think it's worth it.</li>
+  <li>As me: screenshot, paste, done</li>
+  <li>As the agent: image paste fails</li>
+  <li>Save to a shared folder, paste the path</li>
+  <li>More of a pain. Still worth it.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/037-its-own-room-its-own-problems.html -->
-<section data-title="Its own room, its own problems">
-  <h1>Its own room, its own problems</h1>
-  <table class="t" style="margin-top:30px;font-size:34px;width:100%">
-    <tr><th style="text-align:left">Before, as me</th><th style="text-align:left">Now, its own account</th></tr>
-    <tr><td>It sees every file I see</td><td>I pick every folder it can see</td></tr>
-    <tr><td>One checkout. We both edit it.</td><td>Its checkout and my checkout</td></tr>
-    <tr><td>Its commit is already in my repo</td><td>I move its branch into my repo, then read, sign, push</td></tr>
-  </table>
-  <p style="text-align:center;margin-top:50px">Every file it shares with me <strong>is a choice I make.</strong></p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li>I gave Claude his own room, and that comes with its own problems.</li>
-  <li>Before, it saw every file I see. Now I pick every folder it can see, so every file it shares with me is a choice.</li>
-  <li>Doing things more securely is often more of a pain, but I still think it is worth it.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/038-security-comes-with-trade-offs.html -->
+<!-- src/slides/039-security-comes-with-trade-offs.html -->
 <section class="tradeoffs" data-title="Security comes with trade-offs">
   <style> .tradeoffs .t td strong { color: var(--ink); }
     .tradeoffs .t { table-layout: fixed; width: 100%; }
@@ -998,33 +1021,16 @@ sg4\claude
       <td>More isolation than a second account</td></tr>
   </table>
   <p class="dim" style="margin-top:20px">Every fix has a daily cost. <strong>You pick where it lands.</strong></p>
-  <aside class="notes"><b>Talk to this:</b>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>The abstract promised the daily annoyances. Here they are.</li>
-  <li>Left column is what it costs. Right column is why I keep paying.</li>
-  <li>A VM trades these for a different, bigger set.</li>
-  <li>Every fix has a daily cost. You pick where it lands.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Windows: mostly consoles, sometimes a browser. Yelled about it in prompts Oct 26, Nov 2, Nov 17.</li>
-  <li>Vault: runas /savecred, first committed May 1 in git-worktree.ps1. It caches the agent's password in my
-    Credential Manager. Anything running as me can start a process as the agent with no prompt. An elevated shell
-    reads a different vault, so launch from a normal shell. WHY.md.</li>
-  <li>Shared drive: D:\git grants Modify to Authenticated Users. It can write my clones and the scripts my shell runs
-    at launch. Aug 2 scan (account-isolation.md), icacls D:\git run Nov 25 still shows it. Fix is sandbox-account.ps1,
-    not applied.</li>
-  <li>Processes: Sep 1, I started a server as the agent's user just so the agent could stop it. Upside: agents leave
-    dev servers, watchers and headless Chrome. If it runs as the agent, I kill it.</li>
-  <li>VM: a colleague, unnamed, gave me his list Nov 12. Sync drops edits with no error. It hands him VM paths to run
-    on the host. Moved folder, a setting silently did not load. Shared-box guardrails block routine sandbox work. The
-    human is the bus: copies files, pastes output, re-trusts, restarts, reinstalls.</li>
-  <li>Sources: prompt history (Oct 26, Nov 2, Nov 17, Sep 1), git history of git-worktree.ps1, WHY.md,
-    powershell/docs/account-isolation.md, icacls D:\git Nov 25. Clip: none.</li>
+  <li>The daily annoyances I promised</li>
+  <li>Left: what it costs. Right: why I pay.</li>
+  <li>A VM just trades for a bigger set</li>
+  <li>You pick where the cost lands</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/039-give-it-smaller-keys.html -->
+<!-- src/slides/040-give-it-smaller-keys.html -->
 <section data-module="Fewer, smaller keys" data-title="Give it smaller keys">
   <h1>Give it smaller keys</h1>
   <table class="t" style="margin-top:30px;font-size:34px;width:100%">
@@ -1036,14 +1042,14 @@ sg4\claude
   <p style="text-align:center;margin-top:50px">Read is enough to help. <strong>Write stays with me.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I want to reduce what the agent can see in GitHub. You can give it a fine-grained token, read-only, scoped to only the repos you want.</li>
-  <li>GitHub has pretty nice controls for this. Read-only access is super useful for reviewing code.</li>
-  <li>Bitbucket has nothing great that I can find yet. It has a per-repo access token you can scope to read or read-write.</li>
-  <li>I'm not well versed in making cloud account keys read-only.</li>
+  <li>GitHub: fine-grained, read-only, only needed repos</li>
+  <li>Read-only is great for code review</li>
+  <li>Bitbucket: a per-repo token at best</li>
+  <li>No cloud logins in its account</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/040-it-proposes-i-push.html -->
+<!-- src/slides/041-it-proposes-i-push.html -->
 <!-- ======================================================== Era 3 (Sep 2026) -->
 <section data-title="It proposes. I push.">
   <h1>It proposes. I push.</h1>
@@ -1063,15 +1069,15 @@ sg4\claude
       <p class="dim" style="font-size:28px;margin-top:8px">Only in my own projects. Never production code.</p></div>
   </div>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>It is incredibly useful for the agent to write code and commit it, but I don't like it committing as me.</li>
-    <li>That is how I got bit with the stage-everything command. So the agents commit locally to their own branches and do not push.</li>
-    <li>I don't want the agent to be able to push as me. The agent is an extension of you, and this is your code, so you need to know what it is.</li>
-  </ul></aside>
+<ul>
+  <li>Committing is useful, committing as me isn&#39;t</li>
+  <li>It commits to its own branches</li>
+  <li>It never pushes. I read, sign, push.</li>
+</ul></aside>
 </section>
 
-<!-- src/slides/041-git-says-no-even-to-a-script.html -->
-<section class="demo captured" data-title="Git says no, even to a script">
+<!-- src/slides/042-git-says-no-even-to-a-script.html -->
+<section  data-title="Git says no, even to a script">
   <h1>Git says no, even to a script</h1>
   <div class="row" style="margin-top:0;align-items:flex-start;gap:50px">
     <div class="term" style="flex:none;width:1100px" data-title="demo-git.ps1, as the agent">PS&gt; <span class="p">./demos/demo-git.ps1</span>
@@ -1084,73 +1090,38 @@ sg4\claude
       alt="Leonardo DiCaprio struts down the street in a pilot's uniform, labeled 'author: claude'"
       style="flex:none;width:480px;border-radius:14px">
   </div>
-  <aside class="notes"><b>Talk to this:</b>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Git's own hooks, run as the agent.</li>
-  <li>A script bypasses the agent's command hook. Git catches it anyway.</li>
-  <li>Wrong branch, wrong author, Co-Authored-By: all refused.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>LIVE option, as the agent, about 3 seconds, in a throwaway repo under D:\tmp.</li>
-  <li>Scope guard: runs only under D:\tmp and only in a folder holding its marker file.</li>
-  <li>pre-commit: "the agent may commit only on a claude/* branch".</li>
-  <li>commit-msg: "refused identity: claude &lt;claude@example.invalid&gt;".</li>
-  <li>commit-msg: "refused line: Co-Authored-By: Claude &lt;noreply@...&gt;".</li>
-  <li>The script is the bypass from the hook demo.</li>
-  <li>The refusal prints my GitHub noreply email.</li>
-  <li>Clip: Catch Me If You Can (2002), the pilot walk.</li>
+  <li>Git&#39;s own hooks, running as the agent</li>
+  <li>A script gets past my agent hook</li>
+  <li>Git still refuses: branch, author, trailer</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/042-git-checks-the-name.html -->
-<section data-title="Git checks the name">
-  <h1>Git checks the name</h1>
+<!-- src/slides/043-the-agent-could-edit-its-own-guard.html -->
+<section data-title="The agent could edit its own guard">
+  <h1>The agent could edit its own guard</h1>
   <div class="row" style="margin-top:0;align-items:center;gap:60px">
-    <img class="shot" data-src="../images/star-wars-its-a-trap.gif"
-      alt="Admiral Ackbar says 'It's a trap'"
-      style="flex:none;width:860px;border-radius:14px">
+    <figure style="flex:none;width:800px;margin:0">
+      <img class="shot" data-src="../images/troy-horse-through-the-gates.gif"
+        alt="The giant wooden horse is pulled through the gates of Troy by a cheering crowd"
+        style="width:800px;border-radius:14px">
+      <figcaption style="text-align:center;margin-top:10px;opacity:.7">The guard I let inside the walls</figcaption>
+    </figure>
     <ul style="flex:1">
-      <li>Hooks refuse the name</li>
-      <li>The forge refuses the push</li>
-      <li>But the guards are <strong>files it can reach</strong></li>
-    </ul>
-  </div>
-  <aside class="notes"><b>Talk to this:</b>
-<ul>
-  <li>The hole: the guards are files the agent can reach.</li>
-  <li>The "deez nutz" canary shows when I stopped reading.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Clip: Star Wars: Return of the Jedi (1983), Admiral Ackbar, "It's a trap!"</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/043-my-guard-ran-the-agents-code.html -->
-<section data-title="My guard ran the agent's code">
-  <h1>My guard ran the agent's code</h1>
-  <div class="row" style="margin-top:0;align-items:center;gap:60px">
-    <img class="shot" data-src="../images/troy-horse-through-the-gates.gif"
-      alt="The giant wooden horse is pulled through the gates of Troy by a cheering crowd"
-      style="flex:none;width:800px;border-radius:14px">
-    <ul style="flex:1">
-      <li>The hooks folder was the agent's to edit</li>
-      <li>Its pre-push ran <strong>as me</strong></li>
-      <li>Fixed: owner me, inheritance cut <span class="tag fixed">verified as the agent</span></li>
+      <li>My git hooks sat in a folder <strong>the agent could write to</strong></li>
+      <li>It could rewrite the rule that stops it</li>
+      <li>And when I push, that hook runs <strong>as me</strong></li>
+      <li>Fixed: I own the folder. It can read it, not change it. <span class="tag fixed">verified as the agent</span></li>
     </ul>
   </div>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>My hooks ran a script, and the agent could edit that script.</li>
-    <li>If it wanted to, the agent could edit the hook, either nefariously or just trying to be helpful.</li>
-    <li>I did it on purpose, because I let a Claude agent help me write the hook. It's not a good idea in the long run.</li>
-    <li>I should move the hooks somewhere the agent can't change them.</li>
-  </ul>
-  <b>Talk to this:</b>
-  <ul>
-    <li>Every git I type runs my hooks. The agent could edit them.</li>
-  </ul></aside>
+<ul>
+  <li>My hooks folder was writable by the agent</li>
+  <li>It could rewrite the rule that stops it</li>
+  <li>That hook runs as me when I push</li>
+  <li>Fixed: I own the folder now</li>
+</ul></aside>
 </section>
 
 <!-- src/slides/044-the-door-i-left-open.html -->
@@ -1167,22 +1138,135 @@ sg4\claude
     <li>My shell runs this file <strong>every time I open a terminal</strong></li>
     <li>The agent can edit it. <span class="tag open">open, by choice</span></li>
   </ul>
-  <aside class="notes"><b>Talk to this:</b>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>(M) is Modify for every signed-in user. The agent is one.</li>
-  <li>One line in that file would run as me.</li>
-  <li>I chose not to close it. A trade, not an accident.</li>
-  <li>Any file the agent writes that you later run is a way back in.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>sandbox-account.ps1 would lock it, and breaks the agent's worktree writes.</li>
-  <li>Declined twice, last on 2026-11-05.</li>
-  <li>Clip: The Shining (1980), "Here's Johnny!"</li>
+  <li>(M): every signed-in user can modify it</li>
+  <li>The agent counts. One line runs as me.</li>
+  <li>I chose to leave it open</li>
+  <li>Anything it writes that you run is risk</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/045-stage-3-many-agents-at-once.html -->
+<!-- src/slides/045-the-reality-none-of-the-above.html -->
+<section class="full">
+  <h1>The reality: none of the above</h1>
+  <div class="dgm" data-dgm="controlLadder" data-view="reality" data-plain data-flip></div>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li data-at="0">Most people only click approve</li>
+  <li data-at="0">Or auto-approve everything, no idea what ran</li>
+  <li data-at="1">Trusting the classifier is never wrong or fooled</li>
+  <li data-at="2">Where I want you: own account, smaller keys</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/046-then-i-let-it-go.html -->
+<section data-module="Let it go" data-title="Then I let it go">
+  <h1>Then I let it go</h1>
+  <div class="row" style="margin-top:0;align-items:center;gap:60px">
+    <img class="shot" data-src="../images/step-brothers-room-for-activities.gif"
+      alt="Two grown men excitedly show off their new bunk beds"
+      style="flex:none;width:960px;border-radius:14px">
+    <ul style="flex:1">
+      <li>Its own account, its own keys, its own checkouts</li>
+      <li>Now auto mode is fine. It can only break its own room</li>
+    </ul>
+  </div>
+  <div style="text-align:center;margin-top:60px">
+    <p style="display:inline-block;font-size:72px;font-weight:800;color:#fff">So much room for activities!</p>
+    <div style="height:5px;width:360px;margin:22px auto 0;border-radius:4px;
+      background:linear-gradient(90deg, var(--cyan), var(--violet), var(--green));
+      box-shadow:0 0 18px color-mix(in srgb, var(--cyan) 60%, transparent)"></div>
+  </div>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>From Feb 11 it ran as me</li>
+  <li>Now its own room: own user, own secrets</li>
+  <li>The OS enforces it, not the model</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/047-freedom.html -->
+<section data-title="Freedom">
+  <div style="display:flex;justify-content:center;margin-top:10px">
+    <img class="shot" data-src="../images/braveheart-freedom.jpg"
+      alt="William Wallace, face painted blue, charges and yells. Text: 'FREEDOOOOOOM'"
+      style="height:460px;width:auto;border-radius:14px"></div>
+  <style>
+    .fr-rest { display:inline-block; clip-path:inset(0 100% 0 0) }
+    section.active .fr-rest, body.static .fr-rest { clip-path:inset(0 0 0 0) }
+    body:not(.static) section.active .fr-rest { transition:clip-path .4s linear 1s }
+    body:not(.static) section.active .fr-rest.fr-giddy { transition:clip-path .3s linear 2.4s }
+  </style>
+  <blockquote style="margin:50px 0 0;font-size:52px;line-height:1.3;font-weight:700;border-left:12px solid var(--green);padding-left:44px">
+    "i've staged a commit in that repo <span class="fr-rest">so you can <span style="color:var(--amber)">go f***ing nuts brah.</span></span> <span class="fr-rest fr-giddy"><span style="color:var(--cyan)">giddy up</span>"</span></blockquote>
+  <p style="margin-top:24px;font-size:34px;color:var(--ink-dim);padding-left:56px">me, to my agent</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Own account, so I let it run</li>
+  <li>No-prompt allow list: 65 to 103</li>
+  <li>Never turned on skip-permissions</li>
+  <li>The staged commit is my safety net</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/048-mcp-servers-need-authentication.html -->
+<section class="full" data-title="MCP servers need authentication">
+  <h1>MCP servers need authentication</h1>
+  <div class="dgm" data-dgm="directKeys"></div>
+  <p style="text-align:center;margin:0;font-size:36px">Its own account still needs tokens. <strong>It can read the
+    key, so it can leak it.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li data-at="0">Own account. But it needs Zendesk.</li>
+  <li data-at="1">Zendesk MCP, Discourse MCP. Tokens live here.</li>
+  <li data-at="2">Full token, every scope, every service</li>
+  <li data-at="3">It can read it, so it can leak it</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/049-the-agent-gets-the-plug-not-the-key.html -->
+<section class="full" data-title="The agent gets the plug, not the key">
+  <h1>The agent gets the plug, not the key</h1>
+  <div class="dgm" data-dgm="zitiGateway"></div>
+  <p style="text-align:center;margin:0;font-size:36px">The gateway holds the token. <strong>The agent only holds the
+    plug.</strong><br><span class="dim" style="font-size:30px">mcp-gateway, reached over a private zrok share. No open
+    port.</span></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li data-at="0">mcp-tools is the plug, speaks MCP locally</li>
+  <li data-at="2">Reaches the gateway over zrok and OpenZiti</li>
+  <li data-at="3">The gateway holds Zendesk and Discourse secrets</li>
+  <li data-at="3">Set it up once, every agent uses it</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/050-set-it-up-once-every-agent-uses-it.html -->
+<section data-title="Set it up once. Every agent uses it.">
+  <h1>Set it up once. Every agent uses it.</h1>
+  <div class="row" style="margin-top:0;align-items:center;gap:50px">
+    <div class="term green" style="flex:1;min-width:0" data-title="~/.mcp-gateway/config.yml">backends:
+  - id: zendesk
+    tools:
+      mode: allow
+      list: [get_ticket, search_tickets]
+  - id: jfrog
+  - id: discourse
+  - id: mercurius
+  - id: ask-netfoundry
+  - id: dwh
+  - id: elastic
+# 7 backends, 83 tools, one file</div>
+  </div>
+  <p><strong>Edit one file. Restart mcp-gateway.</strong> Every harness, every account: same list. <strong>No keys.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Set up once, every agent can use it</li>
+  <li>Tickets, data warehouse, Elastic: one file</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/051-stage-3-many-agents-at-once.html -->
 <section class="punch cool" data-module="Many agents at once" data-title="Stage 3: Many agents at once">
   <div class="kicker">Stage 3</div>
   <h1>Many agents at once</h1>
@@ -1195,12 +1279,12 @@ sg4\claude
   </div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Once one agent works with hooks, I wanted more than one. I no longer wait on the compiler, I wait on agents.</li>
-  <li>With lots of ideas and time, I now run many agents at once and can't watch them all.</li>
+  <li>Hooks worked, so I wanted more agents</li>
+  <li>Many at once, too many to watch</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/046-sounds-then-tab-titles-then-alerts.html -->
+<!-- src/slides/052-sounds-then-tab-titles-then-alerts.html -->
 <section data-title="Sounds, then tab titles, then alerts">
   <h1>Sounds, then tab titles, then alerts</h1>
   <div class="row" style="margin-top:10px;gap:36px;align-items:stretch">
@@ -1225,107 +1309,14 @@ sg4\claude
     me.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I used hooks to play a sound when an agent was done, so I could be reading email and still know.</li>
-  <li>That worked with one or two agents. With 20 going at once it becomes a lot.</li>
-  <li>So I moved from beeps and bloops to changing the terminal title, so I can scan for which agent needs help.</li>
-  <li>When my windows restarted the terminals lost their place, so I built Atrium, a harness for harnesses with a single pane of glass.</li>
-  <li>Most alerts were noise. What I really need is a way for them to find me.</li>
+  <li>Sounds when done: fine for one or two</li>
+  <li>Twenty agents: tab titles to scan</li>
+  <li>Restarts lost tabs, so I built Atrium</li>
+  <li>Most alerts were noise. They must find me.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/047-every-hook-i-wrote.html -->
-<section class="hooks-all" data-title="Every hook I wrote">
-  <style>.hooks-all table.t th, .hooks-all table.t td { padding: 9px 20px; }</style>
-  <h1>Every hook I wrote</h1>
-  <table class="t" style="margin-top:6px;font-size:26px;line-height:1.25">
-    <tr><th>Event</th><th>Hook</th><th>What it did</th><th></th></tr>
-    <tr><td><code>PreToolUse</code></td><td><code>pre-tool-use-hook.ps1</code></td>
-      <td>Blocks push, <code>git -C</code>, <code>--no-verify</code></td><td class="good">kept</td></tr>
-    <tr><td><code>PreToolUse</code></td><td><code>atrium-perm-hook.ps1</code></td>
-      <td>Asks me on my board, waits for approve</td><td class="good">kept, now Go</td></tr>
-    <tr><td><code>PreToolUse</code></td><td><code>no-compound-cd.ps1</code></td>
-      <td>Blocks <code>cd x &amp;&amp; ...</code></td><td class="bad">cut</td></tr>
-    <tr><td><code>Notification</code></td><td><code>SoundPlayer</code> one-liner</td>
-      <td>Plays a wav when it needs me</td><td class="bad">cut</td></tr>
-    <tr><td><code>Notification</code></td><td><code>set-tab-title.ps1</code></td>
-      <td>Tab says "needs input"</td><td class="bad">cut</td></tr>
-    <tr><td><code>Stop</code></td><td><code>set-session-state.ps1</code></td>
-      <td>Marks it idle in my log</td><td class="good">kept</td></tr>
-    <tr><td><code>Stop</code></td><td><code>atrium-stop-hook.ps1</code></td>
-      <td>Hands it the message I queued</td><td class="good">kept, now Go</td></tr>
-    <tr><td><code>SubagentStop</code></td><td><code>log-subagent.ps1</code></td>
-      <td>Logs every subagent</td><td class="good">kept</td></tr>
-    <tr><td><code>UserPromptSubmit</code></td><td><code>filler-guard.ps1</code></td>
-      <td>"Cut the filler" on every prompt</td><td class="warn">now a clock</td></tr>
-    <tr><td>git</td><td><code>pre-push</code>, <code>pre-commit</code></td>
-      <td>My signature. <code>claude/*</code> only. No Claude author.</td><td class="good">kept</td></tr>
-  </table>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li>The slide lists every hook I wrote, by event, and what happened to each.</li>
-  <li>The security hooks stayed: blocking push, asking me on my board, and the git pre-push and pre-commit checks.</li>
-  <li>The sound and tab title hooks were cut, since they stopped scaling with many agents.</li>
-  <li>Hooks are good for more than security, such as notifications and logging.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/048-my-hooks-blocked-too-much.html -->
-<section data-title="My hooks blocked too much">
-  <h1>My hooks blocked too much</h1>
-  <div class="row" style="margin-top:10px;gap:50px;align-items:stretch">
-    <div class="card red" style="flex:1">
-      <span class="tag open" style="display:inline-block;align-self:flex-start">one week</span>
-      <p style="font-size:96px;font-weight:800;line-height:1.1;margin-top:18px">~2,000 blocks</p>
-      <p style="font-size:40px;margin-top:10px"><code>;</code> blocked 814 times. <code>&gt;</code> blocked 340.</p>
-      <p style="font-size:40px;margin-top:10px">I sampled 55. <strong class="bad">None were dangerous.</strong></p>
-      <p style="font-size:40px;margin-top:10px">Both rules: deleted.</p></div>
-    <div class="card green" style="flex:1">
-      <span class="tag verified" style="display:inline-block;align-self:flex-start">what survived</span>
-      <h3 style="margin-top:18px;font-size:44px">Kept: the security rules</h3>
-      <p style="font-size:34px">no push, <code>claude/*</code> branches only, no hook bypass</p>
-      <h3 style="margin-top:26px;font-size:44px">Cut: sounds, tab titles, slow hooks</h3>
-      <p style="font-size:34px">Under load, hooks timed out. My guard <strong class="bad">failed open.</strong></p></div>
-  </div>
-  <p style="text-align:center;margin-top:34px">A rule earns its place only if the retries <strong>cost less than the mess it
-    prevents.</strong></p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li>My hooks blocked too much. I started going ham on them.</li>
-  <li>I blocked redirects, compound expressions and Python.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/049-hooks-worth-writing.html -->
-<section data-title="Hooks worth writing">
-  <h1>Hooks worth writing</h1>
-  <div class="row" style="margin-top:10px;gap:50px;align-items:stretch">
-    <div class="card green" style="flex:1">
-      <span class="tag verified" style="display:inline-block;align-self:flex-start">write these</span>
-      <ul style="margin-top:18px;font-size:38px;line-height:1.4">
-        <li>Block <code>git push</code> and <code style="white-space:nowrap">--no-verify</code></li>
-        <li>Git hooks: <code>claude/*</code> branches only, my signature</li>
-        <li>Ask me somewhere I will see it</li>
-        <li>Log what it did: sessions, subagents</li>
-      </ul></div>
-    <div class="card red" style="flex:1">
-      <span class="tag open" style="display:inline-block;align-self:flex-start">skip these</span>
-      <ul style="margin-top:18px;font-size:38px;line-height:1.4">
-        <li>Style rules: <code>;</code>, <code>&gt;</code>, <code>cd x &amp;&amp;</code></li>
-        <li>Sounds and tab titles, once you run many agents</li>
-        <li>Anything slow. Under load it times out and <strong class="bad">fails open</strong></li>
-      </ul></div>
-  </div>
-  <p style="text-align:center;margin-top:34px">Guard the keys and the exits. <strong>Not the agent's typing style.</strong></p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li>This is the short list from every hook I wrote.</li>
-  <li>Worth it: the ones that guard the keys and the exits. No push, no hook bypass, its own branches, and a log.</li>
-  <li>Not worth it: rules about how the agent types commands. They blocked about 2,000 times in a week and none were dangerous.</li>
-  <li>Sounds and tab titles helped with two agents. With many they were noise.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/050-stage-4-agents-running-unwatched.html -->
+<!-- src/slides/053-stage-4-agents-running-unwatched.html -->
 <section class="punch cool" data-module="Agents running unwatched" data-title="Stage 4: Agents running unwatched">
   <div class="kicker">Stage 4</div>
   <h1>Agents running unwatched</h1>
@@ -1336,246 +1327,20 @@ sg4\claude
       <div class="eb-me"><div class="who">Sep '26</div><div class="what">first overnight runs, Sep 3 to 6</div></div>
     </div>
   </div>
+  <p class="frag" data-at="1" style="text-align:center;margin-top:40px;font-size:.85em">Auto mode: a classifier approves for me. <strong>I stopped reading the commands.</strong></p>
+  <p class="frag" data-at="2" style="text-align:center;margin-top:10px">Less work. <strong>More worry.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>With many agents running, I started letting them go ham in their own world with no supervision.</li>
-  <li>Nobody is clicking approve anymore, so any simple mistake can multiply and cascade.</li>
+  <li data-at="0">Many agents, no supervision</li>
+  <li data-at="0">Nobody clicks approve anymore</li>
+  <li data-at="0">One mistake multiplies and cascades</li>
+  <li data-at="1">Turned it on before it was default</li>
+  <li data-at="1">A classifier approves, I stopped reading</li>
+  <li data-at="2">Less work, but more worry</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/051-then-i-turned-on-auto-mode.html -->
-<section class="punch" data-title="Then I turned on auto mode">
-  <div class="kicker">Auto mode</div>
-  <h1>Then I turned on auto mode</h1>
-  <p class="frag" data-at="1">A classifier approves for me. <strong>I stopped reading the commands.</strong></p>
-  <p class="frag" data-at="2" style="margin-top:30px">Less work. <strong>More worry.</strong></p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li data-at="0">I enabled auto mode just before Anthropic made it the default, around September 2026.</li>
-  <li data-at="1">A classifier approves for me, so I stopped reading the commands.</li>
-  <li data-at="2">I do less work, but I worry more.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/052-the-reality-none-of-the-above.html -->
-<section class="full">
-  <h1>The reality: none of the above</h1>
-  <div class="dgm" data-dgm="controlLadder" data-view="reality" data-plain data-flip></div>
-  <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li data-at="0">Most people never get past the bottom layer. They don't add hooks and guards, they just click approve.</li>
-    <li data-at="0">Even worse, they auto approve everything.</li>
-    <li data-at="0">With auto approve you have no notion of what the agent actually does.</li>
-    <li data-at="1">You rely on the classifier being omniscient, infallible and benevolent. It never does anything out of malice and it's never fooled.</li>
-    <li data-at="1">That is a substantial amount of trust in the classifier.</li>
-  </ul>
-  <b>Talk to this:</b>
-  <ul>
-    <li>Auto-approve on, nobody watching: no control at all.</li>
-    <li>Full faith the classifier is never wrong, never fooled.</li>
-  </ul></aside>
-</section>
-
-<!-- src/slides/053-then-i-let-it-go.html -->
-<section data-module="Let it go" data-title="Then I let it go">
-  <h1>Then I let it go</h1>
-  <div class="row" style="margin-top:0;align-items:center;gap:60px">
-    <img class="shot" data-src="../images/step-brothers-room-for-activities.gif"
-      alt="Two grown men excitedly show off their new bunk beds"
-      style="flex:none;width:960px;border-radius:14px">
-    <ul style="flex:1">
-      <li>Its own account, its own keys, its own checkouts</li>
-      <li>Now auto mode is fine. It can only break its own room</li>
-    </ul>
-  </div>
-  <div style="text-align:center;margin-top:60px">
-    <p style="display:inline-block;font-size:72px;font-weight:800;color:#fff">So much room for activities!</p>
-    <div style="height:5px;width:360px;margin:22px auto 0;border-radius:4px;
-      background:linear-gradient(90deg, var(--cyan), var(--violet), var(--green));
-      box-shadow:0 0 18px color-mix(in srgb, var(--cyan) 60%, transparent)"></div>
-  </div>
-  <aside class="notes"><b>Talk to this:</b>
-<ul>
-  <li>From 02-11 it ran as me, with every key I hold.</li>
-  <li>Now its own room: standard user, no admin, own profile, own secrets.</li>
-  <li>The OS enforces it, not the model.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>macOS and Linux: a second user.</li>
-  <li>03-06: PsExec failed. WSL2 and Windows Sandbox tried and rejected.</li>
-  <li>03-21: first MCP server, mcp-gateway, keeps tool credentials on the gateway host.</li>
-  <li>03-28: denyclaude, the first explicit ACL deny against the agent.</li>
-  <li>02-11 to 03-05 it most likely ran as me. Inferred, not logged.</li>
-  <li>Sources: ~/.claude.json (organizationType claude_team), birth time of C:\Users\claude.</li>
-  <li>Sources: prompt history 03-06 ("wsl2 sucks... windows sandbox sucks"), dotfiles 68cf986.</li>
-  <li>Clip: Step Brothers (2008), the bunk beds.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/054-freedom.html -->
-<section data-title="Freedom">
-  <div style="display:flex;justify-content:center;margin-top:10px">
-    <img class="shot" data-src="../images/braveheart-freedom.jpg"
-      alt="William Wallace, face painted blue, charges and yells. Text: 'FREEDOOOOOOM'"
-      style="height:460px;width:auto;border-radius:14px"></div>
-  <style>
-    .fr-rest { display:inline-block; clip-path:inset(0 100% 0 0) }
-    section.active .fr-rest, body.static .fr-rest { clip-path:inset(0 0 0 0) }
-    body:not(.static) section.active .fr-rest { transition:clip-path .4s linear 1s }
-    body:not(.static) section.active .fr-rest.fr-giddy { transition:clip-path .3s linear 2.4s }
-  </style>
-  <blockquote style="margin:50px 0 0;font-size:52px;line-height:1.3;font-weight:700;border-left:12px solid var(--green);padding-left:44px">
-    "i've staged a commit in that repo <span class="fr-rest">so you can <span style="color:var(--amber)">go f***ing nuts brah.</span></span> <span class="fr-rest fr-giddy"><span style="color:var(--cyan)">giddy up</span>"</span></blockquote>
-  <p style="margin-top:24px;font-size:34px;color:var(--ink-dim);padding-left:56px">me, to my agent</p>
-  <aside class="notes"><b>Talk to this:</b>
-<ul>
-  <li>Own account, so I stopped guarding every command and let it run.</li>
-  <li>No-prompt allow list grew from 65 to 103 commands.</li>
-  <li>Never turned on bypass or "dangerously skip permissions".</li>
-  <li>The staged commit is the safety net that made it fine.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>65 on 2026-03-21: oldest copy, C:\Users\claude\.claude\settings.json.with.mcp.</li>
-  <li>84 on 2026-06-04, when settings.json moved into dotfiles (dotfiles 518eb27).</li>
-  <li>103 today: dotfiles claude/settings.json.</li>
-  <li>Already in March: Edit anywhere under D:\worktrees, Read across the agent's own profile.</li>
-  <li>Added since: curl, go, gofmt, tee, ssh to my WSL, AWS and zrok boxes, zrok2, gh api GET.</li>
-  <li>No defaultMode or skip setting appears in any settings copy.</li>
-  <li>Quote is from prompt history, 2026-06-30.</li>
-  <li>Original, uncensored: "keep finding missing/gaps in concepts until there are none left and stop asking me...
-    i've staged a commit in that repo so you can go FUCKING NUTS brah. giddy up".</li>
-  <li>March, same mood: "fuck it - yolo" (03-12), "yolo - let's try it" (03-20, the date shown).</li>
-  <li>"accept edits on" mode was on in sessions by 03-25.</li>
-  <li>Sources: the three settings copies above, C:\Users\claude\.claude\history.jsonl.</li>
-  <li>Not sourced: any count of prompts per task before and after.</li>
-  <li>No settings file exists from before the account (02-11 to 03-05).</li>
-  <li>Image: still from Braveheart (1995), "Freedom", the battle charge, burned-in "FREEDOOOOOOM" caption.</li>
-  <li>Taken from https://media1.tenor.com/m/XpzE_DTg5fYAAAAC/braveheart-freedom.gif and upscaled.</li>
-  <li>Rights check needed.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/055-the-tools-need-keys.html -->
-<section data-module="Tools without keys" class="punch" data-title="The tools need keys">
-  <div class="kicker">The tools</div>
-  <h1>It needs Zendesk.<br><span class="bad">Zendesk needs a token.</span></h1>
-  <aside class="notes"><b>Talk to this:</b>
-<ul>
-  <li>A tool server is a standard plug for agent tools.</li>
-  <li>Most are one npx command away, with a token in an env var.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Examples: GitHub, Zendesk, JFrog, Discourse, a database.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/056-can-your-agent-read-your-secrets.html -->
-<section data-title="Can your agent read your secrets?">
-  <h1>Can your agent read your secrets?</h1>
-  <div class="row" style="margin-top:20px;gap:50px;align-items:flex-start">
-    <div class="card red" style="flex:1">
-      <span class="tag open" style="display:inline-block;align-self:flex-start">yes</span>
-      <div class="term red" style="margin-top:20px;font-size:30px;white-space:pre-wrap" data-title="as the agent">PS&gt; <span class="p">$env:ZENDESK_TOKEN</span>
-<span class="no">zd_live_8f3...</span></div>
-      <h3 style="margin-top:20px;font-size:48px">Key in the agent's account</h3>
-      <p style="font-size:36px">It can read the key, so it can leak it.</p></div>
-    <div class="card green" style="flex:1">
-      <span class="tag verified" style="display:inline-block;align-self:flex-start">no</span>
-      <img class="shot" data-src="../images/lotr-keep-it-secret-keep-it-safe.gif"
-        alt="Gandalf says 'Keep it secret. Keep it safe.'"
-        style="display:block;height:380px;width:auto;max-width:100%;margin:20px auto 0;border-radius:14px">
-      <h3 style="margin-top:20px;font-size:48px">Key in a gateway you run</h3>
-      <p style="font-size:36px">It uses the tool. It never sees the key.</p></div>
-  </div>
-  <aside class="notes"><b>Talk to this:</b>
-<ul>
-  <li>Key in the agent's account: yes, it reads it, so it can leak it.</li>
-  <li>Key in a gateway in my account: no. The agent calls the tool, the gateway adds the key.</li>
-  <li>Today it reaches the gateway over local HTTP. Normally over a private zrok share.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Left terminal is a mockup, not a real token.</li>
-  <li>Way 1: local tool server, token in its env. Agent can read it.</li>
-  <li>Way 2: tool server in my account behind a port. Trouble: a weakly guarded port.</li>
-  <li>Way 3, what I run: mcp-gateway in my account holds the tokens.</li>
-  <li>The agent's account cannot read the gateway's config.</li>
-  <li>Today: my start wrapper hands the gateway the 127.0.0.1:8088 listener. Plain HTTP, no TLS on that hop yet. The
-    gap: it is a port on the box.</li>
-  <li>Normal mode: agent speaks local HTTP to mcp-tools in its own account. mcp-tools reaches the gateway over a
-    private zrok share (zrok runs on OpenZiti). No open port, works from any machine. Agora is the other built-in
-    option.</li>
-  <li>The demo on "The agent gets the plug, not the key" runs both paths.</li>
-  <li>Four-step mcpGateway diagram is still in the deck engine for a backup slide.</li>
-  <li>Clip: The Lord of the Rings: The Fellowship of the Ring (2001), "Keep it secret. Keep it safe."</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/057-the-agent-gets-the-plug-not-the-key.html -->
-<section class="full" data-title="The agent gets the plug, not the key">
-  <h1>The agent gets the plug, not the key</h1>
-  <div class="dgm" data-dgm="zitiGateway"></div>
-  <p style="text-align:center;margin:0;font-size:36px">The gateway holds the token. <strong>The agent only holds the
-    plug.</strong><br><span class="dim" style="font-size:30px">mcp-gateway, reached over a private zrok share. No open
-    port.</span></p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li data-at="0">The agent gets MCP tools, which is the plug. It speaks MCP to the agent over standard io.</li>
-  <li data-at="2">MCP tools connects to a remote MCP gateway running anywhere, over a private zrok share and OpenZiti. Both are open source projects we maintain.</li>
-  <li data-at="3">The gateway holds the config with the secrets for remote resources like Zendesk and Discourse.</li>
-  <li data-at="3">At NetFoundry we reach our data warehouse this way, through a gateway running in the cloud.</li>
-  <li data-at="3">Set it up once and every agent can use it.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/058-pick-only-todays-tools.html -->
-<section data-title="Pick only today's tools">
-  <h1>Pick only today's tools</h1>
-  <div class="term" data-title="mcp-start-mcp-gateway, as me">backends -- Space toggles, 'a' all, Enter starts, Esc cancels:
-&gt; [<span class="ok">x</span>] [1] zendesk          Zendesk Tickets
-  [ ] [2] jfrog            JFrog Platform
-  [ ] [3] discourse        OpenZiti Discourse
-  [<span class="ok">x</span>] [4] mercurius
-  [ ] [5] ask-netfoundry   NetFoundry Docs</div>
-  <p><span class="tag untested">the gap</span> Any program on this box can call it.</p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li>With MCP gateway I have a starter script that lets me toggle which gateway tools I expose.</li>
-  <li>I check only what today's work needs.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/059-set-it-up-once-every-agent-uses-it.html -->
-<section data-title="Set it up once. Every agent uses it.">
-  <h1>Set it up once. Every agent uses it.</h1>
-  <div class="row" style="margin-top:0;align-items:center;gap:50px">
-    <div class="term green" style="flex:1;min-width:0" data-title="~/.mcp-gateway/config.yml">backends:
-  - id: zendesk
-    tools:
-      mode: allow
-      list: [get_ticket, search_tickets]
-  - id: jfrog
-  - id: discourse
-  - id: mercurius
-  - id: ask-netfoundry
-  - id: dwh
-  - id: elastic
-# 7 backends, 83 tools, one file</div>
-  </div>
-  <p><strong>Edit one file. Restart mcp-gateway.</strong> Every harness, every account: same list.</p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li>You set the MCP gateway up once and then every agent you have can use it.</li>
-  <li>You do have to assign MCP tools to each agent, and that's fine.</li>
-  <li>Once the tools are set up, every agent can reach your Zendesk support tickets, your data warehouse and your Elastic data store.</li>
-  <li>At NetFoundry we reached the data warehouse through an MCP gateway running in a cloud agent somewhere.</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/060-it-gets-a-mailbox-i-keep-my-keys.html -->
+<!-- src/slides/054-it-gets-a-mailbox-i-keep-my-keys.html -->
 <section data-title="It gets a mailbox. I keep my keys.">
   <h1>It gets a mailbox. I keep my keys.</h1>
   <div class="row" style="margin-top:40px;gap:50px;align-items:stretch">
@@ -1590,25 +1355,15 @@ sg4\claude
       alt="A woman at her laptop hears 'You've got mail' and smiles"
       style="flex:none;width:400px;border-radius:14px;box-shadow:0 0 40px rgba(0, 0, 0, .8)">
   </div>
-  <aside class="notes"><b>Talk to this:</b>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>The orchestrator needs to push and land, but holds no key or push rights.</li>
-  <li>It writes one line to a folder. My shell runs it as me.</li>
-  <li>It won't take a branch that edits code that runs as me.</li>
-  <li>Restarting the loop is my approval.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>atrium's ci-loop. Writes a log for each run.</li>
-  <li>At start it pins its scripts, git hooks and git config. Any change and it stops.</li>
-  <li>A CI change ships on its own and never auto-merges. Since Nov 6 it refuses a branch that mixes CI edits with
-    other changes.</li>
-  <li>Everything else auto-merges when CI passes.</li>
-  <li>Clip: You've Got Mail (1998).</li>
+  <li>Orchestrator must push but holds no keys</li>
+  <li>It drops a note, my shell runs it</li>
+  <li>Branch touches code run as me? It stops.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/061-the-mailbox-had-a-back-door.html -->
+<!-- src/slides/055-the-mailbox-had-a-back-door.html -->
 <section class="red" data-title="The mailbox had a back door">
   <h1>The mailbox had a back door</h1>
   <div class="grow" style="display:flex;align-items:center;gap:60px">
@@ -1619,23 +1374,15 @@ sg4\claude
       style="flex:none;width:640px;border-radius:14px">
   </div>
   <p>I guarded two files. <strong>The code they import ran as me.</strong> <span class="tag open">found, not exploited</span></p>
-  <aside class="notes"><b>Talk to this:</b>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>I guarded two files. The code they import was not guarded.</li>
-  <li>Agent-written code ran as me, next to my signing key.</li>
-  <li>The fix: run land from a pinned copy outside the working tree.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Found 2026-11-10 by asking an agent to critique the loop for this talk.</li>
-  <li>Guarded: the land script and land-history.go.</li>
-  <li>land-history.go imports internal/base/land, which is not on the list.</li>
-  <li>land runs the Go from whatever tree claude/main points at.</li>
-  <li>Clip: The Shawshank Redemption (1994), the poster.</li>
+  <li>I guarded two files</li>
+  <li>The code they import ran as me</li>
+  <li>Fix: run from a pinned copy</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/062-dont-run-your-agent-as-you.html -->
+<!-- src/slides/056-dont-run-your-agent-as-you.html -->
 <section data-module="Take it home" data-title="Don't run your agent as you">
   <h1>Don't run your agent as you</h1>
   <div style="display:flex;justify-content:center;margin-top:10px">
@@ -1647,28 +1394,16 @@ sg4\claude
   <p style="text-align:center;margin-top:12px"><strong>Smaller keys:</strong> read-only tokens. It commits, I push.</p>
   <p style="text-align:center;margin-top:12px"><strong>Tools without keys:</strong> the gateway holds the tokens.</p>
   <p class="frag" style="text-align:center;margin-top:28px;font-size:40px;color:var(--cyan)"><strong>You now know:</strong> its own account · hooks worth writing · the daily cost</p>
-  <aside class="notes"><b>Talk to this:</b>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Cheap first: no push credential, deny publish tools, keep settings.local.json out of git.</li>
-  <li>Then the setup work: its own account, git hooks, a gateway for tokens.</li>
-  <li>Only if you run many agents: its own session or a VM, and one hook with tests.</li>
-  <li>Take what fits. This is what I run, not a rulebook.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>No push credential: it commits a branch, a human pushes ("It proposes. I push.").</li>
-  <li>Deny the tools that publish off the machine: a setting, not a sentence ("A setting, not a sentence").</li>
-  <li>.claude/settings.local.json: 1,379 secrets on public GitHub.</li>
-  <li>Its own OS account, so it can't read your files ("Can the agent read my files?").</li>
-  <li>Git hooks that refuse commits on main and AI author lines ("It proposes. I push." and "Git says no, even to a script").</li>
-  <li>Tool tokens behind a gateway with an allowlist ("Can your agent read your secrets?" and "Set it up once").</li>
-  <li>Its own session or a VM, with the daily cost ("Security comes with trade-offs").</li>
-  <li>One narrow hook for the rule it keeps breaking, with tests.</li>
-  <li>Clip: History of the World, Part I (1981), Mel Brooks as Moses.</li>
+  <li>Cheap first: no push, deny publish tools</li>
+  <li>Then: own account, git hooks, a gateway</li>
+  <li>Many agents: own session or a VM</li>
+  <li>Take what fits. Not a rulebook.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/063-mcp-connect-a-sign-in-not-a-key.html -->
+<!-- src/slides/057-mcp-connect-a-sign-in-not-a-key.html -->
 <section data-title="MCP Connect: a sign-in, not a key">
   <h1>MCP Connect: a sign-in, not a key</h1>
   <div class="row" style="margin-top:10px;gap:0;align-items:stretch">
@@ -1694,13 +1429,14 @@ sg4\claude
   </ul>
   <p style="text-align:center;margin-top:30px">My gateway idea, <strong>for a whole company</strong>.</p>
   <aside class="notes"><b>Talk notes:</b>
-  <ul>
-    <li>MCP Connect is about public agents, meaning cloud agents and cloud software, talking to your private MCP servers.</li>
-    <li>It's not something everybody is going to want to do, so I'm just mentioning it.</li>
-  </ul></aside>
+<ul>
+  <li>Cloud agents reaching your private MCP servers</li>
+  <li>Sign in with work login, not a key</li>
+  <li>Not for everyone, just mentioning it</li>
+</ul></aside>
 </section>
 
-<!-- src/slides/064-show-me.html -->
+<!-- src/slides/058-show-me.html -->
 <section data-title="Show me">
   <h1>Show me</h1>
   <div class="row" style="margin-top:10px;align-items:center;gap:40px">
@@ -1718,32 +1454,18 @@ Then help me:
    You commit, I push.</div>
   </div>
   <p style="text-align:center;margin-top:30px"><strong><code>github.com/dovholuknf/flower-city-ai-2026</code></strong></p>
-  <aside class="notes"><b>Talk to this:</b>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Everything I showed is public, on my GitHub.</li>
-  <li>Don't copy it by hand. Paste this prompt into your agent and let it do the work.</li>
-  <li>Windows-first, PowerShell. The ideas port, the scripts do not. Your agent can port them.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Talk repo: github.com/dovholuknf/flower-city-ai-2026. Slides, demos, kit/audit-account-acls.sh (Linux,
-    macOS). Deck online: dovholuknf.github.io/flower-city-ai-2026</li>
-  <li>Its README links github.com/dovholuknf/dotfiles: WHY.md, powershell/docs/account-isolation.md, audit script,
-    hook plus 358 tests, git gates, block report.</li>
-  <li>Hook path in dotfiles: claude/hooks/pre-tool-use-hook.ps1 (checked 2026-11-25). Talk repo README checked
-    2026-11-30.</li>
-  <li>Step 4 is the same as "How to give it its own account", step 4: no write access to anything you own.</li>
-  <li>Step 2 is the same check as "How to give it its own account", step 3. The thorough version is audit-account-acls.ps1, run as the
-    agent.</li>
-  <li>Step 1 needs an admin. The agent can write the commands, you run them.</li>
-  <li>Clip: The Matrix (1999), "I know kung fu". Title is Morpheus's reply, "Show me."</li>
+  <li>Everything I showed is public on GitHub</li>
+  <li>Paste this prompt, let your agent do it</li>
+  <li>Windows-first. Ideas port, scripts don&#39;t.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/065-your-turn.html -->
+<!-- src/slides/059-your-turn.html -->
 <section data-title="Your turn">
   <h1>Your turn: use it, star it, send PRs</h1>
-  <div class="row" style="margin-top:10px;gap:36px;align-items:stretch">
+  <div class="row" style="margin-top:0;gap:36px;align-items:stretch">
     <div class="card green" style="flex:1.25"><span class="tag verified">open source, we take PRs</span>
       <ul style="margin-top:18px;font-size:34px;line-height:1.35">
         <li><strong>mcp-gateway</strong> <span class="mono dim small">github.com/openziti/mcp-gateway</span></li>
@@ -1769,59 +1491,24 @@ Then help me:
         </ul></div>
     </div>
   </div>
-  <p style="margin-top:34px;font-size:36px">What did I get <strong>wrong</strong>? Tell me <strong>your</strong> incident.
+  <p style="margin-top:10px;font-size:36px">What did I get <strong>wrong</strong>? Tell me <strong>your</strong> incident.
     Open an issue: <span class="mono good">github.com/dovholuknf/dotfiles</span></p>
-  <aside class="notes"><b>Talk to this:</b>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>All of this is open source. Use it, star it, send PRs.</li>
-  <li>mcp-gateway and LLM Gateway are built for this audience.</li>
-  <li>Self-host OpenZiti and zrok and try them with AI in mind.</li>
-  <li>We are pretty responsive. Want it better? Tell us.</li>
-  <li>What did I get wrong? Your incident? Open an issue on dotfiles.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Repos checked with gh 2026-11-25: openziti/ziti, zrok, mcp-gateway, llm-gateway, agora,
-    dovholuknf/atrium, michaelquigley/mercurius. All public, all Apache-2.0.</li>
-  <li>OpenZiti projects on the left. mercurius and atrium sit apart: not OpenZiti, atrium is mine.
-    mercurius is Michael Quigley's tool ("Pick only today's tools"). Agora is the other gateway built-in ("Can your agent read your secrets?").</li>
-  <li>MCP Connect: NetFoundry, not open source. Gives cloud agents access to MCP servers. Not demoed, not this talk's
-    ethos ("MCP Connect"). On the netfoundry.io homepage, checked 2026-11-25.</li>
-  <li>AI Accelerator Program: netfoundry.io/accelerator-program, checked 2026-11-25.</li>
-  <li>If I retell your incident, I leave your name out.</li>
+  <li>All open source: use, star, send PRs</li>
+  <li>Self-host OpenZiti and zrok, try with AI</li>
+  <li>What did I get wrong? Open an issue.</li>
 </ul></aside>
 </section>
 
-<!-- src/slides/066-questions.html -->
+<!-- src/slides/060-questions.html -->
 <section class="lead">
   <h1>Questions?</h1>
-  <p>Same agent. <strong>Different blast radius.</strong></p>
-  <p class="dim small">Clint Dovholuk · dovholuknf/dotfiles · github.com/openziti/mcp-gateway</p>
-  <aside class="notes"><b>Talk to this:</b>
+  <p>Same agent. <strong>Reduced scope and damage.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
 <ul>
-  <li>Same tools, different blast radius.</li>
-</ul>
-<b>Detail:</b>
-<ul>
-  <li>Likely: containers vs a user account?</li>
-  <li>Likely: does this slow you down?</li>
-  <li>Likely: Mac? Which agent?</li>
-  <li>Likely: mcp-gateway without OpenZiti? Yes, local HTTP, with the gap.</li>
-  <li>Likely: what does atrium cost?</li>
+  <li>Same agent. Reduced scope and damage.</li>
 </ul></aside>
-</section>
-
-<!-- src/slides/067-most-people-stop-at-clicking-approve.html -->
-<section class="full">
-  <h1>Most people stop at clicking approve</h1>
-  <div class="dgm" data-dgm="controlLadder" data-view="ppe" data-plain data-flip></div>
-  <aside class="notes"><b>Talk to this:</b>
-  <ul>
-    <li>Most people never get past the bottom layer.</li>
-    <li>They watch the prompts and click approve.</li>
-    <li>Works only while you are paying attention.</li>
-    <li>Nobody pays attention to the fortieth prompt of the day.</li>
-  </ul></aside>
 </section>
 
 </div></div></div>

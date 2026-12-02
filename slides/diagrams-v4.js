@@ -82,7 +82,7 @@
     tools: 'mcp-tools: the plug. Speaks MCP to the agent, dials the gateway with its own identity.',
     share: 'A private zrok share on OpenZiti. Only an identity with access can dial it. Nothing listens.',
     gw: 'mcp-gateway runs as me. It adds the token to each call and redacts what comes back.',
-    cfg: 'config.yml holds the Zendesk token. Only my account can read it.',
+    cfg: 'config.yml holds the Zendesk and Discourse keys. Only my account can read it.',
     zd: 'Zendesk sees a normal API call with my token. The agent gets status and priority only.',
     dc: 'A public Discourse topic, through the same gateway.',
   };
@@ -125,7 +125,8 @@
           <text x="750" y="460" text-anchor="middle" font-size="22" style="fill:${C.body}">identity first · no open port</text></g>
         ${wire(p, 't2g', 'M405 380 H 1085', C.blue, 6, 1.2)}
         ${card(p, { x: 1080, y: 330, w: 320, col: C.blue, ic: 'gate', title: 'mcp-gateway', sub: 'adds the token', mono: true, key: 'gw' })}
-        ${card(p, { x: 1080, y: 120, w: 320, col: C.blue, ic: 'doc', title: 'config.yml', sub: 'Zendesk token', mono: true, key: 'cfg' })}
+        ${card(p, { x: 1080, y: 120, w: 320, col: C.blue, ic: 'lock', title: 'config.yml', sub: 'all the keys', mono: true, key: 'cfg' })}
+        ${chip(1240, 492, 'keys stay here', C.green)}
         ${wire(p, 'c2g', 'M1240 222 V 328', C.blue, 2, 1.2)}</g>`;
 
       // the real services
@@ -152,6 +153,83 @@
 
       function paint() {
         cap.innerHTML = picked ? captions[picked] : '';
+        nodes.forEach((n) => {
+          n.classList.toggle('sel', n.dataset.key === picked);
+          n.classList.toggle('zg-faded', !!picked && n.dataset.key !== picked);
+        });
+      }
+      nodes.forEach((n) => n.addEventListener('click', (e) => {
+        e.stopPropagation();
+        picked = picked === n.dataset.key ? null : n.dataset.key;
+        paint();
+      }));
+      function go(s) {
+        picked = focus[s] || null;
+        steps.forEach((el) => el.classList.toggle('on', s >= Number(el.dataset.s)));
+        paint();
+      }
+      return { go };
+    },
+  });
+
+  // directKeys: the same job with no gateway. The token lives in the agent's account, so the agent can read it.
+  const directCaptions = {
+    agent: 'Claude Code, as its own Windows account. Better than running as me.',
+    tok: 'A Zendesk MCP server in its account, with ZENDESK_AUTH_TOKEN. Anything it runs can read it.',
+    dtok: 'A Discourse MCP server, with its own DISCOURSE_API_KEY. One more key per service.',
+    zd: 'Each server calls its service with the full token, and every scope the token has.',
+    dc: 'Each server calls its service with the full token, and every scope the token has.',
+    leak: 'One curl or git push, and the key is out.',
+  };
+
+  Deck.diagram('directKeys', {
+    steps: 3,
+    build(host) {
+      const p = 'dk' + (++seq) + '-';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 1740 700');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      let out = `<defs>
+        <filter id="${p}lift" x="-30%" y="-30%" width="160%" height="180%">
+          <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#020609" flood-opacity=".7"/></filter>
+        <filter id="${p}glow" x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="${p}card" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#12293F" stop-opacity=".97"/><stop offset="1" stop-color="#0A1A2B" stop-opacity=".97"/></linearGradient>
+      </defs>`;
+
+      out += `<g data-s="0">${shell(20, 20, 600, 580, "THE AGENT'S ACCOUNT", C.green)}
+        ${card(p, { x: 75, y: 85, w: 490, h: 90, col: C.green, ic: 'bot', title: 'AI agent', sub: 'Claude Code', key: 'agent' })}</g>`;
+
+      out += `<g data-s="1">
+        ${card(p, { x: 75, y: 215, w: 490, col: C.pink, ic: 'key', title: 'zendesk mcp', sub: 'ZENDESK_AUTH_TOKEN', mono: true, key: 'tok' })}
+        ${card(p, { x: 75, y: 345, w: 490, col: C.pink, ic: 'key', title: 'discourse mcp', sub: 'DISCOURSE_API_KEY', mono: true, key: 'dtok' })}</g>`;
+
+      out += `<g data-s="2">
+        ${wire(p, 'k2z', 'M565 265 C 900 265, 900 150, 1180 150', C.green, 3, 1.2)}
+        ${wire(p, 'k2d', 'M565 395 C 900 395, 900 300, 1180 300', C.blue, 3, 1.2)}
+        ${card(p, { x: 1180, y: 105, w: 340, h: 90, col: C.green, ic: 'ticket', title: 'Zendesk', key: 'zd' })}
+        ${card(p, { x: 1180, y: 255, w: 340, h: 90, col: C.blue, ic: 'chat', title: 'Discourse', key: 'dc' })}</g>`;
+
+      out += `<g data-s="3">
+        ${wire(p, 'r2l', 'M565 525 C 900 525, 900 465, 1180 465', C.pink, 3, 1.2)}
+        ${card(p, { x: 75, y: 475, w: 490, col: C.pink, ic: 'doc', title: 'curl -X POST', sub: 'or git push', mono: true, key: 'leak' })}
+        ${card(p, { x: 1180, y: 410, w: 340, h: 110, col: C.pink, ic: 'doc', title: 'Anywhere', sub: 'log, paste, commit', key: 'leak' })}</g>`;
+
+      out += `<text class="zg-cap" x="870" y="662" text-anchor="middle" font-size="34" style="fill:${C.body}"></text>`;
+
+      svg.innerHTML = out;
+      host.appendChild(svg);
+
+      const steps = Array.from(svg.querySelectorAll('[data-s]'));
+      steps.forEach((el) => el.classList.add('k'));
+      const cap = svg.querySelector('.zg-cap');
+      const nodes = Array.from(svg.querySelectorAll('.zg-node'));
+      const focus = ['agent', 'tok', 'zd', 'leak'];
+      let picked = null;
+
+      function paint() {
+        cap.innerHTML = picked ? directCaptions[picked] : '';
         nodes.forEach((n) => {
           n.classList.toggle('sel', n.dataset.key === picked);
           n.classList.toggle('zg-faded', !!picked && n.dataset.key !== picked);

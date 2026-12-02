@@ -51,15 +51,16 @@
 
   // declarative step handling shared by every diagram
   function stepper(svg) {
-    const items = Array.from(svg.querySelectorAll('[data-s],[data-d],[data-x]'));
+    const items = Array.from(svg.querySelectorAll('[data-s],[data-d],[data-x],[data-u]'));
     items.forEach((el) => el.classList.add('k'));
     return function (step) {
       items.forEach((el) => {
         const s = el.dataset.s != null ? Number(el.dataset.s) : 0;
         const d = el.dataset.d != null ? Number(el.dataset.d) : Infinity;
         const x = el.dataset.x != null ? Number(el.dataset.x) : Infinity;
+        const u = el.dataset.u != null ? Number(el.dataset.u) : Infinity;
         el.classList.toggle('on', step >= s && step < x);
-        el.classList.toggle('dim', step >= d && step < x);
+        el.classList.toggle('dim', step >= d && step < x && step < u);
       });
     };
   }
@@ -181,7 +182,7 @@
       // The reality view moves the funnel down to make room for the auto-approve layer on top.
       // Flipped, the funnel stays on top and the auto-approve layer goes under it.
       const cx = 410, y0 = reality ? (flip ? 60 : 176) : 64, h = reality ? 96 : 118, g = reality ? 10 : 12;
-      const steps = view === 'ppe' ? 1 : reality ? 2 : 6;
+      const steps = view === 'ppe' ? 1 : reality ? 3 : 6;
       const svg = mount(host, '0 0 1740 800', (p) => {
         const top = reality && !flip ? 40 : y0 - 24;
         let out = flip
@@ -197,8 +198,10 @@
           const s = view ? 0 : flip ? 5 - i : i + 1;
           const ppeBand = b.n === 'PPE';
           const d = view === 'ppe' ? (ppeBand ? '' : 1) : reality ? 1 : '';
+          // reality, step 3: the two bands I want people in light back up
+          const u = reality && (b.p === 'Isolation' || b.p === 'Least privilege') ? ' data-u="3"' : '';
           const pts = `${cx - wt / 2},${y} ${cx + wt / 2},${y} ${cx + wb / 2},${y + h} ${cx - wb / 2},${y + h}`;
-          out += `<g data-s="${s}"${d !== '' ? ` data-d="${d}"` : ''} class="lift">
+          out += `<g data-s="${s}"${d !== '' ? ` data-d="${d}"` : ''}${u} class="lift">
             <polygon points="${pts}" fill="${b.col}" fill-opacity=".16" stroke="${b.col}" stroke-width="2.5"/>
             <text x="${cx}" y="${y + h / 2 + 12}" text-anchor="middle" font-size="${i === 4 ? 30 : 34}" font-weight="800">${opts.plain != null ? b.p : b.n}</text>`;
           if (!reality) {
@@ -242,7 +245,7 @@
             <line x1="${cx + wt / 2 + 12}" x2="900" y1="${ya + ha / 2}" y2="${ya + ha / 2}" stroke="${C.red}" stroke-width="3" marker-start="url(#${p}arr)"/>
             <text x="920" y="${ya + ha / 2 - 4}" font-size="36" font-weight="800" class="t-red">The reality: most people are here.</text>
             <text x="920" y="${ya + ha / 2 + 34}" font-size="25" class="t-dim">None of the controls ${flip ? 'above' : 'below'}. The agent runs as them.</text></g>
-          <g data-s="2">
+          <g data-s="2" data-x="3">
             <text x="880" y="${330 + ty}" font-size="38" font-weight="700">Auto-approve puts full faith in the classifier.</text>
             <text x="880" y="${382 + ty}" font-size="31" class="t-dim">It trusts the classifier to be:</text>
             <text x="910" y="${450 + ty}" font-size="42" font-weight="800" class="t-amber">omniscient</text>
@@ -250,6 +253,15 @@
             <text x="910" y="${566 + ty}" font-size="42" font-weight="800" class="t-amber">benevolent</text>
             <text x="910" y="${624 + ty}" font-size="42" font-weight="800" class="t-amber">and never fooled by malice</text>
             <text x="880" y="${700 + ty}" font-size="32" font-weight="700" class="t-red">One wrong call, and it acts with every key they hold.</text></g>`;
+          if (flip) {
+            // step 3: box the Least privilege and Isolation bands, where I want people to be
+            const yg = y0 + (h + g) - 10, hg = 2 * h + g + 20;
+            out += `<g data-s="3">
+            <rect x="60" y="${yg}" width="700" height="${hg}" rx="20" fill="${A(C.green, .05)}" stroke="${C.green}" stroke-width="3" stroke-dasharray="12 8"/>
+            <line x1="772" x2="900" y1="${yg + hg / 2}" y2="${yg + hg / 2}" stroke="${C.green}" stroke-width="3" marker-start="url(#${p}arr)" style="color:${C.green}"/>
+            <text x="920" y="${yg + hg / 2 - 4}" font-size="36" font-weight="800" class="t-green">Where I think you want to be.</text>
+            <text x="920" y="${yg + hg / 2 + 34}" font-size="25" class="t-dim">Its own account. Smaller keys.</text></g>`;
+          }
         }
         out += `<text x="1726" y="790" text-anchor="end" font-size="18" class="t-faint">After the NIOSH hierarchy of controls</text>`;
         return out;

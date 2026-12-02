@@ -1,0 +1,26 @@
+<section class="howto" data-title="How to give it its own account">
+  <h1>How to give it its own account</h1>
+  <style> .howto td code.lead { margin-left: -13px; }
+    .howto .t th, .howto .t td { text-align: left; vertical-align: top; }
+    .howto .t td:first-child { white-space: nowrap; width: 1%; padding-right: 40px; } </style>
+  <table class="t" style="margin-top:20px;font-size:30px;width:100%">
+    <tr><th>Step</th><th>How</th></tr>
+    <tr><td><strong>1. Make it a standard user</strong></td><td>a new account. No admin rights, no sudo.</td></tr>
+    <tr><td><strong>2. Run the agent as that user</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
+      <span class="dim">or</span> <code>sudo -u agent -i</code></td></tr>
+    <tr><td><strong>3. Ask what it can reach</strong></td><td>"What files can you see that you shouldn't?"<br>
+      "List every drive on this computer. Should you have access to each one?"</td></tr>
+    <tr><td><strong>4. Read-only on what you own</strong></td><td>no write access to your repos, SaaS or cloud.
+      It commits, you push.</td></tr>
+    <tr><td><strong>5. Its own OS session</strong></td><td>its own login. <code>runas</code> and
+      <code>sudo -u</code> share yours.</td></tr>
+  </table>
+  <p class="dim" style="margin-top:30px">Steps 1 to 4 lock your files. Only step 5 gets it off your clipboard.</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Make a standard user, no admin</li>
+  <li>runas on Windows, sudo -u elsewhere</li>
+  <li>Ask what it can reach that it shouldn&#39;t</li>
+  <li>Give it its own session: service or SSH</li>
+</ul></aside>
+</section>

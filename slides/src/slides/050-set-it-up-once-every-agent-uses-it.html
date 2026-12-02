@@ -1,0 +1,23 @@
+<section data-title="Set it up once. Every agent uses it.">
+  <h1>Set it up once. Every agent uses it.</h1>
+  <div class="row" style="margin-top:0;align-items:center;gap:50px">
+    <div class="term green" style="flex:1;min-width:0" data-title="~/.mcp-gateway/config.yml">backends:
+  - id: zendesk
+    tools:
+      mode: allow
+      list: [get_ticket, search_tickets]
+  - id: jfrog
+  - id: discourse
+  - id: mercurius
+  - id: ask-netfoundry
+  - id: dwh
+  - id: elastic
+# 7 backends, 83 tools, one file</div>
+  </div>
+  <p><strong>Edit one file. Restart mcp-gateway.</strong> Every harness, every account: same list. <strong>No keys.</strong></p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Set up once, every agent can use it</li>
+  <li>Tickets, data warehouse, Elastic: one file</li>
+</ul></aside>
+</section>
