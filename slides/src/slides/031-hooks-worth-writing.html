@@ -13,9 +13,9 @@
     <div class="card red" style="flex:1">
       <span class="tag open" style="display:inline-block;align-self:flex-start">skip these</span>
       <ul style="margin-top:18px;font-size:34px;line-height:1.4">
-        <li>Style rules: <code>;</code>, <code>&gt;</code>, <code>cd x &amp;&amp;</code><br>
+        <li>Blocking harmless syntax: <code>;</code>, <code>&gt;</code>, <code>cd x &amp;&amp;</code><br>
           <span class="dim">~2,000 blocks in a week. <strong class="bad">None dangerous.</strong></span></li>
-        <li>Slow hooks. Under load they time out and <strong class="bad">fail open</strong></li>
+        <li>Slow hooks. They stall every call, and a timed-out hook can <strong class="bad">let the call through</strong></li>
         <li>Hooks that guess intent. It's an arms race.</li>
       </ul></div>
   </div>

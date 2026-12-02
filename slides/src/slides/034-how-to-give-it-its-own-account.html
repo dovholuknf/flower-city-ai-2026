@@ -6,7 +6,7 @@
   <table class="t" style="margin-top:20px;font-size:30px;width:100%">
     <tr><th>Step</th><th>How</th></tr>
     <tr><td><strong>1. Make it a standard user</strong></td><td>a new account. No admin rights, no sudo.</td></tr>
-    <tr><td><strong>2. Run the agent as that user</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
+    <tr><td><strong>2. Run the agent harness as that user</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
       <span class="dim">or</span> <code>sudo -u agent -i</code></td></tr>
     <tr><td><strong>3. Ask what it can reach</strong></td><td>"What files can you see that you shouldn't?"<br>
       "List every drive on this computer. Should you have access to each one?"</td></tr>
@@ -16,6 +16,7 @@
 <ul>
   <li>Make a standard user, no admin</li>
   <li>runas on Windows, sudo -u elsewhere</li>
+  <li>WSL alone is not enough. Clipboard leaks.</li>
   <li>Ask what it can reach that it shouldn&#39;t</li>
   <li>Tell it: audit yourself like an attacker</li></ul></aside>
 </section>

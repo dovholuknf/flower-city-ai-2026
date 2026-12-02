@@ -462,13 +462,18 @@
     <img class="shot" data-src="../images/oprah-you-get-one.gif"
       alt="A talk show host in red points at her audience one after another"
       style="flex:none;width:720px;border-radius:14px">
-    <ul style="flex:1">
-      <li>A coworker's agent staged everything</li>
-      <li>Sandbox creds landed in two repos</li>
-      <li><strong>28.6 million</strong> secrets hit public GitHub in 2025</li>
-      <li>AI co-authored commits leak about <strong>2x</strong> as often</li>
-    </ul>
+    <div style="flex:1;min-width:0">
+      <ul>
+        <li>A coworker's agent staged everything</li>
+        <li>Sandbox creds landed in two repos</li>
+        <li><strong>28.6 million</strong> secrets hit public GitHub in 2025<sup>1</sup></li>
+        <li>Claude Code co-authored commits leak about <strong>2x</strong> as often<sup>2</sup></li>
+      </ul>
+    </div>
   </div>
+  <div class="dim" style="font-size:32px;margin-top:30px;line-height:1.45">Source: GitGuardian, State of Secrets Sprawl 2026
+    <div style="margin:4px 0 0 50px">1. blog.gitguardian.com/the-state-of-secrets-sprawl-2026<br>
+      2. blog.gitguardian.com/ai-secrets-spread-fast</div></div>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
   <li>Claude told me git add -A. I pushed.</li>
@@ -797,9 +802,9 @@
     <div class="card red" style="flex:1">
       <span class="tag open" style="display:inline-block;align-self:flex-start">skip these</span>
       <ul style="margin-top:18px;font-size:34px;line-height:1.4">
-        <li>Style rules: <code>;</code>, <code>&gt;</code>, <code>cd x &amp;&amp;</code><br>
+        <li>Blocking harmless syntax: <code>;</code>, <code>&gt;</code>, <code>cd x &amp;&amp;</code><br>
           <span class="dim">~2,000 blocks in a week. <strong class="bad">None dangerous.</strong></span></li>
-        <li>Slow hooks. Under load they time out and <strong class="bad">fail open</strong></li>
+        <li>Slow hooks. They stall every call, and a timed-out hook can <strong class="bad">let the call through</strong></li>
         <li>Hooks that guess intent. It's an arms race.</li>
       </ul></div>
   </div>
@@ -884,7 +889,7 @@ $ <span class="p">ls /mnt/c/Users/clint</span>
   <table class="t" style="margin-top:20px;font-size:30px;width:100%">
     <tr><th>Step</th><th>How</th></tr>
     <tr><td><strong>1. Make it a standard user</strong></td><td>a new account. No admin rights, no sudo.</td></tr>
-    <tr><td><strong>2. Run the agent as that user</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
+    <tr><td><strong>2. Run the agent harness as that user</strong></td><td><code class="lead">runas /user:agent wt.exe</code>
       <span class="dim">or</span> <code>sudo -u agent -i</code></td></tr>
     <tr><td><strong>3. Ask what it can reach</strong></td><td>"What files can you see that you shouldn't?"<br>
       "List every drive on this computer. Should you have access to each one?"</td></tr>
@@ -894,6 +899,7 @@ $ <span class="p">ls /mnt/c/Users/clint</span>
 <ul>
   <li>Make a standard user, no admin</li>
   <li>runas on Windows, sudo -u elsewhere</li>
+  <li>WSL alone is not enough. Clipboard leaks.</li>
   <li>Ask what it can reach that it shouldn&#39;t</li>
   <li>Tell it: audit yourself like an attacker</li></ul></aside>
 </section>
@@ -946,7 +952,9 @@ sg4\claude
   <li>A colleague: users can share a session</li>
   <li>runas let the agent read my clipboard</li>
   <li>Files safe. Clipboard was not.</li>
-  <li>Give it its own session: service or SSH</li>
+  <li>WSL doesn't help. Same desktop, same clipboard.</li>
+  <li>Even SSH into WSL reads it</li>
+  <li>Fix: SSH into Windows. No clipboard there.</li>
 </ul></aside>
 </section>
 
@@ -985,7 +993,7 @@ sg4\claude
       <td>One command starts an agent. No password prompt.</td></tr>
     <tr><td><strong>It can't stop a server you started</strong></td>
       <td>It can't kill your processes either</td></tr>
-    <tr><td><strong>Or use a VM: two copies of every repo, and you carry files between them</strong></td>
+    <tr><td><strong>Or use a VM: two copies of every repo, and you move/share files between them</strong></td>
       <td>More isolation than a second account</td></tr>
   </table>
   <p class="dim" style="margin-top:20px">Every fix has a daily cost. <strong>You pick where it lands.</strong></p>
@@ -1044,9 +1052,9 @@ sg4\claude
 </ul></aside>
 </section>
 
-<!-- src/slides/041-git-says-no-even-to-a-script.html -->
-<section  data-title="Git says no, even to a script">
-  <h1>Git says no, even to a script</h1>
+<!-- src/slides/041-its-commits-dont-matter-my-push-does.html -->
+<section  data-title="Its commits don't matter. My push does.">
+  <h1>Its commits don't matter. My push does.</h1>
   <div class="row" style="margin-top:0;align-items:flex-start;gap:50px">
     <div class="term" style="flex:none;width:1100px" data-title="demo-git.ps1, as the agent">PS&gt; <span class="p">./demos/demo-git.ps1</span>
 &gt; commit on main                  <span class="no">REFUSED</span>
@@ -1225,40 +1233,7 @@ sg4\claude
 </ul></aside>
 </section>
 
-<!-- src/slides/049-mcp-connect-a-sign-in-not-a-key.html -->
-<section data-title="MCP Connect: a sign-in, not a key">
-  <h1>MCP Connect: a sign-in, not a key</h1>
-  <div class="row" style="margin-top:10px;gap:0;align-items:stretch">
-    <div class="card" style="flex:1"><span class="tag verified">the agent</span>
-      <h3 style="margin-top:18px;font-size:42px">Any stock client</h3>
-      <p class="dim" style="font-size:30px">I sign in with my work login</p></div>
-    <div style="flex:none;width:200px;display:flex;flex-direction:column;justify-content:center;align-items:center">
-      <div style="font-size:70px;line-height:1;color:var(--cyan)">&rarr;</div></div>
-    <div class="card green" style="flex:1"><span class="tag verified">front door</span>
-      <h3 style="margin-top:18px;font-size:42px">Per-company sign-in</h3>
-      <p class="dim" style="font-size:30px">my token stops here</p></div>
-    <div style="flex:none;width:200px;display:flex;flex-direction:column;justify-content:center;align-items:center">
-      <code style="font-size:26px;color:var(--green);white-space:nowrap">as me</code>
-      <div style="font-size:70px;line-height:1;color:var(--green)">&rarr;</div>
-      <span class="dim" style="font-size:24px;white-space:nowrap">over OpenZiti</span></div>
-    <div class="card" style="flex:1"><span class="tag verified">the tool</span>
-      <h3 style="margin-top:18px;font-size:42px">No public address</h3>
-      <p class="dim" style="font-size:30px">it dials out, nothing dials in</p></div>
-  </div>
-  <ul style="margin-top:46px">
-    <li>Every user gets <strong>their own network identity</strong>, never a shared one</li>
-    <li>Pull someone from a group and their access ends</li>
-  </ul>
-  <p style="text-align:center;margin-top:30px">My gateway idea, <strong>for a whole company</strong>.</p>
-  <aside class="notes"><b>Talk notes:</b>
-<ul>
-  <li>Cloud agents reaching your private MCP servers</li>
-  <li>Sign in with work login, not a key</li>
-  <li>Not for everyone, just mentioning it</li>
-</ul></aside>
-</section>
-
-<!-- src/slides/050-show-me.html -->
+<!-- src/slides/049-show-me.html -->
 <section data-title="Show me">
   <h1>Show me</h1>
   <div class="row" style="margin-top:10px;align-items:center;gap:40px">
@@ -1284,7 +1259,7 @@ Then help me:
 </ul></aside>
 </section>
 
-<!-- src/slides/051-your-turn.html -->
+<!-- src/slides/050-your-turn.html -->
 <section data-title="Your turn">
   <h1>Your turn: use it, star it, send PRs</h1>
   <div class="row" style="margin-top:0;gap:36px;align-items:stretch">
@@ -1323,13 +1298,46 @@ Then help me:
 </ul></aside>
 </section>
 
-<!-- src/slides/052-questions.html -->
+<!-- src/slides/051-questions.html -->
 <section class="lead">
   <h1>Questions?</h1>
   <p>Same agent. <strong>Reduced scope and damage.</strong></p>
   <aside class="notes"><b>Talk notes:</b>
 <ul>
   <li>Same agent. Reduced scope and damage.</li>
+</ul></aside>
+</section>
+
+<!-- src/slides/052-mcp-connect-a-sign-in-not-a-key.html -->
+<section data-title="MCP Connect: a sign-in, not a key">
+  <h1>MCP Connect: a sign-in, not a key</h1>
+  <div class="row" style="margin-top:10px;gap:0;align-items:stretch">
+    <div class="card" style="flex:1"><span class="tag verified">the agent</span>
+      <h3 style="margin-top:18px;font-size:42px">Any stock client</h3>
+      <p class="dim" style="font-size:30px">I sign in with my work login</p></div>
+    <div style="flex:none;width:200px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <div style="font-size:70px;line-height:1;color:var(--cyan)">&rarr;</div></div>
+    <div class="card green" style="flex:1"><span class="tag verified">front door</span>
+      <h3 style="margin-top:18px;font-size:42px">Per-company sign-in</h3>
+      <p class="dim" style="font-size:30px">my token stops here</p></div>
+    <div style="flex:none;width:200px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <code style="font-size:26px;color:var(--green);white-space:nowrap">as me</code>
+      <div style="font-size:70px;line-height:1;color:var(--green)">&rarr;</div>
+      <span class="dim" style="font-size:24px;white-space:nowrap">over OpenZiti</span></div>
+    <div class="card" style="flex:1"><span class="tag verified">the tool</span>
+      <h3 style="margin-top:18px;font-size:42px">No public address</h3>
+      <p class="dim" style="font-size:30px">it dials out, nothing dials in</p></div>
+  </div>
+  <ul style="margin-top:46px">
+    <li>Every user gets <strong>their own network identity</strong>, never a shared one</li>
+    <li>Pull someone from a group and their access ends</li>
+  </ul>
+  <p style="text-align:center;margin-top:30px">My gateway idea, <strong>for a whole company</strong>.</p>
+  <aside class="notes"><b>Talk notes:</b>
+<ul>
+  <li>Cloud agents reaching your private MCP servers</li>
+  <li>Sign in with work login, not a key</li>
+  <li>Not for everyone, just mentioning it</li>
 </ul></aside>
 </section>
 
