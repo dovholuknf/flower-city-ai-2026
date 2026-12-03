@@ -462,7 +462,8 @@
       if (PRINT || e.ctrlKey || document.body.classList.contains('overview')) return;
       if (e.target && e.target.closest && e.target.closest('#notes-panel')) return;
       e.preventDefault();
-      const notch = e.deltaMode !== 0 || (Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+      // Display scaling makes a mouse notch fractional (100 / 1.25 = 80), so size alone marks a notch.
+      const notch = e.deltaMode !== 0 || Math.abs(e.deltaY) >= 50;
       if (notch) {
         if (e.deltaY > 0) next(); else if (e.deltaY < 0) prev();
         wheelAcc = 0;
